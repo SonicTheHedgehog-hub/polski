@@ -244,6 +244,66 @@ ASPECT += [
  ("Nie zapomnij ___ okna!", "zamknąć", "zamykać", "Vergiss nicht, das Fenster zu schließen!", "zamykać", "zamknąć", "e"),
 ]
 
+# Feste Wendungen pro Fall: zum Anhören und Nachsprechen
+PHRASES = {
+ "gen": [["Idę do sklepu.", "Ich gehe in den Laden."], ["Nie mam czasu.", "Ich habe keine Zeit."], ["Kawa bez cukru.", "Kaffee ohne Zucker."], ["To dla ciebie.", "Das ist für dich."], ["Jestem z Niemiec.", "Ich komme aus Deutschland."], ["Jestem u lekarza.", "Ich bin beim Arzt."], ["Szklanka wody, proszę.", "Ein Glas Wasser, bitte."], ["Mam dużo pracy.", "Ich habe viel Arbeit."], ["Do jutra!", "Bis morgen!"], ["Nie ma problemu.", "Kein Problem."]],
+ "dat": [["Dziękuję ci.", "Ich danke dir."], ["Podoba mi się.", "Das gefällt mir."], ["Jest mi zimno.", "Mir ist kalt."], ["Smakuje mi.", "Es schmeckt mir."], ["Pomóż mi, proszę.", "Hilf mir bitte."], ["Daj mi znać.", "Gib mir Bescheid."], ["Wierzę ci.", "Ich glaube dir."], ["Jest mi przykro.", "Es tut mir leid."]],
+ "acc": [["Mam pytanie.", "Ich habe eine Frage."], ["Poproszę kawę.", "Einen Kaffee, bitte."], ["Idę na spacer.", "Ich gehe spazieren."], ["Czekam na ciebie.", "Ich warte auf dich."], ["W poniedziałek.", "Am Montag."], ["Mam ochotę na pizzę.", "Ich habe Lust auf Pizza."], ["Lubię to.", "Das mag ich."], ["Na zdrowie!", "Prost! / Gesundheit!"]],
+ "ins": [["Jestem lekarzem.", "Ich bin Arzt."], ["Z przyjemnością!", "Mit Vergnügen!"], ["Kawa z mlekiem.", "Kaffee mit Milch."], ["Jadę tramwajem.", "Ich fahre mit der Straßenbahn."], ["Płacę kartą.", "Ich zahle mit Karte."], ["Interesuję się sportem.", "Ich interessiere mich für Sport."], ["Czekam przed domem.", "Ich warte vor dem Haus."], ["Między nami.", "Unter uns."]],
+ "loc": [["Jestem w domu.", "Ich bin zu Hause."], ["Jestem w pracy.", "Ich bin auf der Arbeit."], ["Jestem na urlopie.", "Ich bin im Urlaub."], ["O czym myślisz?", "Woran denkst du?"], ["Po pracy idę do domu.", "Nach der Arbeit gehe ich nach Hause."], ["Mieszkam w Polsce.", "Ich wohne in Polen."], ["Spotkajmy się na rynku.", "Treffen wir uns auf dem Marktplatz."], ["Siedzimy przy stole.", "Wir sitzen am Tisch."]],
+ "voc": [["Dzień dobry, panie Piotrze!", "Guten Tag, Herr Piotr!"], ["Mamo, gdzie jesteś?", "Mama, wo bist du?"], ["Dziękuję, babciu!", "Danke, Oma!"], ["Cześć, Olu!", "Hallo, Ola!"], ["Kochanie, chodź tu!", "Schatz, komm her!"], ["Szanowni Państwo!", "Sehr geehrte Damen und Herren!"]],
+}
+CHALLENGES = [
+ ("Mój poranek", "Beschreibe 2 Minuten lang deinen Morgen.", ["Wstaję o…", "Najpierw…", "Potem…", "Na śniadanie jem…", "Wychodzę z domu o…"]),
+ ("Mój weekend", "Erzähl, was du am Wochenende machst.", ["W sobotę…", "W niedzielę…", "Spotykam się z…", "Odpoczywam…", "Lubię…"]),
+ ("Kim jestem?", "Stell dich vor: Name, Herkunft, Wohnort, Beruf.", ["Nazywam się…", "Jestem z…", "Mieszkam w…", "Pracuję jako…", "Lubię…"]),
+ ("Teraz robię…", "Sag laut, was du gerade tust (Selbstgespräch).", ["Teraz…", "Biorę…", "Otwieram…", "Idę do…", "Myję…"]),
+ ("Mój pokój", "Beschreibe dein Zimmer.", ["W moim pokoju jest…", "Obok … stoi…", "Na ścianie wisi…", "Pod oknem…"]),
+ ("Moja rodzina", "Beschreibe deine Familie.", ["Mam…", "Mój brat jest…", "Moja mama…", "Oni mieszkają w…"]),
+ ("Co lubię jeść", "Erzähl von deinem Lieblingsessen.", ["Najbardziej lubię…", "Nie lubię…", "Często gotuję…", "Na obiad…"]),
+ ("Droga do pracy", "Beschreibe deinen Weg zur Arbeit.", ["Jadę…", "Idę pieszo…", "To trwa…", "Po drodze…"]),
+ ("Pogoda dzisiaj", "Wie ist das Wetter heute, und was ziehst du an?", ["Dzisiaj jest…", "Pada…", "Zakładam…", "Biorę parasol, bo…"]),
+ ("Zakupy", "Kaufe im Kopf ein: Was nimmst du, wie viel?", ["Poproszę…", "kilo…", "butelkę…", "Ile kosztuje…?"]),
+ ("Moje miasto", "Beschreibe deine Stadt.", ["Moje miasto jest…", "Jest tam…", "Lubię…", "Nie lubię…"]),
+ ("Czas wolny", "Was machst du in der Freizeit, und warum?", ["W wolnym czasie…", "bo…", "Często…", "Najchętniej…"]),
+ ("Jak uczę się polskiego", "Erzähl, wie du Polnisch lernst.", ["Uczę się…", "Codziennie…", "Słucham…", "Najtrudniejsze jest…"]),
+ ("Wczoraj", "Was hast du gestern gemacht? (Vergangenheit)", ["Wczoraj…", "Rano byłem…", "Po południu…", "Wieczorem…"]),
+ ("W przyszłym tygodniu", "Was hast du nächste Woche vor?", ["W przyszłym tygodniu…", "Chcę…", "Muszę…", "Będę…"]),
+ ("Mój przyjaciel", "Erzähl von einem Freund oder einer Freundin.", ["Mój przyjaciel…", "Znamy się od…", "On jest…", "Razem…"]),
+ ("U lekarza", "Beschreibe beim Arzt deine Beschwerden.", ["Boli mnie…", "Od wczoraj…", "Mam gorączkę…", "Czuję się…"]),
+ ("Zdjęcie", "Beschreibe ein Foto auf deinem Handy.", ["Na zdjęciu…", "Po lewej…", "Po prawej…", "W tle…"]),
+ ("Ostatni urlop", "Erzähl von deinem letzten Urlaub.", ["Byłem w…", "Zwiedziłem…", "Jadłem…", "Było…"]),
+ ("Przepis", "Erkläre ein einfaches Rezept.", ["Najpierw…", "Potem dodaję…", "Gotuję…", "Na końcu…"]),
+ ("Idealny dzień", "Beschreibe deinen perfekten Tag.", ["Mój idealny dzień…", "Rano…", "Potem…", "Wieczorem…"]),
+ ("Co mnie dziś ucieszyło", "Was hat dich heute gefreut?", ["Dzisiaj cieszę się, że…", "Było miło, kiedy…", "Najlepsze było…"]),
+ ("Polska i Niemcy", "Vergleiche Polen und Deutschland.", ["W Polsce…", "a w Niemczech…", "Bardziej…", "Tak samo…"]),
+ ("Moja praca", "Beschreibe deine Arbeit.", ["Pracuję w…", "Codziennie…", "Lubię…", "Trudne jest…"]),
+ ("Film albo serial", "Erzähl einen Film oder eine Serie nach.", ["To film o…", "Główny bohater…", "Na początku…", "Na końcu…"]),
+ ("Turysta pyta o drogę", "Erkläre einem Touristen den Weg zum Bahnhof.", ["Proszę iść prosto…", "Na skrzyżowaniu…", "Po lewej stronie…", "To jakieś…"]),
+ ("Dzieciństwo", "Erzähl von deiner Kindheit.", ["Kiedy byłem dzieckiem…", "Mieszkałem…", "Lubiłem…", "Często…"]),
+ ("Milion złotych", "Was würdest du mit einer Million Złoty machen?", ["Kupiłbym…", "Pojechałbym…", "Dałbym…", "Na pewno…"]),
+ ("Co mnie denerwuje", "Was nervt dich im Alltag?", ["Denerwuje mnie…", "Nie lubię, kiedy…", "Najgorsze jest…"]),
+ ("Mój dom za 10 lat", "Wie lebst du in zehn Jahren?", ["Za dziesięć lat…", "Będę mieszkać…", "Chciałbym…"]),
+]
+RESOURCES = [
+ ("Hören und Sehen", [
+  ("Easy Polish (YouTube)", "Straßeninterviews mit polnischen und englischen Untertiteln; für Anfänger die Reihe „Super Easy Polish“.", "https://www.youtube.com/@EasyPolish", "kostenlos"),
+  ("Learn Real Polish Podcast", "Einfaches, langsames Polnisch über spannende Themen; Transkripte gegen Bezahlung. Ab etwa A2/B1.", "https://realpolish.pl/", "kostenlos"),
+  ("Ranczo (Serie)", "Beliebte Dorfkomödie, ideal mit polnischen Untertiteln. Bei Netflix oder in TVP VOD.", "https://vod.tvp.pl/", "TVP VOD teils nur in Polen"),
+  ("book2 Polnisch (Goethe-Verlag)", "100 Lektionen mit Alltagssätzen, Deutsch und Polnisch als MP3.", "https://www.goethe-verlag.com/study-polish-online.html", "kostenlos")]),
+ ("Sprechen mit Menschen", [
+  ("italki", "Tutoren und Lehrer für Einzelstunden per Video, Fokus freies Sprechen.", "https://www.italki.com/", "kostenpflichtig"),
+  ("Preply", "Ähnlich wie italki, große Auswahl an Polnisch-Tutoren.", "https://preply.com/", "kostenpflichtig"),
+  ("Tandem", "Sprachpartner finden: du hilfst mit Deutsch, sie mit Polnisch.", "https://www.tandem.net/", "kostenlos mit Grenzen")]),
+ ("Aussprache und Werkzeuge", [
+  ("Forvo", "Wörter von Muttersprachlern ausgesprochen, gut zum Vergleichen.", "https://forvo.com/languages/pl/", "kostenlos"),
+  ("Anki", "Karteikarten-Programm; brauchst du dank dieser App nicht unbedingt.", "https://apps.ankiweb.net/", "kostenlos (iPhone-App kostet)"),
+  ("Pimsleur Polnisch", "Audiokurs zum Mitsprechen, gut für Autofahrten.", "https://www.pimsleur.com/", "kostenpflichtig")]),
+ ("Bücher und Prüfung", [
+  ("Polski na dobry start (A1)", "Das Begleitbuch zum Lernweg, mit Übungsheft.", "https://www.gov.pl/attachment/1bd0a4d2-94ed-421a-aa87-13b86ba834e6", "kostenlos"),
+  ("Staatliches Polnisch-Zertifikat", "Prüfungen A1 bis C2, mit Musterprüfungen.", "https://certyfikatpolski.pl/", "Prüfung kostenpflichtig")]),
+]
+
 WHY = {"h": "Gewohnheit oder Wiederholung (codziennie, zawsze, zwykle): unvollendet.",
        "d": "Verlauf oder Dauer, gerade dabei: unvollendet.",
        "r": "Einmal passiert, abgeschlossen, mit Ergebnis: vollendet.",
@@ -261,6 +321,7 @@ SOUNDS = [
  ("cz-ci", "cz · ć", "cz wie „tsch“, ć (auch ci) weicher, fast wie „tch“ mit gespitzter Zunge.", [["czy", "ci", "ob", "dir"], ["płacz", "płać", "Weinen", "zahl!"], ["rycz", "ryć", "brüll!", "wühlen"]]),
  ("y-i", "y · i", "y liegt zwischen i und e, i ist ein helles i.", [["być", "bić", "sein", "schlagen"], ["my", "mi", "wir", "mir"], ["pył", "pił", "Staub", "er trank"]]),
  ("l-l", "ł · l", "ł klingt wie englisches w, l wie deutsches l.", [["łata", "lata", "Flicken", "Jahre"], ["łasy", "lasy", "naschhaft", "Wälder"]]),
+ ("z-rz-zi", "z · ż · ź", "z wie ein weiches s, ż (auch rz) wie das j in „Journal“, ź (auch zi) noch weicher, die Zunge flach. rz und ż klingen gleich: morze = może.", [["zebra", "żebra", "Zebra", "Rippen"], ["buzia", "burza", "Mündchen", "Gewitter"], ["kozie", "korze", "der Ziege", "in der Rinde"]]),
  ("a-o", "ą · o", "ą ist ein nasales o (wie „on“ im Französischen).", [["kąt", "kot", "Ecke", "Katze"], ["rąk", "rok", "Hände (Gen.)", "Jahr"], ["mąka", "męka", "Mehl", "Qual"]]),
 ]
 
@@ -268,7 +329,10 @@ out = {"cases": {"order": ["gen", "dat", "acc", "ins", "loc", "voc"], "info": IN
                  "nouns": {k: {"g": g, "de": de, "f": dict(zip(CASES, f.split()))} for k, (g, de, f) in NOUNS.items()},
                  "items": []},
        "aspect": {"info": ASPECT_INFO, "why": WHY, "items": []},
-       "sounds": [{"id": i, "title": t, "de": d, "pairs": p} for i, t, d, p in SOUNDS]}
+       "sounds": [{"id": i, "title": t, "de": d, "pairs": p} for i, t, d, p in SOUNDS],
+       "phrases": PHRASES,
+       "challenges": [{"t": t, "de": d, "hints": h} for t, d, h in CHALLENGES],
+       "resources": [{"g": g, "items": [dict(zip(["t", "de", "u", "cost"], x)) for x in items]} for g, items in RESOURCES]}
 for s, n, c, de in ITEMS:
     assert n in NOUNS and s.count("___") == 1, (s, n)
     form = out["cases"]["nouns"][n]["f"][c]

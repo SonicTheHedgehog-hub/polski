@@ -50,6 +50,8 @@ if os.path.exists("drills.json"):
     DRL = json.load(open("drills.json", encoding="utf-8"))
     for it in DRL["cases"]["items"]: add(default, it["full"])
     for it in DRL["aspect"]["items"]: add(default, it["full"]); add(default, it["ipf"]); add(default, it["pf"])
+    for L in DRL.get("phrases", {}).values():
+        for x in L: add(default, x[0])
     for g in DRL["sounds"]:
         for pr in g["pairs"]:
             for w in pr[:2]: add(default, w); add(me, w)
