@@ -46,6 +46,10 @@ if os.path.exists("vocab.json"):
             add(default, w[0]); add(default, w[3])
             m = re.search(r"pf\.: ([^;]+)", w[5])
             if m: add(default, m.group(1).strip())
+if os.path.exists("texts.json"):
+    for x in json.load(open("texts.json", encoding="utf-8"))["texts"]:
+        for l in x.get("lines", []): add(default, l[0])
+        if x["kind"] == "medr": add(default, x["model"])
 if os.path.exists("drills.json"):
     DRL = json.load(open("drills.json", encoding="utf-8"))
     for it in DRL["cases"]["items"]: add(default, it["full"])

@@ -24,6 +24,7 @@ for (const l of D.lessons) {
   for (const q of l.qa || []) { add(V.speakers[q.who] || def, q.q); add(V.speakers.Semyon || def, q.a); }
 }
 for (const g of D.sounds || []) for (const w of g.words) add(def, w[0]);
+if (fs.existsSync("texts.json")) for (const x of JSON.parse(fs.readFileSync("texts.json", "utf8")).texts) { for (const l of x.lines || []) add(def, l[0]); if (x.kind === "medr") add(def, x.model); }
 if (fs.existsSync("drills.json")) {
   const R = JSON.parse(fs.readFileSync("drills.json", "utf8")), me = V.speakers.Semyon || def;
   for (const it of R.cases.items) add(def, it.full);

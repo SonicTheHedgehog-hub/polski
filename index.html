@@ -235,6 +235,8 @@ main.scroll.withplan{padding-bottom:190px}
 .recrow{display:flex;gap:10px;justify-content:center;margin:-2px 0 12px}
 .ctx{margin-top:10px;font-family:'DM Serif Display',Georgia,serif;font-size:17px;opacity:.85}
 .vin.small{font-family:Nunito,system-ui,sans-serif;font-size:16px;min-height:48px;margin-top:8px}
+.notice{background:var(--panel);border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);padding:6px 16px}
+.notice p{font-size:19px;margin:10px 0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -616,6 +618,7 @@ function viewReview() {
   if (ui.vpack) return viewPack();
   const T = ui.vt;
   if (T && T.q.length) return viewVItem();
+  if (ui.wmode === "texts") return ui.txo ? viewTextOne() : h + wSeg() + viewTexts();
   if (ui.wmode === "mine") return h + wSeg() + viewMine();
   if (ui.wmode === "loan") return h + wSeg() + viewLoan();
   if (DR && ui.wmode === "cases") { if (ui.cx) return ui.cx.q.length ? viewCaseItem() : h + sessDone(ui.cx, "caseQuit"); return h + wSeg() + viewCasesHome(); }
@@ -627,7 +630,7 @@ function viewReview() {
   }
   return h + (DR ? wSeg() : "") + vHome();
 }
-const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
+const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
 function vHome() {
   const nt = newToday(), goal = S.set.newPerDay, due = dueAll().length, fresh = nextNew(goal - nt).length;
   const cards = vCards(), total = Object.keys(VW).length, sure = cards.filter(k => S.cards[k].s >= 21).length, hard = hardWords();
@@ -1434,6 +1437,67 @@ function viewLinks() {
   return DR.resources.map(g => '<div class="h2">' + esc(g.g) + '</div><div class="card">' + g.items.map(x => '<a class="reslink" href="' + esc(x.u) + '" target="_blank" rel="noopener"><div style="flex:1"><b>' + esc(x.t) + '</b><div class="sub">' + esc(x.de) + '</div><span class="cost">' + esc(x.cost) + "</span></div>" + ic("arrow", 18, 2.5) + "</a>").join("") + "</div>").join("");
 }
 
+
+/* ---------- Texte: Übersetzen und Sprachmittlung ---------- */
+let TX = null;
+const TXKIND = {tr: "Übersetzen · Polnisch → Deutsch", med: "Sprachmittlung · Polnisch → Deutsch", medr: "Sprachmittlung · Deutsch → Polnisch"};
+function viewTexts() {
+  if (!TX) return '<div class="card center"><p class="sub">Lädt …</p></div>';
+  if (ui.txo) return viewTextOne();
+  let h = '<div class="card" style="display:flex;gap:14px;align-items:center"><img src="img/reading.webp" alt="" height="90"><div style="flex:1"><b>Texte verstehen und weitergeben</b><div class="sub">Übersetzen: Satz für Satz ins Deutsche. Sprachmittlung: das Wichtigste für jemanden zusammenfassen, der die Sprache nicht kann.</div></div></div>';
+  [["tr", "Übersetzen"], ["med", "Sprachmittlung: Polnisch → Deutsch"], ["medr", "Sprachmittlung: Deutsch → Polnisch"]].forEach(([k, t]) => {
+    h += '<div class="h2">' + t + '</div><div class="card">' + TX.texts.filter(x => x.kind === k).map(x => { const d = (S.tx || {})[x.id]; return '<button class="packrow" data-act="txOpen" data-id="' + x.id + '"><span class="pnum">' + x.level + '</span><span style="flex:1;text-align:left"><b class="serif" style="font-weight:400;font-size:19px">' + esc(x.title) + '</b><span class="sub" style="display:block">' + esc(x.de) + "</span></span>" + (d ? '<span style="color:var(--ok)">' + ic("check", 20, 2.5) + "</span>" : "") + "</button>"; }).join("") + "</div>";
+  });
+  return h;
+}
+function txHead(x) {
+  return '<div class="top"><button class="iconbtn" data-act="txBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;padding-left:12px"><div class="kick" style="color:var(--muted)">' + TXKIND[x.kind] + " · " + x.level + '</div><div class="serif" style="font-size:22px">' + esc(x.title) + "</div></div></div>";
+}
+function viewTextOne() {
+  const x = TX.texts.find(t => t.id === ui.txo), U = ui.txs;
+  let h = txHead(x);
+  if (x.kind === "tr") {
+    if (U.i >= x.lines.length) {
+      const ok = U.score.filter(v => v === 2).length, mid = U.score.filter(v => v === 1).length;
+      h += '<div class="card center"><img src="img/celebrating.webp" alt="" height="150"><p class="serif" style="font-size:24px;margin:8px 0 4px">Gotowe!</p><p class="sub">' + ok + (ok === 1 ? " Satz passte, " : " Sätze passten, ") + mid + " fast.</p></div>";
+      h += '<div class="card">' + x.lines.map(l => '<div class="stline" data-act="vSay" data-w="' + esc(l[0]) + '"><div class="serif" style="font-size:19px">' + esc(l[0]) + '</div><div class="sub">' + esc(l[1]) + "</div></div>").join("") + "</div>";
+      h += '<button class="btn ghost block" data-act="txAll">' + ic("play") + " Ganzen Text anhören</button><button class=\"btn red block\" style=\"margin-top:10px\" data-act=\"txBack\">Zur Übersicht</button>";
+      return h;
+    }
+    const l = x.lines[U.i];
+    h += '<p class="sub" style="margin-top:0">' + esc(x.task) + " Satz " + (U.i + 1) + " von " + x.lines.length + ".</p>";
+    h += '<div class="card"><div class="big">' + esc(l[0]) + '</div><button class="linkbtn" style="padding-left:0" data-act="vSay" data-w="' + esc(l[0]) + '">' + ic("spk", 16) + " Anhören</button></div>";
+    if (!U.shown) {
+      h += '<textarea id="txin" class="vin small" rows="2" style="min-height:76px;padding:10px 14px" placeholder="Deine Übersetzung (oder nur im Kopf)">' + esc(U.typed || "") + "</textarea>";
+      h += '<button class="btn primary block" style="margin-top:10px;min-height:56px" data-act="txShow">Vergleichen</button>';
+    } else {
+      if (U.typed) h += '<div class="card"><div class="kick" style="color:var(--muted)">Deine Übersetzung</div><div>' + esc(U.typed) + "</div></div>";
+      h += '<div class="model"><div class="kick" style="color:#6B4E00">Mögliche Übersetzung</div><div style="font-size:19px;margin-top:4px">' + esc(l[1]) + "</div></div>";
+      h += '<p class="note">Es gibt oft mehrere richtige Lösungen. Entscheidend ist, ob der Sinn stimmt.</p>';
+      h += '<div class="rate"><button data-act="txRate" data-v="0">Daneben</button><button data-act="txRate" data-v="1">Fast</button><button class="g" data-act="txRate" data-v="2">Passt</button></div>';
+    }
+    return h;
+  }
+  h += '<div class="qcard"><div class="kick">Deine Aufgabe</div><div style="font-size:18px;line-height:1.45">' + esc(x.task) + "</div></div>";
+  if (x.kind === "med") {
+    const hideTxt = x.listen && !U.showText;
+    h += '<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:' + (hideTxt ? 0 : 10) + 'px"><button class="btn red" data-act="txAll">' + ic("play") + " Anhören</button>" + (x.listen ? '<button class="btn ghost" data-act="txText">' + (hideTxt ? "Text zeigen" : "Text verbergen") + "</button>" : "") + "</div>";
+    if (!hideTxt) h += '<div class="notice">' + x.lines.map(l => '<p class="serif" data-act="vSay" data-w="' + esc(l[0]) + '">' + esc(l[0]) + "</p>").join("") + "</div>";
+    h += "</div>";
+  }
+  if (!U.shown) {
+    h += '<textarea id="txin" class="vin small" rows="4" style="min-height:110px;padding:10px 14px" placeholder="' + (x.kind === "med" ? "Deine Erklärung auf Deutsch (oder laut sagen)" : "Dein Text auf Polnisch (oder laut sagen)") + '">' + esc(U.typed || "") + "</textarea>";
+    h += '<button class="btn primary block" style="margin-top:10px;min-height:56px" data-act="txShow">Lösung zeigen</button>';
+  } else {
+    if (U.typed) h += '<div class="card"><div class="kick" style="color:var(--muted)">Dein Text</div><div>' + esc(U.typed) + "</div></div>";
+    h += '<div class="card"><b>' + (x.kind === "med" ? "Das sollte drin sein" : "Diese Teile sollten drin sein") + '</b><p class="sub" style="margin:2px 0 6px">Tippe an, was du erwähnt hast.</p>' + x.points.map((p, i) => '<button class="msrow' + (U.pts[i] ? " on" : "") + '" data-act="txPt" data-i="' + i + '"><span class="box">' + (U.pts[i] ? ic("check", 16, 3) : "") + '</span><span' + (x.kind === "medr" ? ' class="serif" style="font-size:18px"' : "") + ">" + esc(p) + "</span></button>").join("") + "</div>";
+    h += '<div class="model"><div class="kick" style="color:#6B4E00">Musterlösung</div><div style="font-size:19px;margin-top:4px"' + (x.kind === "medr" ? ' class="serif"' : "") + ">" + esc(x.model) + "</div>" + (x.kind === "medr" ? '<button class="linkbtn" data-act="vSay" data-w="' + esc(x.model) + '" style="padding-left:0">' + ic("spk", 16) + " Anhören</button>" : "") + "</div>";
+    h += '<p class="note">Bei der Sprachmittlung zählt nicht Wort für Wort, sondern dass die wichtigen Informationen ankommen.</p>';
+    h += '<button class="btn red block" style="min-height:56px" data-act="txDone">Fertig</button>';
+  }
+  return h;
+}
+
 /* ---------- Settings ---------- */
 function sheet() {
   const seg = (key, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button data-act="setv" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (String(S.set[key]) === String(v)) + '">' + t + "</button>").join("") + "</div>";
@@ -1476,7 +1540,7 @@ function applyTheme() {
 function render() {
   applyTheme();
   if (!D) return;
-  const key = ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
+  const key = ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
   const y = key === lastKey ? window.scrollY : 0;
   let h;
   if (ui.lesson) h = viewLesson();
@@ -1612,6 +1676,19 @@ const A = {
     const L = DR.phrases[ui.caseSel]; stopSpeech(); const my = playTok;
     for (const x of L) { await speak(x[0]); if (my !== playTok) return; await wait(2600); if (my !== playTok) return; }
   },
+  txOpen(d) { stopSpeech(); ui.txo = d.id; ui.txs = {i: 0, shown: false, typed: "", score: [], pts: [], showText: false}; render(); window.scrollTo(0, 0); const x = TX.texts.find(t => t.id === d.id); if (x.kind === "tr") say(x.lines[0][0]); },
+  txBack() { stopSpeech(); ui.txo = null; render(); },
+  txShow() { const i = $("#txin"); ui.txs.typed = i ? i.value.trim() : ""; ui.txs.shown = true; render(); const x = TX.texts.find(t => t.id === ui.txo); if (x.kind === "medr") say(x.model); },
+  txRate(d) {
+    const U = ui.txs, x = TX.texts.find(t => t.id === ui.txo);
+    U.score.push(+d.v); U.i++; U.shown = false; U.typed = ""; +d.v === 2 ? sfx.ok() : sfx.tap(); addPts(+d.v);
+    if (U.i >= x.lines.length) { S.tx = S.tx || {}; S.tx[x.id] = {d: today(), s: U.score.filter(v => v === 2).length + "/" + x.lines.length}; sfx.done(); save(); }
+    render(); window.scrollTo(0, 0); if (U.i < x.lines.length) say(x.lines[U.i][0]);
+  },
+  txPt(d) { ui.txs.pts[+d.i] = !ui.txs.pts[+d.i]; render(); },
+  txText() { ui.txs.showText = !ui.txs.showText; render(); },
+  async txAll() { const x = TX.texts.find(t => t.id === ui.txo); stopSpeech(); const my = playTok; speakingKind = "listen"; for (const l of x.lines) { await speak(l[0]); if (my !== playTok) return; await wait(600); } speakingKind = null; },
+  txDone() { const x = TX.texts.find(t => t.id === ui.txo), n = ui.txs.pts.filter(Boolean).length; S.tx = S.tx || {}; S.tx[x.id] = {d: today(), s: n + "/" + x.points.length}; addPts(2 + n); sfx.done(); save(); toast(n + " von " + x.points.length + " Punkten erwähnt."); ui.txo = null; render(); },
   unhide(d, el) { const n = el.nextElementSibling; if (n) n.hidden = false; el.remove(); },
   wMode(d) { stopSpeech(); ui.wmode = d.v; ui.cx = null; ui.ax = null; render(); },
   lMode(d) { stopSpeech(); ui.listen.playing = false; ui.lmode = d.v; render(); },
@@ -1730,6 +1807,7 @@ document.addEventListener("change", e => {
 });
 fetch("audio/index.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => { AUDIO = a || {}; if (ui.sheet) render(); });
 fetch("vocab.json").then(r => r.json()).then(d => { loadVocab(d); render(); }).catch(() => {});
+fetch("texts.json").then(r => r.json()).then(d => { TX = d; render(); }).catch(() => {});
 fetch("stories.json").then(r => r.json()).then(d => { ST = d; render(); }).catch(() => {});
 fetch("audio/stories.json").then(r => r.ok ? r.json() : {}).then(d => { STA = d || {}; render(); }).catch(() => {});
 fetch("drills.json").then(r => r.json()).then(d => { DR = d; render(); }).catch(() => {});
