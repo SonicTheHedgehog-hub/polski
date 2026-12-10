@@ -234,6 +234,14 @@ main.scroll.withplan{padding-bottom:190px}
 .hint{border:0;border-radius:999px;padding:8px 12px;background:rgba(31,95,173,.12);color:var(--ink);font-family:'DM Serif Display',Georgia,serif;font-size:17px}
 .recrow{display:flex;gap:10px;justify-content:center;margin:-2px 0 12px}
 .ctx{margin-top:10px;font-family:'DM Serif Display',Georgia,serif;font-size:17px;opacity:.85}
+.bslots{min-height:64px;margin-top:12px;padding:10px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bpool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.tile{border:0;border-radius:12px;padding:10px 14px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line),0 3px 0 var(--line);font-family:'DM Serif Display',Georgia,serif;font-size:20px;color:var(--ink)}
+.tile.on{background:var(--panel);box-shadow:inset 0 0 0 2px var(--accent),0 3px 0 var(--accent)}
+.tile.used{opacity:.25;box-shadow:inset 0 0 0 2px var(--line)}
+.steps{display:flex;gap:6px;margin-top:6px;flex-wrap:nowrap}
+.step{white-space:nowrap;border:0;border-radius:999px;padding:5px 10px;font:800 12px Nunito,system-ui,sans-serif;display:inline-flex;align-items:center;gap:5px;background:var(--lock);color:var(--muted)}
+.step.ok{background:#DDEFEA;color:#0E5A60}.step.go{background:var(--red);color:#FFFFFF}
 .vin.small{font-family:Nunito,system-ui,sans-serif;font-size:16px;min-height:48px;margin-top:8px}
 .notice{background:var(--panel);border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);padding:6px 16px}
 .notice p{font-size:19px;margin:10px 0;cursor:pointer}
@@ -507,9 +515,10 @@ function viewPath() {
   }).join("") + "</div>";
   h += '<div class="banner"><img src="' + ch.img + '" alt=""><div class="cap"><div class="kick" style="color:var(--muted)">Życie, rodzina i przyjaciele · Kapitel ' + (D.chapters.indexOf(ch) + 1) + " von 4</div><h3>" + esc(ch.title) + ' <span class="lvl">' + ch.level + '</span></h3><div class="sub">' + esc(ch.de) + "</div>";
   if (total) h += '<div class="mini" style="color:var(--muted)"><div class="bar dark"><i style="width:' + (100 * nDone / total) + '%"></i></div><span>' + nDone + " von " + total + "</span></div>";
+  if (ls.length && gatePct()) { const nT = ls.filter(l => S.done[l.id] && passed(l)).length, eb = examBest(ch.id); h += '<div class="sub" style="margin-top:6px">Jede Lektion: <b>1 Lernen</b>, dann <b>2 Test</b> (' + gatePct() + ' %). Am Ende die <b>Kapitelprüfung</b>.<br>Gelernt ' + nDone + "/" + ls.length + " · Tests " + nT + "/" + ls.length + " · Prüfung " + (up.length ? "später" : eb != null && examOK(ch.id) ? "bestanden" : "offen") + "</div>"; }
   h += "</div></div>";
   if (!ls.length) return h + '<div class="card center" style="margin-top:14px"><img src="img/sleeping.webp" alt="" height="130" class="mascot"><p><b>Dieses Kapitel kommt später.</b><br><span class="sub">Erst wird Kapitel 1 fertig gebaut.</span></p></div>';
-  const xs = [26, 150, 54, 170, 36, 140];
+  const xs = [18, 96, 40, 112, 26, 80];
   const items = ls.map((l, i) => ({l, i, st: S.done[l.id] && passed(l) ? "done" : (l === nl ? "cur" : "lock")})).concat(up.map((t, j) => ({l: {title: t}, i: ls.length + j, st: "soon"})));
   if (!up.length) items.push({exam: true, l: {title: "Kapitelprüfung " + ch.level, id: ch.id}, i: ls.length, st: examBest(ch.id) != null && examOK(ch.id) && gatePct() ? "done" : chapterReady(ch.id) ? "cur" : "lock"});
   h += '<div class="path">';
@@ -527,12 +536,19 @@ function viewPath() {
       h += '<div style="display:flex;align-items:center;margin-left:' + x + 'px"><button class="node ' + it.st + '" data-act="exam" data-st="' + it.st + '" data-id="' + ch.id + '"><span class="dot" style="width:' + size + "px;height:" + size + "px;background:" + (it.st === "done" ? "var(--green)" : it.st === "cur" ? "#F2B705" : "var(--lock)") + ";box-shadow:0 5px 0 " + (it.st === "done" ? "#0E5A60" : it.st === "cur" ? "#9A7300" : "var(--lockSh)") + '"><span style="color:' + (it.st === "lock" ? "var(--muted)" : "#FFFFFF") + '">' + ic(it.st === "done" ? "check" : "trophy", 26, 2.5) + '</span></span><span><span class="t" style="display:block">' + esc(it.l.title) + '</span><span class="s">' + sub + "</span></span></button>" + (it.st === "cur" ? '<img src="img/happy.webp" alt="" class="mascotcur">' : "") + "</div>";
       return;
     }
-    const sub = it.st === "done" ? "Lektion " + (it.i + 1) + bk + " · geschafft" : it.st === "cur" ? "Lektion " + (it.i + 1) + bk + (S.done[it.l.id] ? " · Test offen" + (bestPct(it.l.id) != null ? ", bisher " + bestPct(it.l.id) + " %" : "") : " · jetzt dran") : it.st === "lock" ? "Lektion " + (it.i + 1) + bk + " · " + esc(it.l.de) : "Lektion " + (it.i + 1) + " · bald";
+    const sub = it.st === "soon" ? "Lektion " + (it.i + 1) + " · bald" : "Lektion " + (it.i + 1) + bk + (it.st === "lock" ? " · " + esc(it.l.de) : "");
+    let steps = "";
+    if (it.st === "done" || it.st === "cur") {
+      const ld = !!S.done[it.l.id], b = bestPct(it.l.id), tp = passed(it.l);
+      steps = '<div class="steps"><button class="step ' + (ld ? "ok" : "go") + '" data-act="open" data-id="' + it.l.id + '">' + ic(ld ? "check" : "play", 13, 3) + " 1 Lernen</button>";
+      if (gatePct()) steps += '<button class="step ' + (tp ? "ok" : ld ? "go" : "") + '" data-act="' + (ld ? "testStart" : "tLock") + '" data-id="' + it.l.id + '">' + ic(tp ? "check" : ld ? "play" : "lock", 13, 3) + " 2 Test" + (b != null ? " · " + b + " %" : "") + "</button>";
+      steps += "</div>";
+    }
     h += '<div style="display:flex;align-items:center;margin-left:' + x + 'px"><button class="node ' + it.st + '" data-act="node" data-st="' + it.st + '" data-id="' + (it.l.id || "") + '">';
     h += '<span class="dot" style="width:' + size + "px;height:" + size + "px;background:" + bg + ";box-shadow:0 5px 0 " + sh + (it.st === "cur" ? ",0 0 0 6px rgba(217,164,59,.4)" : "") + '">' + inner + "</span>";
     h += '<span><span class="t" style="display:block">' + esc(it.l.title) + '</span><span class="s">' + sub + "</span></span></button>";
     if (it.st === "cur") h += '<img src="img/happy.webp" alt="" class="mascotcur">';
-    h += "</div>";
+    h += "</div>" + (steps ? '<div style="margin:-4px 0 0 ' + Math.min(x + size + 12, 128) + 'px">' + steps + "</div>" : "");
   });
   h += "</div>";
   if (D.book) h += '<div class="card" style="margin-top:18px"><div class="kick" style="color:var(--muted)">Begleitbuch, kostenlos</div><b class="serif" style="font-weight:400;font-size:21px">' + esc(D.book.title) + '</b><p class="sub" style="margin:4px 0 10px">Die Lektionen folgen den Themen und der Grammatik dieses Buchs. Bei jeder Lektion steht die passende Einheit, zum Beispiel „Buch 2C“.</p>' + D.book.links.map(([t, u]) => '<a class="booklink" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + " " + ic("arrow", 16, 2.5) + "</a>").join("") + "</div>";
@@ -576,7 +592,7 @@ function pickEx(c, pl) {
   const r = c.reps || 0;
   if (r === 0 || c.ivl === 0 || (c.lapses && Date.now() - (c.last || 0) < DAY)) return "choice";
   if (r < 3) return (hsh(pl) + r) % 2 ? "listen" : "flash";
-  return (hsh(pl) + r) % 2 ? "type" : "speak";
+  return (hsh(pl) + r) % 2 ? "rev" : "speak";
 }
 function choices(pl) {
   const w = VW[pl], pool = Object.values(VW).filter(x => x.pl !== pl && x.de !== w.de);
@@ -606,6 +622,7 @@ function prepItem(it) {
   it.ex = it.drill ? "choice" : pickEx(S.cards[it.id] || {}, pl);
   if (it.ex === "listen" && !speechOK && !audioFile(pl)) it.ex = "flash";
   if (it.ex === "choice" || it.ex === "listen") it.opts = choices(pl);
+  if (it.ex === "rev") { const w = VW[pl], pool = shuf(Object.values(VW).filter(x => x.pl !== pl && x.de !== w.de && (x.pack === w.pack || Math.random() < .3))).map(x => x.pl); it.opts = shuf([pl].concat(pool.filter((x, i, a) => a.indexOf(x) === i).slice(0, 3))); }
 }
 // Ton zum aktuellen Schritt automatisch abspielen (nicht, wenn das Wort die Lösung wäre)
 function vAuto() {
@@ -709,6 +726,12 @@ function viewVItem() {
     return h + (it.flipped ? rateRow(it.id) : '<button class="btn primary block" style="margin-top:14px;min-height:60px" data-act="vFlip">Aufdecken</button>');
   }
   const pl = it.id.slice(2), w = VW[pl];
+  if (it.ex === "rev") {
+    h += '<div class="rcard" style="min-height:170px"><div class="q">Wie heißt das auf Polnisch?</div><div class="f" style="font-family:Nunito,system-ui,sans-serif;font-weight:800">' + esc(w.de) + "</div><div>" + gtag(w.g) + "</div></div>";
+    h += '<div class="opts" style="margin-top:12px">' + it.opts.map((o, i) => '<button data-act="vPick" data-i="' + i + '" class="serif2 ' + (it.res ? (o === w.pl ? "ok" : i === it.ans ? "bad" : "") : "") + '"' + (it.res ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div>";
+    if (it.res) h += '<div class="center" style="margin:0 0 12px">' + spkBtn(w.pl, "Anhören und laut nachsprechen") + "</div>" + exampleBox(w) + '<button class="btn primary block" style="min-height:58px;margin-top:6px" data-act="vNext">Weiter ' + ic("arrow", 20) + "</button>";
+    return h;
+  }
   if (it.ex === "choice" || it.ex === "listen") {
     if (it.ex === "choice") h += '<div class="rcard" style="min-height:170px"><div class="q">Was bedeutet das?</div><div class="f">' + esc(w.pl) + "</div><div>" + gtag(w.g) + "</div>" + ctxLine(w) + "</div>";
     else h += '<div class="rcard" style="min-height:170px"><div class="q">Hör zu. Was bedeutet das?</div>' + (it.res ? '<div class="f">' + esc(w.pl) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(w.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 44) + "</button>") + "</div>";
@@ -1599,6 +1622,12 @@ const gatePct = () => S.set.gate == null ? 90 : S.set.gate;
 const bestPct = id => (S.pass || {})[id];
 const passed = l => !gatePct() || (bestPct(l.id) || 0) >= gatePct();
 const stripP = w => w.replace(/[„”“"!?.,:;…–]/g, "");
+
+function mkBuild(c, pool, sec) {
+  const toks = c[0].split(" ").map(stripP).filter(Boolean); if (toks.length < 2 || toks.length > 8) return null;
+  const extra = shuf([...new Set(pool.flatMap(x => x.split(" ").map(stripP)))].filter(w => w && !toks.some(t => t.toLowerCase() === w.toLowerCase()))).slice(0, toks.length <= 3 ? 2 : 3);
+  return {sec, t: "build", q: c[1], a: c[0], tiles: shuf(toks.concat(extra)), sel: []};
+}
 function genTest(l) {
   const Q = [], others = D.lessons.filter(x => x.id !== l.id);
   const pickDe = (right, pool) => shuf([right].concat(shuf(pool.filter(x => x && x !== right)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)));
@@ -1618,14 +1647,14 @@ function genTest(l) {
     Q.push({t: "gap", q: shown, de: ln.sense, a: g.w, full: lineText(ln), o: pickDe(g.w, toks.filter(w => w.toLowerCase() !== g.w.toLowerCase()))});
   });
   (l.qa || []).slice(0, 2).forEach(q => { const all = D.lessons.flatMap(x => (x.qa || []).map(y => y.a)); Q.push({t: "qa", q: q.q, who: q.who, a: q.a, o: pickDe(q.a, shuf(all))}); });
-  shuf((l.words || []).filter(w => w[0].length <= 16)).slice(0, 2).forEach(w => Q.push({t: "type", q: w[1], a: w[0]}));
+  shuf(l.chunks).map(c => mkBuild(c, chPl.slice(0, 40), undefined)).filter(Boolean).slice(0, 2).forEach(q => Q.push(q));
   return shuf(Q).slice(0, 14);
 }
 function startTest(id) {
   const l = D.lessons.find(x => x.id === id); stopSpeech(); ui.lesson = null;
   ui.test = {id, q: genTest(l), i: 0, pts: 0, wrong: [], res: null, phase: "intro"}; render(); window.scrollTo(0, 0);
 }
-const TQ = {read: "Was bedeutet der Satz?", case: "Welche Form passt?", mean: "Was bedeutet das?", listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", gap: "Welches Wort fehlt?", qa: "Welche Antwort passt?", type: "Schreib es auf Polnisch"};
+const TQ = {read: "Was bedeutet der Satz?", case: "Welche Form passt?", mean: "Was bedeutet das?", listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", gap: "Welches Wort fehlt?", qa: "Welche Antwort passt?", build: "Bau den Satz auf Polnisch"};
 function viewTest() {
   const T = ui.test, EX = T.kind === "exam", l = EX ? {title: "Kapitelprüfung " + D.chapters.find(c => c.id === T.id).level} : D.lessons.find(x => x.id === T.id), n = T.q.length, need = gatePct() || (EX ? 60 : 0);
   let h = '<div class="lhead"><div class="row"><button class="iconbtn" data-act="testQuit" aria-label="Test beenden">' + ic("close") + '</button><div style="flex:1"><div class="kick" style="color:var(--muted)">' + (EX ? (T.phase === "q" ? EXSEC.find(x => x[0] === T.q[T.i].sec)[1] : "Prüfung") : "Abschlusstest") + (T.phase === "q" ? " · Frage " + (T.i + 1) + " von " + n : "") + '</div><div class="serif" style="font-size:21px">' + esc(l.title) + "</div></div></div>";
@@ -1633,7 +1662,7 @@ function viewTest() {
   h += '</div><div class="scroll" style="padding-bottom:130px">';
   if (T.phase === "intro") {
     const b = EX ? examBest(T.id) : bestPct(T.id);
-    h += '<div class="center"><img src="img/thinking.webp" alt="" class="mascot" style="max-height:180px"></div><div class="card"><b>' + n + (EX ? ' Fragen aus dem ganzen Kapitel</b><p class="sub">Wie bei der echten Prüfung in fünf Teilen: ' + EXSEC.map(x => x[1] + " (" + T.q.filter(q => q.sec === x[0]).length + ")").join(", ") + ". Zum Bestehen brauchst du <b>" + need + " %</b>. Danach geht es mit dem nächsten Kapitel weiter. Nimm dir etwa 15 Minuten Zeit.</p>" : ' Fragen zur Lektion</b><p class="sub">Hören, Bedeutung, Lückensätze, Antworten und Schreiben. Zum Bestehen brauchst du <b>' + need + ' %</b>. Erst dann ist die nächste Lektion frei.</p>') + (b != null ? '<p class="sub" style="margin-bottom:0">Dein bestes Ergebnis bisher: ' + b + " %</p>" : "") + "</div>";
+    h += '<div class="center"><img src="img/thinking.webp" alt="" class="mascot" style="max-height:180px"></div><div class="card"><b>' + n + (EX ? ' Fragen aus dem ganzen Kapitel</b><p class="sub">Wie bei der echten Prüfung in fünf Teilen: ' + EXSEC.map(x => x[1] + " (" + T.q.filter(q => q.sec === x[0]).length + ")").join(", ") + ". Zum Bestehen brauchst du <b>" + need + " %</b>. Danach geht es mit dem nächsten Kapitel weiter. Nimm dir etwa 15 Minuten Zeit.</p>" : ' Fragen zur Lektion</b><p class="sub">Hören, Bedeutung, Lückensätze, Antworten und Satzbau. Zum Bestehen brauchst du <b>' + need + ' %</b>. Erst dann ist die nächste Lektion frei.</p>') + (b != null ? '<p class="sub" style="margin-bottom:0">Dein bestes Ergebnis bisher: ' + b + " %</p>" : "") + "</div>";
     h += '<button class="btn red block" style="min-height:58px" data-act="testGo">' + ic("play") + ' Test starten</button>' + (EX ? '<button class="btn ghost block" style="margin-top:10px" data-act="testQuit">Später</button>' : '<button class="btn ghost block" style="margin-top:10px" data-act="open" data-id="' + T.id + '">Erst die Lektion nochmal durchgehen</button>');
     return h + "</div>";
   }
@@ -1655,12 +1684,12 @@ function viewTest() {
   else if (q.t === "qa") h += '<div class="big">' + esc(q.q) + '</div><button class="linkbtn" style="color:#FFFFFF;padding-left:0" data-act="vSay" data-w="' + esc(q.q) + '">' + ic("spk", 16) + " Anhören</button>";
   else h += '<div class="big">' + esc(q.q) + "</div>";
   h += "</div>";
-  if (q.t === "type") {
+  if (q.t === "build") {
+    h += '<div class="bslots">' + (q.sel.length ? q.sel.map(k => '<button class="tile on" data-act="bOut" data-k="' + k + '"' + (T.res ? " disabled" : "") + ">" + esc(q.tiles[k]) + "</button>").join("") : '<span class="sub">Tippe die Wörter in der richtigen Reihenfolge an</span>') + "</div>";
     if (!T.res) {
-      h += '<input id="vin" class="vin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Polnisch …">';
-      h += '<div class="kbd">' + "ąćęłńóśźż".split("").map(c => '<button data-act="vKey" data-c="' + c + '">' + c + "</button>").join("") + "</div>";
-      h += '<button class="btn primary block" style="min-height:58px;margin-top:12px" data-act="testType">Prüfen</button>';
-    } else h += '<div class="fb ' + (T.res === "bad" ? "bad" : "ok") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><b>' + {ok: "Richtig!", almost: "Fast, halber Punkt. Achte auf die Sonderzeichen.", bad: "Leider falsch."}[T.res] + '</b><div class="serif" style="font-size:24px;margin-top:4px">' + esc(q.a) + "</div></div>";
+      h += '<div class="bpool">' + q.tiles.map((w, k) => '<button class="tile' + (q.sel.includes(k) ? " used" : "") + '" data-act="bIn" data-k="' + k + '"' + (q.sel.includes(k) ? " disabled" : "") + ">" + esc(w) + "</button>").join("") + "</div>";
+      h += '<button class="btn primary block" style="min-height:58px;margin-top:12px" data-act="bCheck"' + (q.sel.length ? "" : " disabled") + ">Prüfen</button>";
+    } else h += '<div class="fb ' + (T.res === "bad" ? "bad" : "ok") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><b>' + (T.res === "ok" ? "Richtig! Sag ihn einmal laut." : "Leider falsch. So ist es richtig:") + '</b><div class="serif" style="font-size:24px;margin-top:4px">' + esc(q.a) + "</div></div>";
   } else {
     h += '<div class="opts" style="margin-top:12px">' + q.o.map((o, i) => '<button data-act="testPick" data-i="' + i + '" class="' + (q.t === "rev" || q.t === "gap" || q.t === "qa" || q.t === "case" ? "serif2 " : "") + (T.res ? (o === q.a ? "ok" : i === T.ans ? "bad" : "") : "") + '"' + (T.res ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div>";
   }
@@ -1680,7 +1709,7 @@ function testScore(r, you) {
 const examBest = ch => (S.exam || {})[ch];
 const examOK = ch => !gatePct() || (examBest(ch) || 0) >= gatePct();
 const chapterReady = ch => { const ls = lessonsOf(ch); return ls.length > 0 && !(D.upcoming[ch] || []).length && ls.every(l => S.done[l.id] && passed(l)); };
-const EXSEC = [["hoeren", "Hören"], ["lesen", "Lesen"], ["wort", "Wortschatz"], ["gram", "Grammatik"], ["schreiben", "Schreiben"]];
+const EXSEC = [["hoeren", "Hören"], ["lesen", "Lesen"], ["wort", "Wortschatz"], ["gram", "Grammatik"], ["satz", "Satzbau"]];
 function genExam(ch) {
   const ls = lessonsOf(ch), Q = [];
   const pick4 = (right, pool) => shuf([right].concat(shuf(pool.filter(x => x && x !== right)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)));
@@ -1697,7 +1726,7 @@ function genExam(ch) {
     const g = cand[Math.floor(Math.random() * cand.length)];
     Q.push({sec: "gram", t: "gap", q: ln.t.map((t, i) => i === g.i ? t[0].replace(stripP(t[0]), "___") : t[0]).join(" "), de: ln.sense, a: g.w, full: lineText(ln), o: pick4(g.w, toks.filter(w => w.toLowerCase() !== g.w.toLowerCase()))});
   });
-  shuf(words.filter(w => w[0].length <= 16)).slice(0, 4).forEach(w => Q.push({sec: "schreiben", t: "type", q: w[1], a: w[0]}));
+  shuf(chunks).map(c => mkBuild(c, chunks.map(x => x[0]), "satz")).filter(Boolean).slice(0, 4).forEach(q => Q.push(q));
   return Q;
 }
 function startExam(ch) {
@@ -1814,6 +1843,10 @@ const A = {
   testQuit() { stopSpeech(); ui.test = null; ui.tab = "path"; render(); },
   testRetry() { ui.test.kind === "exam" ? startExam(ui.test.id) : startTest(ui.test.id); ui.test.phase = "q"; render(); const q = ui.test.q[0]; if (q.t === "listen" || q.t === "qa") say(q.q); },
   testPick(d) { const T = ui.test, q = T.q[T.i]; if (T.res) return; T.ans = +d.i; testScore(q.o[T.ans] === q.a ? "ok" : "bad", q.o[T.ans]); render(); if (q.t !== "mean" && q.t !== "rev") 0; else if (q.t === "rev") say(q.a); else say(q.q); },
+  tLock() { toast("Erst die Lektion durchgehen (Schritt 1), dann kommt der Test.", "img/thinking.webp"); },
+  bIn(d) { const q = ui.test.q[ui.test.i]; if (ui.test.res || q.sel.includes(+d.k)) return; q.sel.push(+d.k); say(q.tiles[+d.k]); render(); },
+  bOut(d) { const q = ui.test.q[ui.test.i]; if (ui.test.res) return; q.sel = q.sel.filter(k => k !== +d.k); render(); },
+  bCheck() { const q = ui.test.q[ui.test.i], you = q.sel.map(k => q.tiles[k]).join(" "); if (!you) return; const n = x => stripP(x).toLowerCase().replace(/\s+/g, " ").trim(); testScore(n(you) === n(q.a) ? "ok" : "bad", you); render(); say(q.a); },
   testType() {
     const T = ui.test, q = T.q[T.i], i = $("#vin"), t = vNorm(i ? i.value : ""); if (!t) return;
     const target = vNorm(q.a); testScore(t === target ? "ok" : vStrip(t) === vStrip(target) ? "almost" : "bad", i.value.trim()); render(); say(q.a);
@@ -1990,7 +2023,7 @@ const A = {
   vRate(d) { const it = ui.vt.q[0]; let g = +d.g; if (it.hint && g > 2) g = 2; vGrade(it, g); vAdvance(); },
   vPick(d) {
     const it = ui.vt.q[0]; if (it.res) return;
-    it.ans = +d.i; const w = VW[it.id.slice(2)], ok = it.opts[it.ans] === w.de;
+    it.ans = +d.i; const w = VW[it.id.slice(2)], ok = it.opts[it.ans] === (it.ex === "rev" ? w.pl : w.de);
     it.res = ok ? "ok" : "bad"; vGrade(it, ok ? 3 : 1); render(); say(w.pl);
   },
   vKey(d) {
