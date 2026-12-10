@@ -261,7 +261,7 @@ const DAY = 864e5;
 
 /* ---------- State ---------- */
 const DEF = () => ({v: 1, updated: 0, pts: 0, done: {}, cards: {}, days: {}, badges: {}, reviews: 0,
-  set: {theme: "auto", decode: "immer", rate: 0.85, sound: true, goalApp: 30, goalListen: 20, goalSpeak: 10, voice: "", multi: true, natural: true, newPerDay: 15, showDe: false, rec: false, ctx: true, planMin: 15, planTalk: true}});
+  set: {theme: "auto", decode: "immer", rate: 0.85, sound: true, goalApp: 30, goalListen: 20, goalSpeak: 10, voice: "", multi: true, natural: true, newPerDay: 15, gate: 90, showDe: false, rec: false, ctx: true, planMin: 15, planTalk: true}});
 let S = DEF();
 try { const r = JSON.parse(localStorage.getItem("polski-v1") || "null"); if (r && r.v) S = Object.assign(DEF(), r, {set: Object.assign(DEF().set, r.set || {})}); } catch (e) {}
 let D = null;                      // lesson data
@@ -473,7 +473,7 @@ const ORN = '<svg class="orn" width="150" height="150" viewBox="0 0 100 100" ari
 function minutes(sec) { return Math.floor(sec / 60); }
 function weekMin(k) { let t = 0; const d = new Date(); for (let i = 0; i < 7; i++) { t += (S.days[ymd(d)] || {})[k] || 0; d.setDate(d.getDate() - 1); } return Math.floor(t / 60); }
 function greeting() { const h = new Date().getHours(); return h < 11 ? "Dzień dobry" : h < 18 ? "Cześć" : "Dobry wieczór"; }
-function nextLesson() { return D.lessons.find(l => !S.done[l.id]); }
+function nextLesson() { return D.lessons.find(l => !S.done[l.id] || !passed(l)); }
 function candleChip() {
   const lit = (S.days[today()] || {}).act, n = streak();
   return '<button class="chip" data-act="tab" data-v="progress" aria-label="Lernserie: ' + n + ' Tage"><img src="img/kwiat.webp" alt="" class="' + (lit ? "" : "off") + '"><span class="serif" style="font-size:17px">' + n + (n === 1 ? " dzień" : " dni") + "</span></button>";
@@ -483,7 +483,7 @@ function viewPath() {
   const r = dayRec(today()), nl = nextLesson(), due = dueCards().length;
   const pa = Math.min(100, 100 * r.app / 60 / S.set.goalApp), pl = Math.min(100, 100 * r.listen / 60 / S.set.goalListen);
   let cta;
-  if (nl && !(due >= 15)) cta = '<button class="btn light" data-act="open" data-id="' + nl.id + '">Weiter: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>";
+  if (nl && !(due >= 15)) cta = S.done[nl.id] && gatePct() ? '<button class="btn light" data-act="testStart" data-id="' + nl.id + '">Test: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>" : '<button class="btn light" data-act="open" data-id="' + nl.id + '">Weiter: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>";
   else if (due) cta = '<button class="btn light" data-act="tab" data-v="review">' + due + " Sätze wiederholen " + ic("arrow", 18, 2.5) + "</button>";
   else cta = '<button class="btn light" data-act="tab" data-v="listen">Jetzt hören ' + ic("arrow", 18, 2.5) + "</button>";
   const ch = D.chapters.find(c => c.id === ui.chapter), ls = lessonsOf(ch.id), up = D.upcoming[ch.id] || [];
@@ -504,7 +504,7 @@ function viewPath() {
   h += "</div></div>";
   if (!ls.length) return h + '<div class="card center" style="margin-top:14px"><img src="img/sleeping.webp" alt="" height="130" class="mascot"><p><b>Dieses Kapitel kommt später.</b><br><span class="sub">Erst wird Kapitel 1 fertig gebaut.</span></p></div>';
   const xs = [26, 150, 54, 170, 36, 140];
-  const items = ls.map((l, i) => ({l, i, st: S.done[l.id] ? "done" : (l === nl ? "cur" : "lock")})).concat(up.map((t, j) => ({l: {title: t}, i: ls.length + j, st: "soon"})));
+  const items = ls.map((l, i) => ({l, i, st: S.done[l.id] && passed(l) ? "done" : (l === nl ? "cur" : "lock")})).concat(up.map((t, j) => ({l: {title: t}, i: ls.length + j, st: "soon"})));
   h += '<div class="path">';
   let prevC = null;
   items.forEach((it, k) => {
@@ -515,7 +515,7 @@ function viewPath() {
     const sh = it.st === "done" ? "#0E5A60" : it.st === "cur" ? "#7A0A1C" : "var(--lockSh)";
     const inner = it.st === "done" ? '<span style="color:#FFFFFF">' + ic("check", 26, 3) + "</span>" : it.st === "cur" ? '<span style="color:#FFFFFF">' + ic("play", 30) + "</span>" : '<span style="color:var(--muted)">' + ic("lock", 22) + "</span>";
     const bk = it.l.book ? " · Buch " + it.l.book : "";
-    const sub = it.st === "done" ? "Lektion " + (it.i + 1) + bk + " · geschafft" : it.st === "cur" ? "Lektion " + (it.i + 1) + bk + " · jetzt dran" : it.st === "lock" ? "Lektion " + (it.i + 1) + bk + " · " + esc(it.l.de) : "Lektion " + (it.i + 1) + " · bald";
+    const sub = it.st === "done" ? "Lektion " + (it.i + 1) + bk + " · geschafft" : it.st === "cur" ? "Lektion " + (it.i + 1) + bk + (S.done[it.l.id] ? " · Test offen" + (bestPct(it.l.id) != null ? ", bisher " + bestPct(it.l.id) + " %" : "") : " · jetzt dran") : it.st === "lock" ? "Lektion " + (it.i + 1) + bk + " · " + esc(it.l.de) : "Lektion " + (it.i + 1) + " · bald";
     h += '<div style="display:flex;align-items:center;margin-left:' + x + 'px"><button class="node ' + it.st + '" data-act="node" data-st="' + it.st + '" data-id="' + (it.l.id || "") + '">';
     h += '<span class="dot" style="width:' + size + "px;height:" + size + "px;background:" + bg + ";box-shadow:0 5px 0 " + sh + (it.st === "cur" ? ",0 0 0 6px rgba(217,164,59,.4)" : "") + '">' + inner + "</span>";
     h += '<span><span class="t" style="display:block">' + esc(it.l.title) + '</span><span class="s">' + sub + "</span></span></button>";
@@ -848,7 +848,7 @@ function modeSeg() {
 function viewLesson() {
   const L = ui.lesson, l = L.l;
   if (L.phase === "finish") {
-    return '<div class="scroll center" style="padding-top:40px"><img src="img/celebrating.webp" alt="" class="mascot" style="max-height:260px"><h1 class="page">Brawo, ' + NAME + '!</h1><p>Lektion „' + esc(l.title) + '“ ist geschafft.</p><p class="sub">' + (l.chunks.length + (l.words || []).length) + " Sätze und Wörter sind jetzt in deiner Wiederholung. Morgen fragt dich der Drache danach.</p>" + '<p class="serif" style="font-size:22px;color:var(--accent)">+50 Punkte</p><button class="btn red block" data-act="closeLesson">Zurück zum Lernweg</button></div>';
+    return '<div class="scroll center" style="padding-top:40px"><img src="img/celebrating.webp" alt="" class="mascot" style="max-height:260px"><h1 class="page">Brawo, ' + NAME + '!</h1><p>Lektion „' + esc(l.title) + '“ ist geschafft.</p><p class="sub">' + (l.chunks.length + (l.words || []).length) + " Sätze und Wörter sind jetzt in deiner Wiederholung. Morgen fragt dich der Drache danach.</p>" + '<p class="serif" style="font-size:22px;color:var(--accent)">+50 Punkte</p>' + (gatePct() && !passed(l) ? '<button class="btn red block" style="min-height:58px" data-act="testStart" data-id="' + l.id + '">Zum Abschlusstest (' + gatePct() + ' % nötig)</button><button class="btn ghost block" style="margin-top:10px" data-act="closeLesson">Später</button>' : (gatePct() ? '<button class="btn ghost block" data-act="testStart" data-id="' + l.id + '">Test nochmal machen</button>' : "") + '<button class="btn red block" style="margin-top:10px" data-act="closeLesson">Zurück zum Lernweg</button>') + "</div>";
   }
   let h = '<div class="lhead"><div class="row"><button class="iconbtn" data-act="closeLesson" aria-label="Lektion schließen">' + ic("close") + '</button><div style="flex:1"><div class="kick" style="color:var(--muted)">' + (L.phase === "grammar" ? "Entdeckt" : "Schritt " + (L.step + 1) + " von 5 · " + STEPS[L.step]) + '</div><div class="serif" style="font-size:21px">' + esc(l.title) + "</div></div></div>";
   h += '<div class="steps">' + STEPS.map((_, i) => '<i class="' + (L.phase === "grammar" || i < L.step ? "d" : i === L.step ? "c" : "") + '"></i>').join("") + "</div></div>";
@@ -1580,6 +1580,84 @@ function viewReadCard() {
   }, {passive: true});
 })();
 
+
+/* ---------- Abschlusstest: erst mit genug Prozent zur nächsten Lektion ---------- */
+const gatePct = () => S.set.gate == null ? 90 : S.set.gate;
+const bestPct = id => (S.pass || {})[id];
+const passed = l => !gatePct() || (bestPct(l.id) || 0) >= gatePct();
+const stripP = w => w.replace(/[„”“"!?.,:;…–]/g, "");
+function genTest(l) {
+  const Q = [], others = D.lessons.filter(x => x.id !== l.id);
+  const pickDe = (right, pool) => shuf([right].concat(shuf(pool.filter(x => x && x !== right)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)));
+  const otherWordsDe = others.flatMap(x => (x.words || []).map(w => w[1])).concat(Object.values(VW).slice(0, 400).map(w => w.de));
+  shuf(l.words || []).slice(0, 4).forEach(w => Q.push({t: "mean", q: w[0], a: w[1], o: pickDe(w[1], (l.words || []).map(x => x[1]).concat(shuf(otherWordsDe).slice(0, 10)))}));
+  const ch = shuf(l.chunks.slice());
+  const chDe = l.chunks.map(c => c[1]).concat(others.flatMap(x => x.chunks.map(c => c[1])));
+  const chPl = l.chunks.map(c => c[0]).concat(others.flatMap(x => x.chunks.map(c => c[0])));
+  ch.slice(0, 3).forEach(c => Q.push({t: "listen", q: c[0], a: c[1], o: pickDe(c[1], shuf(l.chunks.map(x => x[1])).concat(shuf(chDe).slice(0, 6)))}));
+  ch.slice(3, 5).forEach(c => Q.push({t: "rev", q: c[1], a: c[0], o: pickDe(c[0], shuf(l.chunks.map(x => x[0])).concat(shuf(chPl).slice(0, 6)))}));
+  const toks = [...new Set(l.lines.flatMap(x => x.t.slice(1).map(t => stripP(t[0]))).filter(w => w.length > 2 && !/^[A-ZŁŚŻŹĆ]/.test(w)))];
+  shuf(l.lines.filter(x => x.t.length >= 3)).slice(0, 2).forEach(ln => {
+    const cand = ln.t.map((t, i) => ({w: stripP(t[0]), i})).filter(x => x.i > 0 && x.w.length > 2 && !/^[A-ZŁŚŻŹĆ]/.test(x.w));
+    if (!cand.length) return;
+    const g = cand[Math.floor(Math.random() * cand.length)];
+    const shown = ln.t.map((t, i) => i === g.i ? t[0].replace(stripP(t[0]), "___") : t[0]).join(" ");
+    Q.push({t: "gap", q: shown, de: ln.sense, a: g.w, full: lineText(ln), o: pickDe(g.w, toks.filter(w => w.toLowerCase() !== g.w.toLowerCase()))});
+  });
+  (l.qa || []).slice(0, 2).forEach(q => { const all = D.lessons.flatMap(x => (x.qa || []).map(y => y.a)); Q.push({t: "qa", q: q.q, who: q.who, a: q.a, o: pickDe(q.a, shuf(all))}); });
+  shuf((l.words || []).filter(w => w[0].length <= 16)).slice(0, 2).forEach(w => Q.push({t: "type", q: w[1], a: w[0]}));
+  return shuf(Q).slice(0, 14);
+}
+function startTest(id) {
+  const l = D.lessons.find(x => x.id === id); stopSpeech(); ui.lesson = null;
+  ui.test = {id, q: genTest(l), i: 0, pts: 0, wrong: [], res: null, phase: "intro"}; render(); window.scrollTo(0, 0);
+}
+const TQ = {mean: "Was bedeutet das?", listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", gap: "Welches Wort fehlt?", qa: "Welche Antwort passt?", type: "Schreib es auf Polnisch"};
+function viewTest() {
+  const T = ui.test, l = D.lessons.find(x => x.id === T.id), n = T.q.length, need = gatePct();
+  let h = '<div class="lhead"><div class="row"><button class="iconbtn" data-act="testQuit" aria-label="Test beenden">' + ic("close") + '</button><div style="flex:1"><div class="kick" style="color:var(--muted)">Abschlusstest' + (T.phase === "q" ? " · Frage " + (T.i + 1) + " von " + n : "") + '</div><div class="serif" style="font-size:21px">' + esc(l.title) + "</div></div></div>";
+  if (T.phase === "q") h += '<div class="bar dark" style="margin-top:8px;height:8px"><i style="width:' + (100 * T.i / n) + '%"></i></div>';
+  h += '</div><div class="scroll" style="padding-bottom:130px">';
+  if (T.phase === "intro") {
+    const b = bestPct(T.id);
+    h += '<div class="center"><img src="img/thinking.webp" alt="" class="mascot" style="max-height:180px"></div><div class="card"><b>' + n + ' Fragen zur Lektion</b><p class="sub">Hören, Bedeutung, Lückensätze, Antworten und Schreiben. Zum Bestehen brauchst du <b>' + need + ' %</b>. Erst dann ist die nächste Lektion frei.</p>' + (b != null ? '<p class="sub" style="margin-bottom:0">Dein bestes Ergebnis bisher: ' + b + " %</p>" : "") + "</div>";
+    h += '<button class="btn red block" style="min-height:58px" data-act="testGo">' + ic("play") + ' Test starten</button><button class="btn ghost block" style="margin-top:10px" data-act="open" data-id="' + T.id + '">Erst die Lektion nochmal durchgehen</button>';
+    return h + "</div>";
+  }
+  if (T.phase === "end") {
+    const pct = Math.round(100 * T.pts / n), ok = pct >= need, nl = nextLesson();
+    h += '<div class="center"><img src="img/' + (ok ? "celebrating" : "thinking") + '.webp" alt="" class="mascot" style="max-height:200px"><div class="serif" style="font-size:64px;line-height:1;color:' + (ok ? "var(--ok)" : "var(--red)") + '">' + pct + ' %</div><p style="font-size:18px;margin:8px 0 4px"><b>' + (ok ? "Bestanden!" : "Noch nicht bestanden") + '</b></p><p class="sub">' + (ok ? (nl ? "Die nächste Lektion ist frei." : "Alle Lektionen in diesem Kapitel sind geschafft.") : "Du brauchst " + need + " %. Schau dir die Fehler an und versuch es noch einmal, die Fragen sind dann neu gemischt.") + "</p></div>";
+    if (T.wrong.length) h += '<div class="h2">Deine Fehler</div><div class="card">' + T.wrong.map(w => '<div class="jrow" style="display:block"><div class="sub">' + esc(w.q) + '</div><div><b style="color:var(--ok)">' + esc(w.a) + "</b>" + (w.you ? ' <span class="sub">· du: <s>' + esc(w.you) + "</s></span>" : "") + "</div></div>").join("") + "</div>";
+    h += ok ? (nl ? '<button class="btn red block" style="min-height:58px" data-act="open" data-id="' + nl.id + '">Weiter mit „' + esc(nl.title) + '“</button>' : "") + '<button class="btn ghost block" style="margin-top:10px" data-act="testQuit">Zum Lernweg</button>'
+      : '<button class="btn red block" style="min-height:58px" data-act="testRetry">Nochmal versuchen</button><button class="btn ghost block" style="margin-top:10px" data-act="open" data-id="' + T.id + '">Lektion wiederholen</button>';
+    return h + "</div>";
+  }
+  const q = T.q[T.i];
+  h += '<div class="qcard"><div class="kick">' + TQ[q.t] + '</div>';
+  if (q.t === "listen") h += T.res ? '<div class="big">' + esc(q.q) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(q.q) + '" aria-label="Nochmal anhören">' + ic("spk", 40) + "</button>";
+  else if (q.t === "gap") h += '<div class="big">' + esc(T.res ? q.full : q.q).replace("___", '<span class="gap">　　　</span>') + '</div><div style="opacity:.9">' + esc(q.de) + "</div>";
+  else if (q.t === "qa") h += '<div class="big">' + esc(q.q) + '</div><button class="linkbtn" style="color:#FFFFFF;padding-left:0" data-act="vSay" data-w="' + esc(q.q) + '">' + ic("spk", 16) + " Anhören</button>";
+  else h += '<div class="big">' + esc(q.q) + "</div>";
+  h += "</div>";
+  if (q.t === "type") {
+    if (!T.res) {
+      h += '<input id="vin" class="vin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Polnisch …">';
+      h += '<div class="kbd">' + "ąćęłńóśźż".split("").map(c => '<button data-act="vKey" data-c="' + c + '">' + c + "</button>").join("") + "</div>";
+      h += '<button class="btn primary block" style="min-height:58px;margin-top:12px" data-act="testType">Prüfen</button>';
+    } else h += '<div class="fb ' + (T.res === "bad" ? "bad" : "ok") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><b>' + {ok: "Richtig!", almost: "Fast, halber Punkt. Achte auf die Sonderzeichen.", bad: "Leider falsch."}[T.res] + '</b><div class="serif" style="font-size:24px;margin-top:4px">' + esc(q.a) + "</div></div>";
+  } else {
+    h += '<div class="opts" style="margin-top:12px">' + q.o.map((o, i) => '<button data-act="testPick" data-i="' + i + '" class="' + (q.t === "rev" || q.t === "gap" || q.t === "qa" ? "serif2 " : "") + (T.res ? (o === q.a ? "ok" : i === T.ans ? "bad" : "") : "") + '"' + (T.res ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div>";
+  }
+  if (T.res) h += '<button class="btn primary block" style="min-height:58px" data-act="testNext">' + (T.i + 1 < n ? "Weiter" : "Ergebnis") + " " + ic("arrow", 20) + "</button>";
+  return h + "</div>";
+}
+function testScore(r, you) {
+  const T = ui.test, q = T.q[T.i];
+  T.res = r; T.pts += r === "ok" ? 1 : r === "almost" ? .5 : 0;
+  if (r !== "ok") T.wrong.push({q: q.t === "gap" ? q.q : q.q, a: q.t === "gap" ? q.full : q.a, you});
+  r === "ok" ? sfx.ok() : sfx.bad();
+}
+
 /* ---------- Settings ---------- */
 function sheet() {
   const seg = (key, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button data-act="setv" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (String(S.set[key]) === String(v)) + '">' + t + "</button>").join("") + "</div>";
@@ -1597,6 +1675,7 @@ function sheet() {
   else if (speechOK && svVoices.length === 1) h += '<p class="note">Für verschiedene Stimmen auf dem iPhone weitere polnische Stimmen laden und die App neu starten.</p>';
   if (speechOK && !svVoice) h += '<p class="note">iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Polnisch, dort eine Stimme laden.</p>';
   h += "<label>Töne</label>" + seg("sound", [[true, "An"], [false, "Aus"]]);
+  h += "<label>Abschlusstest zum Freischalten der nächsten Lektion</label>" + seg("gate", [[0, "Aus"], [80, "80 %"], [90, "90 %"], [100, "100 %"]]);
   h += "<label>Tagesplan: Länge eines Blocks</label>" + seg("planMin", [[10, "10 Min"], [15, "15 Min"], [20, "20 Min"]]);
   h += "<label>Tagesplan: Block „Freies Sprechen“</label>" + seg("planTalk", [[true, "Mit"], [false, "Ohne"]]);
   h += "<label>Eigene Aufnahmen zum Vergleichen</label>" + seg("rec", [[false, "Aus"], [true, "An"]]) + '<p class="note">An: Beim Shadowing, im Hörtraining und bei der Challenge kannst du dich aufnehmen und mit dem Original vergleichen. Die Aufnahmen bleiben nur auf deinem iPhone und werden nicht gespeichert.</p>';
@@ -1622,10 +1701,11 @@ function applyTheme() {
 function render() {
   applyTheme();
   if (!D) return;
-  const key = ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
+  const key = ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
   const y = key === lastKey ? window.scrollY : 0;
   let h;
   if (ui.lesson) h = viewLesson();
+  else if (ui.test) h = viewTest();
   else {
     const v = ui.tab === "path" ? viewPath() : ui.tab === "review" ? viewReview() : ui.tab === "listen" ? viewListen() : ui.tab === "speak" ? viewSpeak() : viewProgress();
     h = '<main class="scroll' + (PT ? " withplan" : "") + '">' + v + "</main>" + tabbar() + planBar();
@@ -1680,10 +1760,30 @@ const A = {
   testVoice() { say("Cześć, " + NAME + "! Witaj w aplikacji Polski. Jak się dzisiaj masz?"); },
   rateSet(d) { S.set.rate = +d.v; save(); storyPlayer.playbackRate = Math.min(1.3, Math.max(0.6, S.set.rate / 0.85)); render(); },
   decode(d) { S.set.decode = d.v; save(); render(); },
-  open(d) { openLesson(d.id); },
+  open(d) { ui.test = null; openLesson(d.id); },
+  testStart(d) { startTest(d.id); },
+  testGo() { ui.test.phase = "q"; render(); const q = ui.test.q[0]; if (q.t === "listen" || q.t === "qa") say(q.q); },
+  testQuit() { stopSpeech(); ui.test = null; ui.tab = "path"; render(); },
+  testRetry() { startTest(ui.test.id); ui.test.phase = "q"; render(); const q = ui.test.q[0]; if (q.t === "listen" || q.t === "qa") say(q.q); },
+  testPick(d) { const T = ui.test, q = T.q[T.i]; if (T.res) return; T.ans = +d.i; testScore(q.o[T.ans] === q.a ? "ok" : "bad", q.o[T.ans]); render(); if (q.t !== "mean" && q.t !== "rev") 0; else if (q.t === "rev") say(q.a); else say(q.q); },
+  testType() {
+    const T = ui.test, q = T.q[T.i], i = $("#vin"), t = vNorm(i ? i.value : ""); if (!t) return;
+    const target = vNorm(q.a); testScore(t === target ? "ok" : vStrip(t) === vStrip(target) ? "almost" : "bad", i.value.trim()); render(); say(q.a);
+  },
+  testNext() {
+    const T = ui.test; T.i++; T.res = null; T.ans = null;
+    if (T.i >= T.q.length) {
+      const pct = Math.round(100 * T.pts / T.q.length); S.pass = S.pass || {};
+      const was = passed(D.lessons.find(x => x.id === T.id));
+      S.pass[T.id] = Math.max(S.pass[T.id] || 0, pct); T.phase = "end";
+      if (pct >= gatePct()) { sfx.done(); if (!was) addPts(20); } save(); render(); window.scrollTo(0, 0); return;
+    }
+    render(); window.scrollTo(0, 0); const q = T.q[T.i]; if (q.t === "listen" || q.t === "qa") say(q.q);
+  },
   node(d) {
-    if (d.st === "done" || d.st === "cur") openLesson(d.id);
-    else if (d.st === "lock") toast("Schließe zuerst die vorige Lektion ab.", "img/thinking.webp");
+    if (d.st === "cur" && S.done[d.id] && gatePct()) startTest(d.id);
+    else if (d.st === "done" || d.st === "cur") openLesson(d.id);
+    else if (d.st === "lock") toast(gatePct() ? "Bestehe zuerst den Test der vorigen Lektion mit " + gatePct() + " %." : "Schließe zuerst die vorige Lektion ab.", "img/thinking.webp");
     else toast("Diese Lektion kommt bald.", "img/sleeping.webp");
   },
   closeLesson() { stopSpeech(); Rec.reset(); ui.lesson = null; render(); },
@@ -1892,7 +1992,7 @@ addEventListener("pageshow", () => render());
 
 /* ---------- Boot ---------- */
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); navigator.serviceWorker.ready.then(r => { if (r.active) r.active.postMessage("cacheAudio"); }).catch(() => {}); }
-document.addEventListener("keydown", e => { if (e.target && e.target.id === "vin" && e.key === "Enter") { e.preventDefault(); A.vCheck(); } });
+document.addEventListener("keydown", e => { if (e.target && e.target.id === "vin" && e.key === "Enter") { e.preventDefault(); ui.test ? A.testType() : A.vCheck(); } });
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest(".kbd button")) e.preventDefault(); });
 document.addEventListener("change", e => {
   if (e.target && e.target.id === "impf" && e.target.files[0]) { e.target.files[0].text().then(t => { $("#imp").value = t; }); }
