@@ -209,6 +209,8 @@ details.rule summary::after{content:" ▾";color:var(--muted)}
 .whit{color:var(--ok);border-bottom:2px solid var(--ok)}.wmiss{color:var(--bad);border-bottom:2px dashed var(--bad)}
 .seg button{font-size:13px}
 .stline{padding:10px 8px;border-radius:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.stgo{flex:none;width:30px;height:30px;margin-top:3px;border-radius:50%;border:0;background:var(--line);color:var(--ink);display:grid;place-items:center}
+.stline.cur .stgo{background:var(--red);color:#FFFFFF}
 .stline:last-child{border-bottom:0}.stline.cur{background:rgba(242,183,5,.18)}
 .now .bigspk{background:rgba(255,255,255,.22)}
 .booklink{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--accent);font-weight:800;text-decoration:none}
@@ -1266,8 +1268,9 @@ function viewStory() {
   h += speedRow();
   const showDeSt = S.set.showDe || ui.storyDe;
   h += '<div style="display:flex;justify-content:flex-end"><button class="linkbtn" data-act="stDe">' + (showDeSt ? "Deutsch ausblenden" : "Deutsch einblenden") + "</button></div>";
-  h += '<div class="card">' + st.lines.map((l, i) => '<div class="stline" id="stl-' + i + '" data-act="stSeek" data-i="' + i + '"><div class="serif" style="font-size:20px">' + esc(l[0]) + "</div>" + (showDeSt ? '<div class="sub">' + esc(l[1]) + "</div>" : "") + "</div>").join("") + "</div>";
-  return h + '<p class="note">Tippe auf einen Satz, um dorthin zu springen. Auf dem Sperrbildschirm kannst du pausieren und weiterspielen.</p>';
+  h += '<p class="note" style="margin-top:0">' + ic("play", 13) + " springt zu diesem Satz. Ein Wort antippen zeigt Übersetzung und Fall, und es kommt in deine Vokabeln.</p>";
+  h += '<div class="card">' + st.lines.map((l, i) => '<div class="stline" id="stl-' + i + '" style="display:flex;gap:10px;align-items:flex-start"><button class="stgo" data-act="stSeek" data-i="' + i + '" aria-label="Ab hier abspielen">' + ic("play", 14) + '</button><div style="flex:1"><div class="serif" style="font-size:20px">' + tapLine(l[0], st.gl && st.gl[i], "s:" + st.id + "|" + i) + "</div>" + (showDeSt ? '<div class="sub">' + esc(l[1]) + "</div>" : "") + "</div></div>").join("") + "</div>";
+  return h + '<p class="note">Auf dem Sperrbildschirm kannst du pausieren und weiterspielen.</p>';
 }
 function storyIdx() {
   const st = ST && ST.stories.find(x => x.id === ui.storyOn), f = st && storyFile(st.id); if (!f) return -1;
@@ -1563,7 +1566,7 @@ function tapLine(t, gl, key) {
   return out + esc(t.slice(last));
 }
 function twGet(k, i) {
-  const [id, li] = k.split("|"), x = TX.texts.find(t => t.id === id); if (!x) return null;
+  const [id, li] = k.split("|"), x = id.startsWith("s:") ? ST && ST.stories.find(t => t.id === id.slice(2)) : TX.texts.find(t => t.id === id); if (!x) return null;
   const text = li === "m" ? x.model : x.lines[+li][0], gl = li === "m" ? x.glm : x.gl[+li];
   return {a: gl[i], form: text.match(WRE)[i], ex: text, exDe: li === "m" ? "" : x.lines[+li][1]};
 }

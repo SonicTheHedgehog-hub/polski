@@ -1,91 +1,3524 @@
-{"stories": [
-{"id": "smok", "level": "A1", "title": "Smok, który lubił pierogi", "de": "Der Drache, der Piroggen mochte", "lines": [
-["W Krakowie, pod zamkiem, mieszka smok.", "In Krakau, unter dem Schloss, wohnt ein Drache."],
-["Smok jest duży i zielony.", "Der Drache ist groß und grün."],
-["Ma długi ogon i małe skrzydła.", "Er hat einen langen Schwanz und kleine Flügel."],
-["Rano smok jest zawsze głodny.", "Morgens hat der Drache immer Hunger."],
-["Nie lubi ryb i nie lubi mięsa.", "Er mag keinen Fisch und kein Fleisch."],
-["Smok lubi tylko pierogi.", "Der Drache mag nur Piroggen."],
-["Pewnego dnia smok idzie do miasta.", "Eines Tages geht der Drache in die Stadt."],
-["Na rynku jest dużo ludzi.", "Auf dem Marktplatz sind viele Leute."],
-["Ludzie patrzą na smoka i krzyczą: „Smok! Smok!”", "Die Leute sehen den Drachen und schreien: „Ein Drache! Ein Drache!“"],
-["Smok jest smutny. Nie chce nikogo straszyć.", "Der Drache ist traurig. Er will niemanden erschrecken."],
-["Wchodzi do małej restauracji.", "Er geht in ein kleines Restaurant."],
-["Za stołem stoi starsza pani.", "Hinter dem Tisch steht eine ältere Dame."],
-["„Dzień dobry” – mówi smok. – „Czy są pierogi?”", "„Guten Tag“, sagt der Drache. „Gibt es Piroggen?“"],
-["Pani się uśmiecha. „Oczywiście! Ruskie czy z mięsem?”", "Die Dame lächelt. „Natürlich! Mit Kartoffeln und Quark oder mit Fleisch?“"],
-["„Ruskie, proszę. Dwadzieścia!”", "„Mit Kartoffeln und Quark, bitte. Zwanzig Stück!“"],
-["Smok je powoli. Pierogi są ciepłe i bardzo smaczne.", "Der Drache isst langsam. Die Piroggen sind warm und sehr lecker."],
-["„Ile płacę?” – pyta smok.", "„Wie viel zahle ich?“, fragt der Drache."],
-["„Nic” – mówi pani. – „Ale jutro pomożesz mi w kuchni.”", "„Nichts“, sagt die Dame. „Aber morgen hilfst du mir in der Küche.“"],
-["Od tego dnia smok pracuje w restauracji.", "Seit diesem Tag arbeitet der Drache im Restaurant."],
-["Gotuje wodę i piecze ciasto swoim ogniem.", "Er kocht Wasser und backt Kuchen mit seinem Feuer."],
-["A ludzie już się go nie boją.", "Und die Leute haben keine Angst mehr vor ihm."],
-["Przychodzą codziennie i mówią: „Dzień dobry, smoku!”", "Sie kommen jeden Tag und sagen: „Guten Tag, Drache!“"]
-]},
-{"id": "mieszkanie", "level": "A1", "title": "Nowe mieszkanie", "de": "Die neue Wohnung", "lines": [
-["Semyon ma nowe mieszkanie w Gdańsku.", "Semyon hat eine neue Wohnung in Danzig."],
-["Mieszkanie jest małe, ale bardzo jasne.", "Die Wohnung ist klein, aber sehr hell."],
-["Ma dwa pokoje, kuchnię i łazienkę.", "Sie hat zwei Zimmer, eine Küche und ein Bad."],
-["Okna są duże, a z balkonu widać morze.", "Die Fenster sind groß, und vom Balkon sieht man das Meer."],
-["W sobotę przychodzi Ola. Ola to przyjaciółka Semyona.", "Am Samstag kommt Ola. Ola ist eine Freundin von Semyon."],
-["„Cześć! Ale ładnie!” – mówi Ola.", "„Hallo! Wie schön!“, sagt Ola."],
-["„Dziękuję. Ale jeszcze nie mam stołu” – mówi Semyon.", "„Danke. Aber ich habe noch keinen Tisch“, sagt Semyon."],
-["„I nie mam krzeseł. Mam tylko łóżko i jedną lampę.”", "„Und ich habe keine Stühle. Ich habe nur ein Bett und eine Lampe.“"],
-["Ola się śmieje. „Nie ma problemu. Mój wujek ma stary stół.”", "Ola lacht. „Kein Problem. Mein Onkel hat einen alten Tisch.“"],
-["Po południu jadą samochodem do wujka.", "Am Nachmittag fahren sie mit dem Auto zum Onkel."],
-["Wujek mieszka na wsi, niedaleko miasta.", "Der Onkel wohnt auf dem Land, nicht weit von der Stadt."],
-["Stół jest ciężki, ale piękny.", "Der Tisch ist schwer, aber schön."],
-["Wujek daje im też dwa krzesła i szafę.", "Der Onkel gibt ihnen auch zwei Stühle und einen Schrank."],
-["Wieczorem wszystko stoi w mieszkaniu.", "Am Abend steht alles in der Wohnung."],
-["Semyon gotuje zupę, a Ola kupuje chleb.", "Semyon kocht Suppe, und Ola kauft Brot."],
-["Siedzą przy nowym stole i jedzą kolację.", "Sie sitzen am neuen Tisch und essen zu Abend."],
-["„Teraz to jest prawdziwy dom” – mówi Ola.", "„Jetzt ist das ein richtiges Zuhause“, sagt Ola."],
-["Semyon patrzy na morze i myśli: „Tak. Jestem w domu.”", "Semyon schaut aufs Meer und denkt: „Ja. Ich bin zu Hause.“"]
-]},
-{"id": "babcia", "level": "A1", "title": "Niedziela u babci", "de": "Sonntag bei Oma", "lines": [
-["W niedzielę Semyon jedzie do babci Oli.", "Am Sonntag fährt Semyon zu Olas Oma."],
-["Babcia mieszka w starym domu z ogrodem.", "Die Oma wohnt in einem alten Haus mit Garten."],
-["W ogrodzie są jabłonie i dużo kwiatów.", "Im Garten stehen Apfelbäume und viele Blumen."],
-["Babcia czeka przy drzwiach.", "Oma wartet an der Tür."],
-["„Witajcie, dzieci! Zapraszam do środka!”", "„Willkommen, Kinder! Kommt herein!“"],
-["W kuchni pachnie ciastem i kawą.", "In der Küche riecht es nach Kuchen und Kaffee."],
-["Na stole jest zupa, ziemniaki, kurczak i sałatka.", "Auf dem Tisch stehen Suppe, Kartoffeln, Hähnchen und Salat."],
-["„Jedzcie, jedzcie! Jesteście za chudzi!” – mówi babcia.", "„Esst, esst! Ihr seid zu dünn!“, sagt Oma."],
-["Semyon je dwa talerze zupy.", "Semyon isst zwei Teller Suppe."],
-["Potem je kurczaka z ziemniakami.", "Dann isst er Hähnchen mit Kartoffeln."],
-["„Jeszcze trochę?” – pyta babcia.", "„Noch ein bisschen?“, fragt Oma."],
-["„Dziękuję, już nie mogę!” – mówi Semyon.", "„Danke, ich kann nicht mehr!“, sagt Semyon."],
-["Ale babcia już kroi ciasto.", "Aber Oma schneidet schon den Kuchen."],
-["To szarlotka, ciasto z jabłkami z ogrodu.", "Das ist Szarlotka, ein Kuchen mit Äpfeln aus dem Garten."],
-["Semyon je kawałek. Potem drugi.", "Semyon isst ein Stück. Dann ein zweites."],
-["Po obiedzie babcia pokazuje stare zdjęcia.", "Nach dem Essen zeigt Oma alte Fotos."],
-["„Tu jestem ja. Mam dwadzieścia lat.”", "„Hier bin ich. Da bin ich zwanzig Jahre alt.“"],
-["„Pani była bardzo piękna!” – mówi Semyon.", "„Sie waren sehr schön!“, sagt Semyon."],
-["Babcia się śmieje. „Byłam? Jestem nadal!”", "Oma lacht. „Waren? Ich bin es immer noch!“"],
-["Wieczorem Semyon wraca do domu z ciastem w torbie.", "Am Abend fährt Semyon mit Kuchen in der Tasche nach Hause."],
-["Babcia zawsze daje coś na drogę.", "Oma gibt einem immer etwas für den Weg mit."]
-]},
-{"id": "klucze", "level": "A1", "title": "Gdzie są klucze?", "de": "Wo sind die Schlüssel?", "lines": [
-["Jest poniedziałek. Semyon musi iść do pracy.", "Es ist Montag. Semyon muss zur Arbeit."],
-["Ale nie może znaleźć kluczy.", "Aber er kann die Schlüssel nicht finden."],
-["Szuka w kuchni. Nie ma.", "Er sucht in der Küche. Nichts."],
-["Szuka w łazience. Też nie ma.", "Er sucht im Bad. Auch nichts."],
-["Patrzy pod łóżkiem i za szafą.", "Er schaut unter dem Bett und hinter dem Schrank."],
-["Jest już ósma. Autobus odjeżdża za dziesięć minut.", "Es ist schon acht. Der Bus fährt in zehn Minuten."],
-["Semyon dzwoni do Oli.", "Semyon ruft Ola an."],
-["„Ola, nie mam kluczy! Co mam robić?”", "„Ola, ich finde meine Schlüssel nicht! Was soll ich tun?“"],
-["„Spokojnie. Gdzie byłeś wczoraj wieczorem?”", "„Ruhig. Wo warst du gestern Abend?“"],
-["„Byłem w domu. Czytałem książkę na balkonie.”", "„Ich war zu Hause. Ich habe auf dem Balkon ein Buch gelesen.“"],
-["„A potem?”", "„Und dann?“"],
-["„Potem zrobiłem herbatę i poszedłem spać.”", "„Dann habe ich Tee gemacht und bin schlafen gegangen.“"],
-["„Sprawdź na balkonie” – mówi Ola.", "„Schau auf dem Balkon nach“, sagt Ola."],
-["Semyon idzie na balkon.", "Semyon geht auf den Balkon."],
-["Na małym stoliku leży książka.", "Auf dem kleinen Tisch liegt das Buch."],
-["Pod książką leżą klucze!", "Unter dem Buch liegen die Schlüssel!"],
-["„Mam je! Dziękuję, jesteś genialna!”", "„Ich hab sie! Danke, du bist genial!“"],
-["Semyon biegnie na przystanek.", "Semyon rennt zur Haltestelle."],
-["Autobus właśnie przyjeżdża.", "Der Bus kommt gerade."],
-["W autobusie Semyon się uśmiecha. Książka była naprawdę dobra.", "Im Bus lächelt Semyon. Das Buch war wirklich gut."]
-]}
-]}
+{
+ "stories": [
+  {
+   "id": "smok",
+   "level": "A1",
+   "title": "Smok, który lubił pierogi",
+   "de": "Der Drache, der Piroggen mochte",
+   "lines": [
+    [
+     "W Krakowie, pod zamkiem, mieszka smok.",
+     "In Krakau, unter dem Schloss, wohnt ein Drache."
+    ],
+    [
+     "Smok jest duży i zielony.",
+     "Der Drache ist groß und grün."
+    ],
+    [
+     "Ma długi ogon i małe skrzydła.",
+     "Er hat einen langen Schwanz und kleine Flügel."
+    ],
+    [
+     "Rano smok jest zawsze głodny.",
+     "Morgens hat der Drache immer Hunger."
+    ],
+    [
+     "Nie lubi ryb i nie lubi mięsa.",
+     "Er mag keinen Fisch und kein Fleisch."
+    ],
+    [
+     "Smok lubi tylko pierogi.",
+     "Der Drache mag nur Piroggen."
+    ],
+    [
+     "Pewnego dnia smok idzie do miasta.",
+     "Eines Tages geht der Drache in die Stadt."
+    ],
+    [
+     "Na rynku jest dużo ludzi.",
+     "Auf dem Marktplatz sind viele Leute."
+    ],
+    [
+     "Ludzie patrzą na smoka i krzyczą: „Smok! Smok!”",
+     "Die Leute sehen den Drachen und schreien: „Ein Drache! Ein Drache!“"
+    ],
+    [
+     "Smok jest smutny. Nie chce nikogo straszyć.",
+     "Der Drache ist traurig. Er will niemanden erschrecken."
+    ],
+    [
+     "Wchodzi do małej restauracji.",
+     "Er geht in ein kleines Restaurant."
+    ],
+    [
+     "Za stołem stoi starsza pani.",
+     "Hinter dem Tisch steht eine ältere Dame."
+    ],
+    [
+     "„Dzień dobry” – mówi smok. – „Czy są pierogi?”",
+     "„Guten Tag“, sagt der Drache. „Gibt es Piroggen?“"
+    ],
+    [
+     "Pani się uśmiecha. „Oczywiście! Ruskie czy z mięsem?”",
+     "Die Dame lächelt. „Natürlich! Mit Kartoffeln und Quark oder mit Fleisch?“"
+    ],
+    [
+     "„Ruskie, proszę. Dwadzieścia!”",
+     "„Mit Kartoffeln und Quark, bitte. Zwanzig Stück!“"
+    ],
+    [
+     "Smok je powoli. Pierogi są ciepłe i bardzo smaczne.",
+     "Der Drache isst langsam. Die Piroggen sind warm und sehr lecker."
+    ],
+    [
+     "„Ile płacę?” – pyta smok.",
+     "„Wie viel zahle ich?“, fragt der Drache."
+    ],
+    [
+     "„Nic” – mówi pani. – „Ale jutro pomożesz mi w kuchni.”",
+     "„Nichts“, sagt die Dame. „Aber morgen hilfst du mir in der Küche.“"
+    ],
+    [
+     "Od tego dnia smok pracuje w restauracji.",
+     "Seit diesem Tag arbeitet der Drache im Restaurant."
+    ],
+    [
+     "Gotuje wodę i piecze ciasto swoim ogniem.",
+     "Er kocht Wasser und backt Kuchen mit seinem Feuer."
+    ],
+    [
+     "A ludzie już się go nie boją.",
+     "Und die Leute haben keine Angst mehr vor ihm."
+    ],
+    [
+     "Przychodzą codziennie i mówią: „Dzień dobry, smoku!”",
+     "Sie kommen jeden Tag und sagen: „Guten Tag, Drache!“"
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "Kraków",
+      "Krakau",
+      "Lokativ Sg. m · nach w (Kraków → Krakowie)",
+      "m"
+     ],
+     [
+      "pod",
+      "unter",
+      "Präposition · Ort → Instrumental",
+      ""
+     ],
+     [
+      "zamek",
+      "Schloss, Burg",
+      "Instrumental Sg. m · nach pod (zamek → zamkiem)",
+      "m"
+     ],
+     [
+      "mieszkać",
+      "wohnen",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ]
+    ],
+    [
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "duży",
+      "groß",
+      "Nominativ Sg. m · passt zu smok",
+      ""
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "zielony",
+      "grün",
+      "Nominativ Sg. m",
+      ""
+     ]
+    ],
+    [
+     [
+      "mieć",
+      "haben",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "długi",
+      "lang",
+      "Akkusativ Sg. m · passt zu ogon",
+      ""
+     ],
+     [
+      "ogon",
+      "Schwanz",
+      "Akkusativ Sg. m (= Nominativ, weil unbelebt) · nach mieć",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Akkusativ Pl. n · passt zu skrzydła",
+      ""
+     ],
+     [
+      "skrzydło",
+      "Flügel",
+      "Akkusativ Pl. n · nach mieć",
+      "n"
+     ]
+    ],
+    [
+     [
+      "rano",
+      "morgens",
+      "Adverb",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "zawsze",
+      "immer",
+      "Adverb",
+      ""
+     ],
+     [
+      "głodny",
+      "hungrig",
+      "Nominativ Sg. m · „jest głodny“ = hat Hunger",
+      ""
+     ]
+    ],
+    [
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "lubić",
+      "mögen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "ryba",
+      "Fisch",
+      "Genitiv Pl. f · nach Verneinung steht der Genitiv",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "lubić",
+      "mögen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "mięso",
+      "Fleisch",
+      "Genitiv Sg. n · nach Verneinung steht der Genitiv",
+      "n"
+     ]
+    ],
+    [
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "lubić",
+      "mögen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "tylko",
+      "nur",
+      "Partikel",
+      ""
+     ],
+     [
+      "pieróg",
+      "Pirogge",
+      "Akkusativ Pl. m (= Nominativ) · nach lubić",
+      "m"
+     ]
+    ],
+    [
+     [
+      "pewien",
+      "ein gewisser",
+      "Genitiv Sg. m · „pewnego dnia“ = eines Tages",
+      ""
+     ],
+     [
+      "dzień",
+      "Tag",
+      "Genitiv Sg. m · Zeitangabe „eines Tages“ (dzień → dnia)",
+      "m"
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "iść",
+      "gehen (zu Fuß)",
+      "Präsens, er/sie · unvollendet",
+      ""
+     ],
+     [
+      "do",
+      "zu, in",
+      "Präposition + Genitiv · Richtung",
+      ""
+     ],
+     [
+      "miasto",
+      "Stadt",
+      "Genitiv Sg. n · nach do",
+      "n"
+     ]
+    ],
+    [
+     [
+      "na",
+      "auf",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "rynek",
+      "Markt, Marktplatz",
+      "Lokativ Sg. m · nach na (rynek → rynku)",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "„jest“ = es gibt, ist",
+      ""
+     ],
+     [
+      "dużo",
+      "viel",
+      "nach dużo folgt der Genitiv",
+      ""
+     ],
+     [
+      "ludzie",
+      "Leute, Menschen",
+      "Genitiv Pl. · nach dużo (ludzie → ludzi)",
+      "pl"
+     ]
+    ],
+    [
+     [
+      "ludzie",
+      "Leute, Menschen",
+      "Nominativ Pl. (Mehrzahl von człowiek)",
+      "pl"
+     ],
+     [
+      "patrzeć",
+      "schauen",
+      "Präsens, sie (Pl.) · „patrzeć na“ + Akkusativ",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · hier + Akkusativ",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Akkusativ Sg. m · belebt, darum = Genitiv: smoka",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "krzyczeć",
+      "schreien",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m (Ausruf)",
+      "m"
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m (Ausruf)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "smutny",
+      "traurig",
+      "Nominativ Sg. m",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "chcieć",
+      "wollen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "nikt",
+      "niemand",
+      "Genitiv: nikogo · nach Verneinung",
+      ""
+     ],
+     [
+      "straszyć",
+      "erschrecken, Angst machen",
+      "Infinitiv · unvollendet",
+      ""
+     ]
+    ],
+    [
+     [
+      "wchodzić",
+      "hineingehen",
+      "Präsens, er/sie · unvollendet (Paar: wejść)",
+      ""
+     ],
+     [
+      "do",
+      "in, zu",
+      "Präposition + Genitiv · Richtung",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Genitiv Sg. f · passt zu restauracji",
+      ""
+     ],
+     [
+      "restauracja",
+      "Restaurant",
+      "Genitiv Sg. f · nach do",
+      "f"
+     ]
+    ],
+    [
+     [
+      "za",
+      "hinter",
+      "Präposition · Ort → Instrumental",
+      ""
+     ],
+     [
+      "stół",
+      "Tisch",
+      "Instrumental Sg. m · nach za (stół → stołem)",
+      "m"
+     ],
+     [
+      "stać",
+      "stehen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "starszy",
+      "älter",
+      "Nominativ Sg. f (Steigerung von stary) · passt zu pani",
+      ""
+     ],
+     [
+      "pani",
+      "Frau, Dame",
+      "Nominativ Sg. f",
+      "f"
+     ]
+    ],
+    [
+     [
+      "dzień",
+      "Tag",
+      "„Dzień dobry“ = Guten Tag",
+      "m"
+     ],
+     [
+      "dobry",
+      "gut",
+      "Nominativ Sg. m",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "czy",
+      "ob (Fragewort)",
+      "leitet Ja/Nein-Fragen ein",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, sie (Pl.) · „czy są …?“ = gibt es …?",
+      ""
+     ],
+     [
+      "pieróg",
+      "Pirogge",
+      "Nominativ Pl. m",
+      "m"
+     ]
+    ],
+    [
+     [
+      "pani",
+      "Frau, Dame",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen · gehört zu uśmiechać się",
+      ""
+     ],
+     [
+      "uśmiechać się",
+      "lächeln",
+      "Präsens, er/sie · unvollendet",
+      ""
+     ],
+     [
+      "oczywiście",
+      "natürlich",
+      "Adverb",
+      ""
+     ],
+     [
+      "ruski",
+      "„russisch“: Piroggen mit Kartoffeln und Quark",
+      "Nominativ Pl. · „pierogi ruskie“",
+      ""
+     ],
+     [
+      "czy",
+      "oder (in Fragen)",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "mięso",
+      "Fleisch",
+      "Instrumental Sg. n · nach z",
+      "n"
+     ]
+    ],
+    [
+     [
+      "ruski",
+      "„russisch“: Piroggen mit Kartoffeln und Quark",
+      "Nominativ Pl. · „pierogi ruskie“",
+      ""
+     ],
+     [
+      "prosić",
+      "bitten",
+      "„proszę“ = bitte",
+      ""
+     ],
+     [
+      "dwadzieścia",
+      "zwanzig",
+      "Zahlwort",
+      ""
+     ]
+    ],
+    [
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "jeść",
+      "essen",
+      "Präsens, er/sie (je) · unvollendet",
+      ""
+     ],
+     [
+      "powoli",
+      "langsam",
+      "Adverb",
+      ""
+     ],
+     [
+      "pieróg",
+      "Pirogge",
+      "Nominativ Pl. m",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "ciepły",
+      "warm",
+      "Nominativ Pl. (Sachform)",
+      ""
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "bardzo",
+      "sehr",
+      "Adverb",
+      ""
+     ],
+     [
+      "smaczny",
+      "lecker",
+      "Nominativ Pl. (Sachform)",
+      ""
+     ]
+    ],
+    [
+     [
+      "ile",
+      "wie viel",
+      "Fragewort",
+      ""
+     ],
+     [
+      "płacić",
+      "zahlen",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "pytać",
+      "fragen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ]
+    ],
+    [
+     [
+      "nic",
+      "nichts",
+      "Pronomen",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "pani",
+      "Frau, Dame",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "jutro",
+      "morgen",
+      "Adverb",
+      ""
+     ],
+     [
+      "pomóc",
+      "helfen (vollendet)",
+      "Futur, du · vollendetes Präsens = Zukunft",
+      ""
+     ],
+     [
+      "ja",
+      "ich",
+      "Dativ: mi = mir · „pomóc komuś“ + Dativ",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "kuchnia",
+      "Küche",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ]
+    ],
+    [
+     [
+      "od",
+      "seit, von",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "ten",
+      "dieser",
+      "Genitiv Sg. m · passt zu dnia",
+      ""
+     ],
+     [
+      "dzień",
+      "Tag",
+      "Genitiv Sg. m · nach od (dzień → dnia)",
+      "m"
+     ],
+     [
+      "smok",
+      "Drache",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "pracować",
+      "arbeiten",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "restauracja",
+      "Restaurant",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ]
+    ],
+    [
+     [
+      "gotować",
+      "kochen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "woda",
+      "Wasser",
+      "Akkusativ Sg. f",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "piec",
+      "backen",
+      "Präsens, er/sie (piecze)",
+      ""
+     ],
+     [
+      "ciasto",
+      "Kuchen",
+      "Akkusativ Sg. n (= Nominativ)",
+      "n"
+     ],
+     [
+      "swój",
+      "sein (eigenes)",
+      "Instrumental Sg. m · passt zu ogniem",
+      ""
+     ],
+     [
+      "ogień",
+      "Feuer",
+      "Instrumental Sg. m · Werkzeug ohne Präposition: „mit seinem Feuer“ (ogień → ogniem)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "a",
+      "und, aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "ludzie",
+      "Leute, Menschen",
+      "Nominativ Pl.",
+      "pl"
+     ],
+     [
+      "już",
+      "schon · mit nie: nicht mehr",
+      "Partikel",
+      ""
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen · gehört zu bać się",
+      ""
+     ],
+     [
+      "on",
+      "er",
+      "Genitiv: go = ihn · „bać się“ + Genitiv",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "bać się",
+      "Angst haben",
+      "Präsens, sie (Pl.) · steht mit Genitiv",
+      ""
+     ]
+    ],
+    [
+     [
+      "przychodzić",
+      "kommen",
+      "Präsens, sie (Pl.) · unvollendet (Paar: przyjść)",
+      ""
+     ],
+     [
+      "codziennie",
+      "täglich",
+      "Adverb",
+      ""
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "dzień",
+      "Tag",
+      "„Dzień dobry“ = Guten Tag",
+      "m"
+     ],
+     [
+      "dobry",
+      "gut",
+      "Nominativ Sg. m",
+      ""
+     ],
+     [
+      "smok",
+      "Drache",
+      "Vokativ Sg. m (Anrede): smoku!",
+      "m"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mieszkanie",
+   "level": "A1",
+   "title": "Nowe mieszkanie",
+   "de": "Die neue Wohnung",
+   "lines": [
+    [
+     "Semyon ma nowe mieszkanie w Gdańsku.",
+     "Semyon hat eine neue Wohnung in Danzig."
+    ],
+    [
+     "Mieszkanie jest małe, ale bardzo jasne.",
+     "Die Wohnung ist klein, aber sehr hell."
+    ],
+    [
+     "Ma dwa pokoje, kuchnię i łazienkę.",
+     "Sie hat zwei Zimmer, eine Küche und ein Bad."
+    ],
+    [
+     "Okna są duże, a z balkonu widać morze.",
+     "Die Fenster sind groß, und vom Balkon sieht man das Meer."
+    ],
+    [
+     "W sobotę przychodzi Ola. Ola to przyjaciółka Semyona.",
+     "Am Samstag kommt Ola. Ola ist eine Freundin von Semyon."
+    ],
+    [
+     "„Cześć! Ale ładnie!” – mówi Ola.",
+     "„Hallo! Wie schön!“, sagt Ola."
+    ],
+    [
+     "„Dziękuję. Ale jeszcze nie mam stołu” – mówi Semyon.",
+     "„Danke. Aber ich habe noch keinen Tisch“, sagt Semyon."
+    ],
+    [
+     "„I nie mam krzeseł. Mam tylko łóżko i jedną lampę.”",
+     "„Und ich habe keine Stühle. Ich habe nur ein Bett und eine Lampe.“"
+    ],
+    [
+     "Ola się śmieje. „Nie ma problemu. Mój wujek ma stary stół.”",
+     "Ola lacht. „Kein Problem. Mein Onkel hat einen alten Tisch.“"
+    ],
+    [
+     "Po południu jadą samochodem do wujka.",
+     "Am Nachmittag fahren sie mit dem Auto zum Onkel."
+    ],
+    [
+     "Wujek mieszka na wsi, niedaleko miasta.",
+     "Der Onkel wohnt auf dem Land, nicht weit von der Stadt."
+    ],
+    [
+     "Stół jest ciężki, ale piękny.",
+     "Der Tisch ist schwer, aber schön."
+    ],
+    [
+     "Wujek daje im też dwa krzesła i szafę.",
+     "Der Onkel gibt ihnen auch zwei Stühle und einen Schrank."
+    ],
+    [
+     "Wieczorem wszystko stoi w mieszkaniu.",
+     "Am Abend steht alles in der Wohnung."
+    ],
+    [
+     "Semyon gotuje zupę, a Ola kupuje chleb.",
+     "Semyon kocht Suppe, und Ola kauft Brot."
+    ],
+    [
+     "Siedzą przy nowym stole i jedzą kolację.",
+     "Sie sitzen am neuen Tisch und essen zu Abend."
+    ],
+    [
+     "„Teraz to jest prawdziwy dom” – mówi Ola.",
+     "„Jetzt ist das ein richtiges Zuhause“, sagt Ola."
+    ],
+    [
+     "Semyon patrzy na morze i myśli: „Tak. Jestem w domu.”",
+     "Semyon schaut aufs Meer und denkt: „Ja. Ich bin zu Hause.“"
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "nowy",
+      "neu",
+      "Akkusativ Sg. n · passt zu mieszkanie",
+      ""
+     ],
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Akkusativ Sg. n (= Nominativ) · nach mieć",
+      "n"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "Gdańsk",
+      "Danzig",
+      "Lokativ Sg. m · nach w",
+      "m"
+     ]
+    ],
+    [
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Nominativ Sg. n",
+      "n"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Nominativ Sg. n",
+      ""
+     ],
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "bardzo",
+      "sehr",
+      "Adverb",
+      ""
+     ],
+     [
+      "jasny",
+      "hell",
+      "Nominativ Sg. n",
+      ""
+     ]
+    ],
+    [
+     [
+      "mieć",
+      "haben",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "dwa",
+      "zwei",
+      "Zahlwort, m",
+      ""
+     ],
+     [
+      "pokój",
+      "Zimmer",
+      "Akkusativ Pl. m · nach dwa",
+      "m"
+     ],
+     [
+      "kuchnia",
+      "Küche",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "łazienka",
+      "Bad",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ]
+    ],
+    [
+     [
+      "okno",
+      "Fenster",
+      "Nominativ Pl. n",
+      "n"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "duży",
+      "groß",
+      "Nominativ Pl. (Sachform)",
+      ""
+     ],
+     [
+      "a",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "z",
+      "von, aus",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "balkon",
+      "Balkon",
+      "Genitiv Sg. m · nach z",
+      "m"
+     ],
+     [
+      "widać",
+      "man sieht",
+      "unpersönlich: „widać“ = man sieht",
+      ""
+     ],
+     [
+      "morze",
+      "Meer",
+      "Akkusativ Sg. n (= Nominativ)",
+      "n"
+     ]
+    ],
+    [
+     [
+      "w",
+      "am",
+      "Präposition · Wochentag → Akkusativ",
+      ""
+     ],
+     [
+      "sobota",
+      "Samstag",
+      "Akkusativ Sg. f · w + Wochentag",
+      "f"
+     ],
+     [
+      "przychodzić",
+      "kommen",
+      "Präsens, er/sie · unvollendet",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ],
+     [
+      "to",
+      "das (ist)",
+      "„X to Y“ = X ist Y",
+      ""
+     ],
+     [
+      "przyjaciółka",
+      "Freundin",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name, Genitiv: Semyona = von Semyon",
+      ""
+     ]
+    ],
+    [
+     [
+      "cześć",
+      "hallo",
+      "Gruß",
+      ""
+     ],
+     [
+      "ale",
+      "aber · hier: wie!",
+      "Ausruf: „Ale ładnie!“ = Wie schön!",
+      ""
+     ],
+     [
+      "ładnie",
+      "schön, hübsch",
+      "Adverb",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ]
+    ],
+    [
+     [
+      "dziękować",
+      "danken",
+      "Präsens, ich · „dziękuję“ = danke",
+      ""
+     ],
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "jeszcze",
+      "noch",
+      "Partikel",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "stół",
+      "Tisch",
+      "Genitiv Sg. m · nach Verneinung (nie mam + Genitiv)",
+      "m"
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ]
+    ],
+    [
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "krzesło",
+      "Stuhl",
+      "Genitiv Pl. n · nach Verneinung (krzesło → krzeseł)",
+      "n"
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "tylko",
+      "nur",
+      "Partikel",
+      ""
+     ],
+     [
+      "łóżko",
+      "Bett",
+      "Akkusativ Sg. n (= Nominativ)",
+      "n"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "jeden",
+      "ein, eins",
+      "Akkusativ Sg. f · passt zu lampę",
+      ""
+     ],
+     [
+      "lampa",
+      "Lampe",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ]
+    ],
+    [
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen · gehört zu śmiać się",
+      ""
+     ],
+     [
+      "śmiać się",
+      "lachen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "„nie ma“ = es gibt kein",
+      ""
+     ],
+     [
+      "problem",
+      "Problem",
+      "Genitiv Sg. m · nach „nie ma“",
+      "m"
+     ],
+     [
+      "mój",
+      "mein",
+      "Nominativ Sg. m · passt zu wujek",
+      ""
+     ],
+     [
+      "wujek",
+      "Onkel",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "stary",
+      "alt",
+      "Akkusativ Sg. m · passt zu stół",
+      ""
+     ],
+     [
+      "stół",
+      "Tisch",
+      "Akkusativ Sg. m (= Nominativ, weil unbelebt)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "po",
+      "nach",
+      "Präposition · Zeit → Lokativ",
+      ""
+     ],
+     [
+      "południe",
+      "Mittag",
+      "Lokativ Sg. n · „po południu“ = am Nachmittag",
+      "n"
+     ],
+     [
+      "jechać",
+      "fahren",
+      "Präsens, sie (Pl.) · unvollendet",
+      ""
+     ],
+     [
+      "samochód",
+      "Auto",
+      "Instrumental Sg. m · Verkehrsmittel ohne Präposition: „mit dem Auto“",
+      "m"
+     ],
+     [
+      "do",
+      "zu",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "wujek",
+      "Onkel",
+      "Genitiv Sg. m · nach do",
+      "m"
+     ]
+    ],
+    [
+     [
+      "wujek",
+      "Onkel",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "mieszkać",
+      "wohnen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "wieś",
+      "Dorf, Land",
+      "Lokativ Sg. f · „na wsi“ = auf dem Land",
+      "f"
+     ],
+     [
+      "niedaleko",
+      "nicht weit (von)",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "miasto",
+      "Stadt",
+      "Genitiv Sg. n · nach niedaleko",
+      "n"
+     ]
+    ],
+    [
+     [
+      "stół",
+      "Tisch",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "ciężki",
+      "schwer",
+      "Nominativ Sg. m",
+      ""
+     ],
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "piękny",
+      "schön",
+      "Nominativ Sg. m",
+      ""
+     ]
+    ],
+    [
+     [
+      "wujek",
+      "Onkel",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "dawać",
+      "geben",
+      "Präsens, er/sie (daje) · unvollendet",
+      ""
+     ],
+     [
+      "oni",
+      "sie (Pl.)",
+      "Dativ: im = ihnen",
+      ""
+     ],
+     [
+      "też",
+      "auch",
+      "Partikel",
+      ""
+     ],
+     [
+      "dwa",
+      "zwei",
+      "Zahlwort",
+      ""
+     ],
+     [
+      "krzesło",
+      "Stuhl",
+      "Akkusativ Pl. n · nach dwa",
+      "n"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "szafa",
+      "Schrank",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ]
+    ],
+    [
+     [
+      "wieczór",
+      "Abend",
+      "Instrumental Sg. als Zeitangabe: wieczorem = am Abend",
+      "m"
+     ],
+     [
+      "wszystko",
+      "alles",
+      "Pronomen, Nominativ",
+      ""
+     ],
+     [
+      "stać",
+      "stehen",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Lokativ Sg. n · nach w",
+      "n"
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "gotować",
+      "kochen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "zupa",
+      "Suppe",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ],
+     [
+      "a",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ],
+     [
+      "kupować",
+      "kaufen",
+      "Präsens, er/sie · unvollendet (Paar: kupić)",
+      ""
+     ],
+     [
+      "chleb",
+      "Brot",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "siedzieć",
+      "sitzen",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "przy",
+      "an, bei",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "nowy",
+      "neu",
+      "Lokativ Sg. m · passt zu stole",
+      ""
+     ],
+     [
+      "stół",
+      "Tisch",
+      "Lokativ Sg. m · nach przy (stół → stole)",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "jeść",
+      "essen",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "kolacja",
+      "Abendessen",
+      "Akkusativ Sg. f · „jeść kolację“ = zu Abend essen",
+      "f"
+     ]
+    ],
+    [
+     [
+      "teraz",
+      "jetzt",
+      "Adverb",
+      ""
+     ],
+     [
+      "to",
+      "das",
+      "„to jest …“ = das ist …",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "prawdziwy",
+      "echt, richtig",
+      "Nominativ Sg. m · passt zu dom",
+      ""
+     ],
+     [
+      "dom",
+      "Haus, Zuhause",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "patrzeć",
+      "schauen",
+      "Präsens, er/sie · „patrzeć na“ + Akkusativ",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · hier + Akkusativ",
+      ""
+     ],
+     [
+      "morze",
+      "Meer",
+      "Akkusativ Sg. n (= Nominativ)",
+      "n"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "myśleć",
+      "denken",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "tak",
+      "ja",
+      "Partikel",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "dom",
+      "Haus, Zuhause",
+      "Lokativ Sg. m · „w domu“ = zu Hause",
+      "m"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "babcia",
+   "level": "A1",
+   "title": "Niedziela u babci",
+   "de": "Sonntag bei Oma",
+   "lines": [
+    [
+     "W niedzielę Semyon jedzie do babci Oli.",
+     "Am Sonntag fährt Semyon zu Olas Oma."
+    ],
+    [
+     "Babcia mieszka w starym domu z ogrodem.",
+     "Die Oma wohnt in einem alten Haus mit Garten."
+    ],
+    [
+     "W ogrodzie są jabłonie i dużo kwiatów.",
+     "Im Garten stehen Apfelbäume und viele Blumen."
+    ],
+    [
+     "Babcia czeka przy drzwiach.",
+     "Oma wartet an der Tür."
+    ],
+    [
+     "„Witajcie, dzieci! Zapraszam do środka!”",
+     "„Willkommen, Kinder! Kommt herein!“"
+    ],
+    [
+     "W kuchni pachnie ciastem i kawą.",
+     "In der Küche riecht es nach Kuchen und Kaffee."
+    ],
+    [
+     "Na stole jest zupa, ziemniaki, kurczak i sałatka.",
+     "Auf dem Tisch stehen Suppe, Kartoffeln, Hähnchen und Salat."
+    ],
+    [
+     "„Jedzcie, jedzcie! Jesteście za chudzi!” – mówi babcia.",
+     "„Esst, esst! Ihr seid zu dünn!“, sagt Oma."
+    ],
+    [
+     "Semyon je dwa talerze zupy.",
+     "Semyon isst zwei Teller Suppe."
+    ],
+    [
+     "Potem je kurczaka z ziemniakami.",
+     "Dann isst er Hähnchen mit Kartoffeln."
+    ],
+    [
+     "„Jeszcze trochę?” – pyta babcia.",
+     "„Noch ein bisschen?“, fragt Oma."
+    ],
+    [
+     "„Dziękuję, już nie mogę!” – mówi Semyon.",
+     "„Danke, ich kann nicht mehr!“, sagt Semyon."
+    ],
+    [
+     "Ale babcia już kroi ciasto.",
+     "Aber Oma schneidet schon den Kuchen."
+    ],
+    [
+     "To szarlotka, ciasto z jabłkami z ogrodu.",
+     "Das ist Szarlotka, ein Kuchen mit Äpfeln aus dem Garten."
+    ],
+    [
+     "Semyon je kawałek. Potem drugi.",
+     "Semyon isst ein Stück. Dann ein zweites."
+    ],
+    [
+     "Po obiedzie babcia pokazuje stare zdjęcia.",
+     "Nach dem Essen zeigt Oma alte Fotos."
+    ],
+    [
+     "„Tu jestem ja. Mam dwadzieścia lat.”",
+     "„Hier bin ich. Da bin ich zwanzig Jahre alt.“"
+    ],
+    [
+     "„Pani była bardzo piękna!” – mówi Semyon.",
+     "„Sie waren sehr schön!“, sagt Semyon."
+    ],
+    [
+     "Babcia się śmieje. „Byłam? Jestem nadal!”",
+     "Oma lacht. „Waren? Ich bin es immer noch!“"
+    ],
+    [
+     "Wieczorem Semyon wraca do domu z ciastem w torbie.",
+     "Am Abend fährt Semyon mit Kuchen in der Tasche nach Hause."
+    ],
+    [
+     "Babcia zawsze daje coś na drogę.",
+     "Oma gibt einem immer etwas für den Weg mit."
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "w",
+      "am",
+      "Präposition · Wochentag → Akkusativ",
+      ""
+     ],
+     [
+      "niedziela",
+      "Sonntag",
+      "Akkusativ Sg. f · w + Wochentag",
+      "f"
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "jechać",
+      "fahren",
+      "Präsens, er/sie · unvollendet",
+      ""
+     ],
+     [
+      "do",
+      "zu",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "babcia",
+      "Oma",
+      "Genitiv Sg. f · nach do",
+      "f"
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name, Genitiv: Oli = von Ola",
+      ""
+     ]
+    ],
+    [
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "mieszkać",
+      "wohnen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "stary",
+      "alt",
+      "Lokativ Sg. m · passt zu domu",
+      ""
+     ],
+     [
+      "dom",
+      "Haus",
+      "Lokativ Sg. m · nach w",
+      "m"
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "ogród",
+      "Garten",
+      "Instrumental Sg. m · nach z",
+      "m"
+     ]
+    ],
+    [
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "ogród",
+      "Garten",
+      "Lokativ Sg. m · nach w (ogród → ogrodzie)",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, sie (Pl.) · „są“ = es gibt",
+      ""
+     ],
+     [
+      "jabłoń",
+      "Apfelbaum",
+      "Nominativ Pl. f",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "dużo",
+      "viel",
+      "nach dużo folgt der Genitiv",
+      ""
+     ],
+     [
+      "kwiat",
+      "Blume",
+      "Genitiv Pl. m · nach dużo",
+      "m"
+     ]
+    ],
+    [
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "czekać",
+      "warten",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "przy",
+      "an, bei",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "drzwi",
+      "Tür",
+      "Lokativ · drzwi gibt es nur im Plural",
+      "pl"
+     ]
+    ],
+    [
+     [
+      "witać",
+      "begrüßen",
+      "Imperativ, ihr: „witajcie!“ = willkommen!",
+      ""
+     ],
+     [
+      "dziecko",
+      "Kind",
+      "Vokativ Pl. n (Anrede): dzieci!",
+      "n"
+     ],
+     [
+      "zapraszać",
+      "einladen",
+      "Präsens, ich · „zapraszam“ = bitte, kommt herein",
+      ""
+     ],
+     [
+      "do",
+      "in",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "środek",
+      "Mitte, Inneres",
+      "Genitiv Sg. m · „do środka“ = hinein",
+      "m"
+     ]
+    ],
+    [
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "kuchnia",
+      "Küche",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ],
+     [
+      "pachnieć",
+      "duften, riechen",
+      "Präsens, es · unpersönlich: „es riecht nach“ + Instrumental",
+      ""
+     ],
+     [
+      "ciasto",
+      "Kuchen",
+      "Instrumental Sg. n · nach pachnieć",
+      "n"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "kawa",
+      "Kaffee",
+      "Instrumental Sg. f · nach pachnieć",
+      "f"
+     ]
+    ],
+    [
+     [
+      "na",
+      "auf",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "stół",
+      "Tisch",
+      "Lokativ Sg. m · nach na (stół → stole)",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "„jest“ = es gibt",
+      ""
+     ],
+     [
+      "zupa",
+      "Suppe",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "ziemniak",
+      "Kartoffel",
+      "Nominativ Pl. m",
+      "m"
+     ],
+     [
+      "kurczak",
+      "Hähnchen",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "sałatka",
+      "Salat",
+      "Nominativ Sg. f",
+      "f"
+     ]
+    ],
+    [
+     [
+      "jeść",
+      "essen",
+      "Imperativ, ihr: „jedzcie!“",
+      ""
+     ],
+     [
+      "jeść",
+      "essen",
+      "Imperativ, ihr: „jedzcie!“",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, ihr",
+      ""
+     ],
+     [
+      "za",
+      "zu (zu sehr)",
+      "Partikel vor Adjektiv",
+      ""
+     ],
+     [
+      "chudy",
+      "dünn",
+      "Nominativ Pl., Männerform (chudy → chudzi)",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "jeść",
+      "essen",
+      "Präsens, er/sie (je)",
+      ""
+     ],
+     [
+      "dwa",
+      "zwei",
+      "Zahlwort, m",
+      ""
+     ],
+     [
+      "talerz",
+      "Teller",
+      "Akkusativ Pl. m · nach dwa",
+      "m"
+     ],
+     [
+      "zupa",
+      "Suppe",
+      "Genitiv Sg. f · „zwei Teller wovon?“ → Genitiv",
+      "f"
+     ]
+    ],
+    [
+     [
+      "potem",
+      "danach",
+      "Adverb",
+      ""
+     ],
+     [
+      "jeść",
+      "essen",
+      "Präsens, er/sie (je)",
+      ""
+     ],
+     [
+      "kurczak",
+      "Hähnchen",
+      "Akkusativ Sg. m · belebt, darum = Genitiv: kurczaka",
+      "m"
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "ziemniak",
+      "Kartoffel",
+      "Instrumental Pl. m · nach z",
+      "m"
+     ]
+    ],
+    [
+     [
+      "jeszcze",
+      "noch",
+      "Partikel",
+      ""
+     ],
+     [
+      "trochę",
+      "ein bisschen",
+      "Adverb",
+      ""
+     ],
+     [
+      "pytać",
+      "fragen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ]
+    ],
+    [
+     [
+      "dziękować",
+      "danken",
+      "„dziękuję“ = danke",
+      ""
+     ],
+     [
+      "już",
+      "schon · mit nie: nicht mehr",
+      "Partikel",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "móc",
+      "können",
+      "Präsens, ich · „już nie mogę“ = ich kann nicht mehr",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ]
+    ],
+    [
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "już",
+      "schon",
+      "Partikel",
+      ""
+     ],
+     [
+      "kroić",
+      "schneiden",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "ciasto",
+      "Kuchen",
+      "Akkusativ Sg. n (= Nominativ)",
+      "n"
+     ]
+    ],
+    [
+     [
+      "to",
+      "das (ist)",
+      "Pronomen",
+      ""
+     ],
+     [
+      "szarlotka",
+      "Apfelkuchen",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "ciasto",
+      "Kuchen",
+      "Nominativ Sg. n",
+      "n"
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "jabłko",
+      "Apfel",
+      "Instrumental Pl. n · nach z",
+      "n"
+     ],
+     [
+      "z",
+      "aus",
+      "Präposition · Herkunft → Genitiv",
+      ""
+     ],
+     [
+      "ogród",
+      "Garten",
+      "Genitiv Sg. m · nach z (aus)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "jeść",
+      "essen",
+      "Präsens, er/sie (je)",
+      ""
+     ],
+     [
+      "kawałek",
+      "Stück",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ],
+     [
+      "potem",
+      "danach",
+      "Adverb",
+      ""
+     ],
+     [
+      "drugi",
+      "zweiter",
+      "Akkusativ Sg. m",
+      ""
+     ]
+    ],
+    [
+     [
+      "po",
+      "nach",
+      "Präposition · Zeit → Lokativ",
+      ""
+     ],
+     [
+      "obiad",
+      "Mittagessen",
+      "Lokativ Sg. m · nach po (obiad → obiedzie)",
+      "m"
+     ],
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "pokazywać",
+      "zeigen",
+      "Präsens, er/sie · unvollendet",
+      ""
+     ],
+     [
+      "stary",
+      "alt",
+      "Akkusativ Pl. (Sachform) · passt zu zdjęcia",
+      ""
+     ],
+     [
+      "zdjęcie",
+      "Foto",
+      "Akkusativ Pl. n",
+      "n"
+     ]
+    ],
+    [
+     [
+      "tu",
+      "hier",
+      "Adverb",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "ja",
+      "ich",
+      "Pronomen, betont am Satzende",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich · Alter: „mam … lat“ = ich bin … Jahre alt",
+      ""
+     ],
+     [
+      "dwadzieścia",
+      "zwanzig",
+      "Zahlwort",
+      ""
+     ],
+     [
+      "rok",
+      "Jahr",
+      "Genitiv Pl. · lat ist der Genitiv Plural zu rok (ab 5 + Genitiv Pl.)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "pani",
+      "Sie (höflich, zu einer Frau)",
+      "Nominativ Sg. f · höfliche Anrede",
+      "f"
+     ],
+     [
+      "być",
+      "sein",
+      "Vergangenheit, sie (f) · mit pani = „Sie waren“",
+      ""
+     ],
+     [
+      "bardzo",
+      "sehr",
+      "Adverb",
+      ""
+     ],
+     [
+      "piękny",
+      "schön",
+      "Nominativ Sg. f",
+      ""
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ]
+    ],
+    [
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen · gehört zu śmiać się",
+      ""
+     ],
+     [
+      "śmiać się",
+      "lachen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Vergangenheit, ich (Frau)",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "nadal",
+      "immer noch",
+      "Adverb",
+      ""
+     ]
+    ],
+    [
+     [
+      "wieczór",
+      "Abend",
+      "Instrumental Sg. als Zeitangabe: wieczorem = am Abend",
+      "m"
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "wracać",
+      "zurückkehren",
+      "Präsens, er/sie · unvollendet (Paar: wrócić)",
+      ""
+     ],
+     [
+      "do",
+      "nach, zu",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "dom",
+      "Haus, Zuhause",
+      "Genitiv Sg. m · „do domu“ = nach Hause",
+      "m"
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "ciasto",
+      "Kuchen",
+      "Instrumental Sg. n · nach z",
+      "n"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "torba",
+      "Tasche",
+      "Lokativ Sg. f · nach w (torba → torbie)",
+      "f"
+     ]
+    ],
+    [
+     [
+      "babcia",
+      "Oma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "zawsze",
+      "immer",
+      "Adverb",
+      ""
+     ],
+     [
+      "dawać",
+      "geben",
+      "Präsens, er/sie (daje) · unvollendet",
+      ""
+     ],
+     [
+      "coś",
+      "etwas",
+      "Pronomen, Akkusativ",
+      ""
+     ],
+     [
+      "na",
+      "für",
+      "Präposition · Zweck → Akkusativ",
+      ""
+     ],
+     [
+      "droga",
+      "Weg",
+      "Akkusativ Sg. f · „na drogę“ = für unterwegs",
+      "f"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "klucze",
+   "level": "A1",
+   "title": "Gdzie są klucze?",
+   "de": "Wo sind die Schlüssel?",
+   "lines": [
+    [
+     "Jest poniedziałek. Semyon musi iść do pracy.",
+     "Es ist Montag. Semyon muss zur Arbeit."
+    ],
+    [
+     "Ale nie może znaleźć kluczy.",
+     "Aber er kann die Schlüssel nicht finden."
+    ],
+    [
+     "Szuka w kuchni. Nie ma.",
+     "Er sucht in der Küche. Nichts."
+    ],
+    [
+     "Szuka w łazience. Też nie ma.",
+     "Er sucht im Bad. Auch nichts."
+    ],
+    [
+     "Patrzy pod łóżkiem i za szafą.",
+     "Er schaut unter dem Bett und hinter dem Schrank."
+    ],
+    [
+     "Jest już ósma. Autobus odjeżdża za dziesięć minut.",
+     "Es ist schon acht. Der Bus fährt in zehn Minuten."
+    ],
+    [
+     "Semyon dzwoni do Oli.",
+     "Semyon ruft Ola an."
+    ],
+    [
+     "„Ola, nie mam kluczy! Co mam robić?”",
+     "„Ola, ich finde meine Schlüssel nicht! Was soll ich tun?“"
+    ],
+    [
+     "„Spokojnie. Gdzie byłeś wczoraj wieczorem?”",
+     "„Ruhig. Wo warst du gestern Abend?“"
+    ],
+    [
+     "„Byłem w domu. Czytałem książkę na balkonie.”",
+     "„Ich war zu Hause. Ich habe auf dem Balkon ein Buch gelesen.“"
+    ],
+    [
+     "„A potem?”",
+     "„Und dann?“"
+    ],
+    [
+     "„Potem zrobiłem herbatę i poszedłem spać.”",
+     "„Dann habe ich Tee gemacht und bin schlafen gegangen.“"
+    ],
+    [
+     "„Sprawdź na balkonie” – mówi Ola.",
+     "„Schau auf dem Balkon nach“, sagt Ola."
+    ],
+    [
+     "Semyon idzie na balkon.",
+     "Semyon geht auf den Balkon."
+    ],
+    [
+     "Na małym stoliku leży książka.",
+     "Auf dem kleinen Tisch liegt das Buch."
+    ],
+    [
+     "Pod książką leżą klucze!",
+     "Unter dem Buch liegen die Schlüssel!"
+    ],
+    [
+     "„Mam je! Dziękuję, jesteś genialna!”",
+     "„Ich hab sie! Danke, du bist genial!“"
+    ],
+    [
+     "Semyon biegnie na przystanek.",
+     "Semyon rennt zur Haltestelle."
+    ],
+    [
+     "Autobus właśnie przyjeżdża.",
+     "Der Bus kommt gerade."
+    ],
+    [
+     "W autobusie Semyon się uśmiecha. Książka była naprawdę dobra.",
+     "Im Bus lächelt Semyon. Das Buch war wirklich gut."
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "być",
+      "sein",
+      "„jest“ = es ist",
+      ""
+     ],
+     [
+      "poniedziałek",
+      "Montag",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "musieć",
+      "müssen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "iść",
+      "gehen (zu Fuß)",
+      "Infinitiv · unvollendet",
+      ""
+     ],
+     [
+      "do",
+      "zu",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "praca",
+      "Arbeit",
+      "Genitiv Sg. f · „do pracy“ = zur Arbeit",
+      "f"
+     ]
+    ],
+    [
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "móc",
+      "können",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "znaleźć",
+      "finden (vollendet)",
+      "Infinitiv · vollendet (Paar: znajdować)",
+      ""
+     ],
+     [
+      "klucz",
+      "Schlüssel",
+      "Genitiv Pl. m · nach Verneinung (nie może znaleźć + Genitiv)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "szukać",
+      "suchen",
+      "Präsens, er/sie · steht mit Genitiv",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "kuchnia",
+      "Küche",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "„nie ma“ = ist nicht da, gibt es nicht",
+      ""
+     ]
+    ],
+    [
+     [
+      "szukać",
+      "suchen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "łazienka",
+      "Bad",
+      "Lokativ Sg. f · nach w (łazienka → łazience)",
+      "f"
+     ],
+     [
+      "też",
+      "auch",
+      "Partikel",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "„nie ma“ = ist nicht da",
+      ""
+     ]
+    ],
+    [
+     [
+      "patrzeć",
+      "schauen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "pod",
+      "unter",
+      "Präposition · Ort → Instrumental",
+      ""
+     ],
+     [
+      "łóżko",
+      "Bett",
+      "Instrumental Sg. n · nach pod",
+      "n"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "za",
+      "hinter",
+      "Präposition · Ort → Instrumental",
+      ""
+     ],
+     [
+      "szafa",
+      "Schrank",
+      "Instrumental Sg. f · nach za",
+      "f"
+     ]
+    ],
+    [
+     [
+      "być",
+      "sein",
+      "„jest“ = es ist",
+      ""
+     ],
+     [
+      "już",
+      "schon",
+      "Partikel",
+      ""
+     ],
+     [
+      "ósma",
+      "acht Uhr",
+      "Nominativ Sg. f (godzina ósma)",
+      ""
+     ],
+     [
+      "autobus",
+      "Bus",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "odjeżdżać",
+      "abfahren",
+      "Präsens, er/sie/es · unvollendet",
+      ""
+     ],
+     [
+      "za",
+      "in (zeitlich)",
+      "Präposition + Akkusativ · „za dziesięć minut“ = in zehn Minuten",
+      ""
+     ],
+     [
+      "dziesięć",
+      "zehn",
+      "Zahlwort",
+      ""
+     ],
+     [
+      "minuta",
+      "Minute",
+      "Genitiv Pl. f · ab 5 steht der Genitiv Plural",
+      "f"
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "dzwonić",
+      "anrufen",
+      "Präsens, er/sie · „dzwonić do“ + Genitiv",
+      ""
+     ],
+     [
+      "do",
+      "zu",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name, Genitiv: Oli",
+      ""
+     ]
+    ],
+    [
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "klucz",
+      "Schlüssel",
+      "Genitiv Pl. m · nach Verneinung",
+      "m"
+     ],
+     [
+      "co",
+      "was",
+      "Fragewort",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "„co mam robić?“ = was soll ich tun?",
+      ""
+     ],
+     [
+      "robić",
+      "machen, tun",
+      "Infinitiv · unvollendet",
+      ""
+     ]
+    ],
+    [
+     [
+      "spokojnie",
+      "ruhig",
+      "Adverb",
+      ""
+     ],
+     [
+      "gdzie",
+      "wo",
+      "Fragewort",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Vergangenheit, du (Mann)",
+      ""
+     ],
+     [
+      "wczoraj",
+      "gestern",
+      "Adverb",
+      ""
+     ],
+     [
+      "wieczór",
+      "Abend",
+      "Instrumental Sg. als Zeitangabe: am Abend",
+      "m"
+     ]
+    ],
+    [
+     [
+      "być",
+      "sein",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "dom",
+      "Haus, Zuhause",
+      "Lokativ Sg. m · „w domu“ = zu Hause",
+      "m"
+     ],
+     [
+      "czytać",
+      "lesen",
+      "Vergangenheit, ich (Mann) · unvollendet",
+      ""
+     ],
+     [
+      "książka",
+      "Buch",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "balkon",
+      "Balkon",
+      "Lokativ Sg. m · nach na",
+      "m"
+     ]
+    ],
+    [
+     [
+      "a",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "potem",
+      "danach",
+      "Adverb",
+      ""
+     ]
+    ],
+    [
+     [
+      "potem",
+      "danach",
+      "Adverb",
+      ""
+     ],
+     [
+      "zrobić",
+      "machen (vollendet)",
+      "Vergangenheit, ich (Mann) · Paar: robić",
+      ""
+     ],
+     [
+      "herbata",
+      "Tee",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "pójść",
+      "gehen (vollendet)",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "spać",
+      "schlafen",
+      "Infinitiv · „pójść spać“ = schlafen gehen",
+      ""
+     ]
+    ],
+    [
+     [
+      "sprawdzić",
+      "nachsehen, prüfen (vollendet)",
+      "Imperativ, du",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "balkon",
+      "Balkon",
+      "Lokativ Sg. m · nach na",
+      "m"
+     ],
+     [
+      "mówić",
+      "sagen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "Ola",
+      "Ola",
+      "Name",
+      ""
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "iść",
+      "gehen (zu Fuß)",
+      "Präsens, er/sie · unvollendet",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · Richtung → Akkusativ",
+      ""
+     ],
+     [
+      "balkon",
+      "Balkon",
+      "Akkusativ Sg. m (= Nominativ) · nach na (Richtung)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "na",
+      "auf",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Lokativ Sg. m · passt zu stoliku",
+      ""
+     ],
+     [
+      "stolik",
+      "Tischchen",
+      "Lokativ Sg. m · nach na (stolik → stoliku)",
+      "m"
+     ],
+     [
+      "leżeć",
+      "liegen",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "książka",
+      "Buch",
+      "Nominativ Sg. f",
+      "f"
+     ]
+    ],
+    [
+     [
+      "pod",
+      "unter",
+      "Präposition · Ort → Instrumental",
+      ""
+     ],
+     [
+      "książka",
+      "Buch",
+      "Instrumental Sg. f · nach pod",
+      "f"
+     ],
+     [
+      "leżeć",
+      "liegen",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "klucz",
+      "Schlüssel",
+      "Nominativ Pl. m",
+      "m"
+     ]
+    ],
+    [
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "one",
+      "sie (Pl.)",
+      "Akkusativ: je = sie",
+      ""
+     ],
+     [
+      "dziękować",
+      "danken",
+      "„dziękuję“ = danke",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, du",
+      ""
+     ],
+     [
+      "genialny",
+      "genial",
+      "Nominativ Sg. f (Ola ist eine Frau)",
+      ""
+     ]
+    ],
+    [
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "biec",
+      "rennen, laufen",
+      "Präsens, er/sie (biegnie)",
+      ""
+     ],
+     [
+      "na",
+      "zu, auf",
+      "Präposition · Richtung → Akkusativ",
+      ""
+     ],
+     [
+      "przystanek",
+      "Haltestelle",
+      "Akkusativ Sg. m (= Nominativ) · nach na (Richtung)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "autobus",
+      "Bus",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "właśnie",
+      "gerade",
+      "Partikel",
+      ""
+     ],
+     [
+      "przyjeżdżać",
+      "ankommen (mit Fahrzeug)",
+      "Präsens, er/sie/es · unvollendet",
+      ""
+     ]
+    ],
+    [
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "autobus",
+      "Bus",
+      "Lokativ Sg. m · nach w (autobus → autobusie)",
+      "m"
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen · gehört zu uśmiechać się",
+      ""
+     ],
+     [
+      "uśmiechać się",
+      "lächeln",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "książka",
+      "Buch",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "być",
+      "sein",
+      "Vergangenheit, sie (f)",
+      ""
+     ],
+     [
+      "naprawdę",
+      "wirklich",
+      "Adverb",
+      ""
+     ],
+     [
+      "dobry",
+      "gut",
+      "Nominativ Sg. f",
+      ""
+     ]
+    ]
+   ]
+  }
+ ]
+}
