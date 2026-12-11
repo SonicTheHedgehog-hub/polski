@@ -509,6 +509,9 @@ function viewPath() {
   h += '<div class="mini"><span>Hören</span><div class="bar"><i style="width:' + pl + '%"></i></div><span>' + minutes(r.listen) + "/" + S.set.goalListen + " Min</span></div>";
   h += '<div class="mini"><span>Sprechen</span><div class="bar"><i style="width:' + ps + '%"></i></div><span>' + minutes(r.speak) + "/" + S.set.goalSpeak + " Min</span></div>" + cta + "</section>";
   h += '<div class="trio"><div><b>' + sureCount() + '</b><span>Wörter sicher</span></div><div><b>' + weekMin("speak") + ' Min</b><span>gesprochen / Woche</span></div><div><b>' + weekMin("listen") + ' Min</b><span>gehört / Woche</span></div></div>';
+  wkSnap();
+  { const wd = new Date().getDay(); if ((wd === 0 || wd === 1) && S.wkSeen !== monKey() && Object.keys(S.days).length > 3) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="wkOpen"><img src="img/reading.webp" alt="" height="64"><span style="flex:1"><b>Dein Wochenbericht ist da</b><br><span class="sub">Zahlen der letzten 7 Tage und ein Tipp vom Drachen</span></span>' + ic("arrow", 18) + "</button>"; }
+  if (boxN() >= 5) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="boxGo" data-v=""><img src="img/thinking.webp" alt="" height="64"><span style="flex:1"><b>Fehlerkiste: ' + boxN() + ' Fehler warten</b><br><span class="sub">5 Minuten gezielt an deinen Schwachstellen</span></span>' + ic("arrow", 18) + "</button>";
   h += '<div class="chaps" role="group" aria-label="Kapitel">' + D.chapters.map(c => {
     const open = lessonsOf(c.id).length > 0;
     return '<button aria-pressed="' + (c.id === ui.chapter) + '" class="' + (open ? "" : "lockc") + '" data-act="chap" data-v="' + c.id + '">' + esc(c.title) + " · " + c.level + "</button>";
@@ -657,6 +660,7 @@ function viewReview() {
   if (ui.wmode === "texts") return ui.txo ? viewTextOne() : h + wSeg() + viewTexts();
   if (ui.wmode === "mine") return h + wSeg() + viewMine();
   if (ui.wmode === "loan") return h + wSeg() + viewLoan();
+  if (ui.wmode === "box") return h + wSeg() + viewBoxHome();
   if (DR && ui.wmode === "cases") { if (ui.cx) return ui.cx.q.length ? viewCaseItem() : h + sessDone(ui.cx, "caseQuit"); return h + wSeg() + viewCasesHome(); }
   if (DR && ui.wmode === "aspect") { if (ui.ax) return ui.ax.q.length ? viewAspectItem() : h + sessDone(ui.ax, "aspQuit"); return h + wSeg() + viewAspectHome(); }
   if (T) {
@@ -666,7 +670,7 @@ function viewReview() {
   }
   return h + (DR ? wSeg() : "") + vHome();
 }
-const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["read", "Lesen"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
+const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["read", "Lesen"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["box", "Fehlerkiste" + (boxN() ? " · " + boxN() : "")], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
 function vHome() {
   const nt = newToday(), goal = S.set.newPerDay, due = dueAll().length, fresh = nextNew(goal - nt).length;
   const cards = vCards(), total = Object.keys(VW).length, sure = cards.filter(k => S.cards[k].s >= 21).length, hard = hardWords();
@@ -749,7 +753,9 @@ function viewVItem() {
   if (it.ex === "speak") {
     h += '<div class="qcard" style="text-align:center"><div class="kick">Sag es laut auf Polnisch</div><div class="big">' + esc(w.de) + "</div>" + (it.flipped ? '<div class="big" style="color:#F2B705">' + esc(w.pl) + "</div>" : "") + "</div>";
     h += '<div class="center" style="margin:0 0 12px">' + spkBtn(w.pl, it.flipped ? "Anhören" : "Tipp: anhören", "vSayHint") + "</div>";
-    return h + (it.flipped ? exampleBox(w) + rateRow(it.id) : '<button class="btn primary block" style="min-height:60px" data-act="vFlip">Gesagt, Lösung zeigen</button>');
+    if (it.flipped && it.said != null) h += heardBox(w.pl, it.said);
+    if (!it.flipped && MIC.on) return h + micPanel();
+    return h + (it.flipped ? exampleBox(w) + rateRow(it.id) : (canMic() ? '<button class="btn red block" style="min-height:60px" data-act="vMic">' + ic("mic") + " Sprechen</button>" : "") + '<button class="btn ' + (canMic() ? "ghost" : "primary") + ' block" style="min-height:' + (canMic() ? 50 : 60) + 'px;margin-top:10px" data-act="vFlip">' + (canMic() ? "Ohne Mikrofon: Lösung zeigen" : "Gesagt, Lösung zeigen") + "</button>");
   }
   // type
   h += '<div class="qcard" style="text-align:center"><div class="kick">Schreib es auf Polnisch</div><div class="big">' + esc(w.de) + "</div><div>" + gtag(w.g) + "</div></div>";
@@ -769,7 +775,7 @@ function viewVItem() {
 function vGrade(it, g) {
   const T = ui.vt;
   if (!it.drill) { const c = S.cards[it.id] || {due: 0, reps: 0}; S.cards[it.id] = schedule(c, g, Date.now()); S.reviews++; const r = dayRec(today()); r.rv = (r.rv || 0) + 1; }
-  if (g === 1) { T.q.push({k: "card", id: it.id, drill: it.drill}); sfx.bad(); }
+  if (g === 1) { T.q.push({k: "card", id: it.id, drill: it.drill}); sfx.bad(); if (it.id.startsWith("v:")) { const w = VW[it.id.slice(2)]; if (w) boxAdd(w.pl, w.de, "wort"); } else { const r = cardRef(it.id); if (r) boxAdd(r.sv, r.de, "wort"); } }
   else { T.ok++; sfx.ok(); }
   addPts(g === 1 ? 0 : 2);
 }
@@ -830,8 +836,9 @@ function speedRow() {
 function viewProgress() {
   const seg = ui.pseg || "today";
   let h = '<div class="top"><h1 class="page" style="margin:0">Plan</h1><div style="display:flex;gap:8px">' + candleChip() + '<button class="iconbtn" data-act="settings" aria-label="Einstellungen">' + ic("gear") + "</button></div></div>";
-  h += '<div class="chipsel" role="group" aria-label="Bereich">' + [["today", "Heute"], ["road", "Roadmap"], ["journal", "Tagebuch"], ["links", "Links"]].map(([v, t]) => '<button data-act="planSeg" data-v="' + v + '" aria-pressed="' + (seg === v) + '">' + t + "</button>").join("") + "</div>";
+  h += '<div class="chipsel" role="group" aria-label="Bereich">' + [["today", "Heute"], ["week", "Woche"], ["road", "Roadmap"], ["journal", "Tagebuch"], ["links", "Links"]].map(([v, t]) => '<button data-act="planSeg" data-v="' + v + '" aria-pressed="' + (seg === v) + '">' + t + "</button>").join("") + "</div>";
   if (seg === "road") return h + viewRoadmap();
+  if (seg === "week") return h + viewWeek();
   if (seg === "links") return h + viewLinks();
   if (seg === "journal") return h + progressStats() + viewJournal();
   return h + viewPlanToday();
@@ -1648,13 +1655,14 @@ function genTest(l) {
   });
   (l.qa || []).slice(0, 2).forEach(q => { const all = D.lessons.flatMap(x => (x.qa || []).map(y => y.a)); Q.push({t: "qa", q: q.q, who: q.who, a: q.a, o: pickDe(q.a, shuf(all))}); });
   shuf(l.chunks).map(c => mkBuild(c, chPl.slice(0, 40), undefined)).filter(Boolean).slice(0, 2).forEach(q => Q.push(q));
-  return shuf(Q).slice(0, 14);
+  const sayQ = shuf(l.chunks.filter(c => c[0].split(" ").length >= 2)).slice(0, 2).map(c => ({t: "say", q: c[1], a: c[0]}));
+  return shuf(shuf(Q).slice(0, 14 - sayQ.length).concat(sayQ));
 }
 function startTest(id) {
   const l = D.lessons.find(x => x.id === id); stopSpeech(); ui.lesson = null;
   ui.test = {id, q: genTest(l), i: 0, pts: 0, wrong: [], res: null, phase: "intro"}; render(); window.scrollTo(0, 0);
 }
-const TQ = {read: "Was bedeutet der Satz?", case: "Welche Form passt?", mean: "Was bedeutet das?", listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", gap: "Welches Wort fehlt?", qa: "Welche Antwort passt?", build: "Bau den Satz auf Polnisch"};
+const TQ = {read: "Was bedeutet der Satz?", case: "Welche Form passt?", mean: "Was bedeutet das?", listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", gap: "Welches Wort fehlt?", qa: "Welche Antwort passt?", build: "Bau den Satz auf Polnisch", say: "Sag es laut auf Polnisch"};
 function viewTest() {
   const T = ui.test, EX = T.kind === "exam", l = EX ? {title: "Kapitelprüfung " + D.chapters.find(c => c.id === T.id).level} : D.lessons.find(x => x.id === T.id), n = T.q.length, need = gatePct() || (EX ? 60 : 0);
   let h = '<div class="lhead"><div class="row"><button class="iconbtn" data-act="testQuit" aria-label="Test beenden">' + ic("close") + '</button><div style="flex:1"><div class="kick" style="color:var(--muted)">' + (EX ? (T.phase === "q" ? EXSEC.find(x => x[0] === T.q[T.i].sec)[1] : "Prüfung") : "Abschlusstest") + (T.phase === "q" ? " · Frage " + (T.i + 1) + " von " + n : "") + '</div><div class="serif" style="font-size:21px">' + esc(l.title) + "</div></div></div>";
@@ -1662,14 +1670,15 @@ function viewTest() {
   h += '</div><div class="scroll" style="padding-bottom:130px">';
   if (T.phase === "intro") {
     const b = EX ? examBest(T.id) : bestPct(T.id);
-    h += '<div class="center"><img src="img/thinking.webp" alt="" class="mascot" style="max-height:180px"></div><div class="card"><b>' + n + (EX ? ' Fragen aus dem ganzen Kapitel</b><p class="sub">Wie bei der echten Prüfung in fünf Teilen: ' + EXSEC.map(x => x[1] + " (" + T.q.filter(q => q.sec === x[0]).length + ")").join(", ") + ". Zum Bestehen brauchst du <b>" + need + " %</b>. Danach geht es mit dem nächsten Kapitel weiter. Nimm dir etwa 15 Minuten Zeit.</p>" : ' Fragen zur Lektion</b><p class="sub">Hören, Bedeutung, Lückensätze, Antworten und Satzbau. Zum Bestehen brauchst du <b>' + need + ' %</b>. Erst dann ist die nächste Lektion frei.</p>') + (b != null ? '<p class="sub" style="margin-bottom:0">Dein bestes Ergebnis bisher: ' + b + " %</p>" : "") + "</div>";
+    h += '<div class="center"><img src="img/thinking.webp" alt="" class="mascot" style="max-height:180px"></div><div class="card"><b>' + n + (EX ? ' Fragen aus dem ganzen Kapitel</b><p class="sub">Wie bei der echten Prüfung in fünf Teilen: ' + EXSEC.map(x => x[1] + " (" + T.q.filter(q => q.sec === x[0]).length + ")").join(", ") + ". Zum Bestehen brauchst du <b>" + need + " %</b>. Danach geht es mit dem nächsten Kapitel weiter. Beim Teil Sprechen sagst du die Sätze laut. Nimm dir etwa 20 Minuten Zeit.</p>" : ' Fragen zur Lektion</b><p class="sub">Hören, Bedeutung, Lückensätze, Satzbau und Sprechen. Beim Sprechen sagst du den Satz laut ins Mikrofon. Zum Bestehen brauchst du <b>' + need + ' %</b>. Erst dann ist die nächste Lektion frei.</p>') + (b != null ? '<p class="sub" style="margin-bottom:0">Dein bestes Ergebnis bisher: ' + b + " %</p>" : "") + "</div>";
     h += '<button class="btn red block" style="min-height:58px" data-act="testGo">' + ic("play") + ' Test starten</button>' + (EX ? '<button class="btn ghost block" style="margin-top:10px" data-act="testQuit">Später</button>' : '<button class="btn ghost block" style="margin-top:10px" data-act="open" data-id="' + T.id + '">Erst die Lektion nochmal durchgehen</button>');
     return h + "</div>";
   }
   if (T.phase === "end") {
     const pct = Math.round(100 * T.pts / n), ok = pct >= need, nl = nextLesson();
     h += '<div class="center"><img src="img/' + (ok ? "celebrating" : "thinking") + '.webp" alt="" class="mascot" style="max-height:200px"><div class="serif" style="font-size:64px;line-height:1;color:' + (ok ? "var(--ok)" : "var(--red)") + '">' + pct + ' %</div><p style="font-size:18px;margin:8px 0 4px"><b>' + (ok ? "Bestanden!" : "Noch nicht bestanden") + '</b></p><p class="sub">' + (ok ? (EX ? "Kapitel geschafft! Gratulacje!" : nl ? "Die nächste Lektion ist frei." : "Alle Lektionen in diesem Kapitel sind geschafft.") : "Du brauchst " + need + " %. Schau dir die Fehler an und versuch es noch einmal, die Fragen sind dann neu gemischt.") + "</p></div>";
-    if (EX) h += '<div class="card">' + EXSEC.map(([k, t]) => { const s2 = T.sec[k] || {n: 0, p: 0}, pc = s2.n ? Math.round(100 * s2.p / s2.n) : 0; return '<div class="mini" style="margin:6px 0"><span style="width:96px;font-weight:800">' + t + '</span><div class="bar dark" style="flex:1"><i style="width:' + pc + '%"></i></div><span style="width:48px;text-align:right">' + pc + " %</span></div>"; }).join("") + "</div>";
+    if (EX) h += '<div class="card">' + EXSEC.map(([k, t]) => { const s2 = T.sec[k] || {n: 0, p: 0}, pc = s2.n ? Math.round(100 * s2.p / s2.n) : 0; return '<div class="mini" style="margin:6px 0"><span style="width:96px;font-weight:800">' + t + '</span><div class="bar dark" style="flex:1"><i style="width:' + pc + '%"></i></div><span style="width:48px;text-align:right">' + pc + " %</span></div>" + (pc < 90 && boxN(k) ? '<button class="linkbtn" style="padding:0 0 6px 96px" data-act="boxGo" data-v="' + k + '">' + t + " gezielt üben " + ic("arrow", 14) + "</button>" : ""); }).join("") + "</div>";
+    if (T.wrong.length && boxN()) h += '<button class="btn ghost block" style="margin-bottom:12px" data-act="boxGo" data-v="">' + ic("play") + " Fehler jetzt gezielt üben</button>";
     if (T.wrong.length) h += '<div class="h2">Deine Fehler</div><div class="card">' + T.wrong.map(w => '<div class="jrow" style="display:block"><div class="sub">' + esc(w.q) + '</div><div><b style="color:var(--ok)">' + esc(w.a) + "</b>" + (w.you ? ' <span class="sub">· du: <s>' + esc(w.you) + "</s></span>" : "") + "</div></div>").join("") + "</div>";
     h += ok ? (nl && !EX ? '<button class="btn red block" style="min-height:58px" data-act="open" data-id="' + nl.id + '">Weiter mit „' + esc(nl.title) + '“</button>' : "") + '<button class="btn ghost block" style="margin-top:10px" data-act="testQuit">Zum Lernweg</button>'
       : '<button class="btn red block" style="min-height:58px" data-act="testRetry">Nochmal versuchen</button>' + (EX ? '<button class="btn ghost block" style="margin-top:10px" data-act="testQuit">Zum Lernweg</button>' : '<button class="btn ghost block" style="margin-top:10px" data-act="open" data-id="' + T.id + '">Lektion wiederholen</button>');
@@ -1684,7 +1693,13 @@ function viewTest() {
   else if (q.t === "qa") h += '<div class="big">' + esc(q.q) + '</div><button class="linkbtn" style="color:#FFFFFF;padding-left:0" data-act="vSay" data-w="' + esc(q.q) + '">' + ic("spk", 16) + " Anhören</button>";
   else h += '<div class="big">' + esc(q.q) + "</div>";
   h += "</div>";
-  if (q.t === "build") {
+  if (q.t === "say") {
+    if (!T.res) {
+      if (MIC.on) h += micPanel();
+      else if (T.self) h += '<div class="model"><div class="kick" style="color:#6B4E00">Lösung</div><div class="serif" style="font-size:24px;margin-top:4px">' + esc(q.a) + '</div></div><p class="sub">Hattest du es so gesagt?</p><div class="rate"><button data-act="sayRate" data-v="bad">Falsch</button><button data-act="sayRate" data-v="almost">Fast</button><button class="g" data-act="sayRate" data-v="ok">Richtig</button></div>';
+      else h += (canMic() ? '<button class="btn red block" style="min-height:64px;margin-top:12px" data-act="sayMic">' + ic("mic") + " Sprechen</button>" : "") + '<button class="btn ghost block" style="margin-top:10px" data-act="sayShow">' + (canMic() ? "Ohne Mikrofon: selbst prüfen" : "Gesagt, Lösung zeigen") + "</button>" + micNote();
+    } else h += T.said != null ? heardBox(q.a, T.said) : '<div class="fb ' + (T.res === "bad" ? "bad" : "ok") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><div class="serif" style="font-size:24px">' + esc(q.a) + "</div></div>";
+  } else if (q.t === "build") {
     h += '<div class="bslots">' + (q.sel.length ? q.sel.map(k => '<button class="tile on" data-act="bOut" data-k="' + k + '"' + (T.res ? " disabled" : "") + ">" + esc(q.tiles[k]) + "</button>").join("") : '<span class="sub">Tippe die Wörter in der richtigen Reihenfolge an</span>') + "</div>";
     if (!T.res) {
       h += '<div class="bpool">' + q.tiles.map((w, k) => '<button class="tile' + (q.sel.includes(k) ? " used" : "") + '" data-act="bIn" data-k="' + k + '"' + (q.sel.includes(k) ? " disabled" : "") + ">" + esc(w) + "</button>").join("") + "</div>";
@@ -1699,17 +1714,176 @@ function viewTest() {
 function testScore(r, you) {
   const T = ui.test, q = T.q[T.i];
   T.res = r; const pt = r === "ok" ? 1 : r === "almost" ? .5 : 0; T.pts += pt;
-  if (q.sec) { T.sec = T.sec || {}; const s2 = T.sec[q.sec] || (T.sec[q.sec] = {n: 0, p: 0}); s2.n++; s2.p += pt; }
-  if (r !== "ok") T.wrong.push({q: q.q, a: q.t === "gap" || q.t === "case" ? q.full : q.a, you});
+  T.sec = T.sec || {};
+  if (q.sec) { const s2 = T.sec[q.sec] || (T.sec[q.sec] = {n: 0, p: 0}); s2.n++; s2.p += pt; }
+  if (r !== "ok") { T.wrong.push({q: q.q, a: q.t === "gap" || q.t === "case" ? q.full : q.a, you}); boxFromQ(q); }
+  { const sk = q.sec || QSEC[q.t]; if (sk && !q.sec) { const s3 = T.sec[sk] || (T.sec[sk] = {n: 0, p: 0}); s3.n++; s3.p += pt; } }
   r === "ok" ? sfx.ok() : sfx.bad();
 }
 
+
+
+/* ---------- Mikrofon: Sprechen statt Auswählen ---------- */
+const MIC = {on: false, txt: "", no: null, r: null};
+const canMic = () => !!SRec && !MIC.no;
+function micListen(target, done) {
+  stopSpeech();
+  let r; try { r = new SRec(); } catch (e) { MIC.no = "Spracherkennung ließ sich nicht starten."; render(); return; }
+  r.lang = "pl-PL"; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
+  let alts = [];
+  r.onresult = e => {
+    let t = ""; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+    MIC.txt = t; const el = document.querySelector(".micpulse + p"); if (el) el.textContent = t;
+    const last = e.results[e.results.length - 1]; if (last.isFinal) alts = Array.from(last).map(a => a.transcript);
+  };
+  r.onerror = e => {
+    MIC.on = false;
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") MIC.no = "Kein Zugriff auf Mikrofon oder Diktierfunktion. iPhone: Einstellungen › Allgemein › Tastatur › Diktierfunktion aktivieren.";
+    else if (e.error === "no-speech") toast("Ich habe nichts gehört. Versuch es noch einmal.");
+    render();
+  };
+  r.onend = () => {
+    if (!MIC.on) return; MIC.on = false;
+    const a = alts.length ? alts : MIC.txt ? [MIC.txt] : [];
+    if (!a.length) { render(); return; }
+    const best = a.map(x => [x, trScore(target, x).score]).sort((p, q) => q[1] - p[1])[0];
+    { const d = dayRec(today()); d.speak += 4; }
+    done(best[0], best[1]);
+  };
+  MIC.on = true; MIC.txt = ""; MIC.r = r; render();
+  try { r.start(); } catch (e) { MIC.on = false; MIC.no = "Spracherkennung ließ sich nicht starten."; render(); }
+}
+const micPanel = () => '<div class="card center"><div class="micpulse">' + ic("mic", 40) + '</div><p class="serif" style="font-size:20px;margin:8px 0 0">' + esc(MIC.txt || "Ich höre zu …") + '</p></div><button class="btn ghost block" data-act="micStop">Fertig</button>';
+const micNote = () => canMic() ? "" : '<p class="note">' + (MIC.no ? esc(MIC.no) : "Spracherkennung gibt es in diesem Browser nicht.") + " Sag es laut und vergleiche dann selbst.</p>";
+function heardBox(target, said) {
+  const sc = trScore(target, said), good = sc.score >= .85, mid = sc.score >= .6;
+  return '<div class="fb ' + (mid ? "ok" : "bad") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><b>' + (good ? "Sehr gut!" : mid ? "Fast!" : "Noch nicht ganz.") + '</b><div class="sub" style="color:inherit">Erkannt: „' + esc(said || "…") + '“</div><div class="serif" style="font-size:22px;margin-top:6px">' + sc.t.map((w, i) => '<span class="' + (sc.hit[i] ? "whit" : "wmiss") + '">' + esc(w) + "</span>").join(" ") + "</div></div>";
+}
+const micRes = sc => sc >= .85 ? "ok" : sc >= .6 ? "almost" : "bad";
+
+/* ---------- Fehlerkiste ---------- */
+const SECN = {hoeren: "Hören", lesen: "Lesen", wort: "Wortschatz", gram: "Grammatik", satz: "Satzbau", sprechen: "Sprechen"};
+const QSEC = {listen: "hoeren", qa: "hoeren", read: "lesen", mean: "wort", rev: "wort", gap: "gram", case: "gram", build: "satz", say: "sprechen"};
+function boxAdd(pl, de, sec) {
+  if (!pl || !de) return; S.box = S.box || {};
+  const k = stripP(pl).toLowerCase().trim(); if (!k) return;
+  S.box[k] = {pl, de, n: 0, sec: sec || "wort", t: (S.box[k] || {}).t || Date.now()};
+}
+function boxFromQ(q) {
+  const sec = q.sec || QSEC[q.t];
+  if (q.t === "mean" || q.t === "listen" || q.t === "read") boxAdd(q.q, q.a, sec);
+  else if (q.t === "rev" || q.t === "build" || q.t === "say") boxAdd(q.a, q.q, sec);
+  else if ((q.t === "gap" || q.t === "case") && q.de) boxAdd(q.full, q.de, sec);
+}
+const boxList = sec => Object.entries(S.box || {}).filter(([, x]) => !sec || x.sec === sec);
+const boxN = sec => boxList(sec).length;
+function startBox(sec) {
+  const ks = boxList(sec).sort((a, b) => a[1].t - b[1].t).slice(0, 5).map(x => x[0]);
+  if (!ks.length) { toast("Die Fehlerkiste ist leer. Sehr gut!", "img/happy.webp"); return; }
+  stopSpeech(); ui.lesson = null; ui.test = null;
+  ui.box = {sec, q: ks, again: {}, i: 0, ok: 0, cleared: 0, n: ks.length}; boxPrep(); render(); window.scrollTo(0, 0); boxAuto();
+}
+function boxPrep() {
+  const B = ui.box, k = B.q[B.i], x = S.box[k]; if (!x) return;
+  const t = x.n === 0 ? "listen" : x.n === 1 ? "rev" : "say";
+  const deP = Object.values(S.box).map(y => y.de).concat(D.lessons.flatMap(l => l.chunks.map(c => c[1]))), plP = Object.values(S.box).map(y => y.pl).concat(D.lessons.flatMap(l => l.chunks.map(c => c[0])));
+  const p4 = (r, pool) => shuf([r].concat(shuf(pool.filter(z => z && z !== r)).filter((z, i, a) => a.indexOf(z) === i).slice(0, 3)));
+  B.cur = {k, t, x: Object.assign({}, x), o: t === "listen" ? p4(x.de, deP) : t === "rev" ? p4(x.pl, plP) : null}; B.res = null; B.ans = null; B.said = null; B.self = false;
+}
+function boxAuto() { const B = ui.box; if (B && B.cur && B.cur.t === "listen" && !B.res) say(S.box[B.cur.k].pl); }
+function boxScore(ok) {
+  const B = ui.box, x = S.box[B.cur.k]; B.res = ok ? "ok" : "bad";
+  if (ok) { x.n++; B.ok++; sfx.ok(); addPts(2); if (x.n >= 3) { delete S.box[B.cur.k]; B.cleared++; B.gone = true; } else { B.gone = false; B.q.push(B.cur.k); } }
+  else { x.n = 0; sfx.bad(); B.gone = false; B.again[B.cur.k] = (B.again[B.cur.k] || 0) + 1; if (B.again[B.cur.k] <= 2) B.q.push(B.cur.k); }
+  B.cur.x.n = x.n;
+  { const d = dayRec(today()); d.rv = (d.rv || 0) + 1; d.act = true; } save();
+}
+function viewBox() {
+  const B = ui.box, n = B.q.length, done = B.i >= n;
+  let h = '<div class="lhead"><div class="row"><button class="iconbtn" data-act="boxQuit" aria-label="Beenden">' + ic("close") + '</button><div style="flex:1"><div class="kick" style="color:var(--muted)">Fehlerkiste' + (B.sec ? " · " + SECN[B.sec] : "") + (done ? "" : " · " + (B.i + 1) + " von " + n) + '</div><div class="serif" style="font-size:21px">Schwachstellen-Training</div></div></div><div class="bar dark" style="margin-top:8px;height:8px"><i style="width:' + (100 * B.i / n) + '%"></i></div></div><div class="scroll" style="padding-bottom:130px">';
+  if (done) {
+    const left = boxN(B.sec);
+    h += '<div class="center"><img src="img/celebrating.webp" alt="" class="mascot" style="max-height:200px"><p style="font-size:18px"><b>' + B.ok + " richtige Antworten</b></p><p class=\"sub\">" + (B.cleared ? B.cleared + (B.cleared === 1 ? " Fehler ist" : " Fehler sind") + " jetzt endgültig erledigt. " : "") + (left ? "Noch " + left + " in der Kiste." : "Die Kiste ist leer!") + "</p></div>";
+    if (left) h += '<button class="btn red block" style="min-height:58px" data-act="boxGo" data-v="' + (B.sec || "") + '">Weiter üben</button>';
+    return h + '<button class="btn ghost block" style="margin-top:10px" data-act="boxQuit">Fertig</button></div>';
+  }
+  const c = B.cur, x = c.x;
+  const dots = '<div style="display:flex;gap:5px;justify-content:center;margin-top:10px">' + [0, 1, 2].map(i => '<i style="width:10px;height:10px;border-radius:50%;background:' + (i < x.n ? "#FFFFFF" : "rgba(255,255,255,.3)") + '"></i>').join("") + "</div>";
+  h += '<div class="qcard" style="text-align:center"><div class="kick">' + {listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", say: "Sag es laut auf Polnisch"}[c.t] + "</div>";
+  if (c.t === "listen") h += B.res ? '<div class="big">' + esc(x.pl) + "</div>" : '<button class="bigspk" style="margin:10px auto 0" data-act="vSay" data-w="' + esc(x.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 40) + "</button>";
+  else h += '<div class="big">' + esc(x.de) + "</div>";
+  h += dots + "</div>";
+  if (c.t !== "say") {
+    const right = c.t === "listen" ? x.de : x.pl;
+    h += '<div class="opts" style="margin-top:12px">' + c.o.map((o, i) => '<button data-act="boxPick" data-i="' + i + '" class="' + (c.t === "rev" ? "serif2 " : "") + (B.res ? (o === right ? "ok" : i === B.ans ? "bad" : "") : "") + '"' + (B.res ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div>";
+  } else if (!B.res) {
+    if (MIC.on) h += micPanel();
+    else if (B.self) h += '<div class="model"><div class="kick" style="color:#6B4E00">Lösung</div><div class="serif" style="font-size:24px;margin-top:4px">' + esc(x.pl) + '</div></div><div class="rate" style="grid-template-columns:1fr 1fr"><button data-act="boxSelf" data-v="0">Falsch</button><button class="g" data-act="boxSelf" data-v="1">Richtig gesagt</button></div>';
+    else h += (canMic() ? '<button class="btn red block" style="min-height:64px;margin-top:12px" data-act="boxMic">' + ic("mic") + " Sprechen</button>" : "") + '<button class="btn ghost block" style="margin-top:10px" data-act="boxShow">' + (canMic() ? "Ohne Mikrofon: Lösung zeigen" : "Gesagt, Lösung zeigen") + "</button>" + micNote();
+  } else h += B.said != null ? heardBox(x.pl, B.said) : '<div class="fb ' + (B.res === "ok" ? "ok" : "bad") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><div class="serif" style="font-size:24px">' + esc(x.pl) + "</div></div>";
+  if (B.res) {
+    h += '<p class="sub center" style="margin:6px 0 12px">' + (B.res === "ok" ? (B.gone ? "Dreimal richtig, dieser Fehler fliegt raus!" : "Noch " + (3 - x.n) + "× richtig, dann ist er erledigt.") : "Zurück auf null." + (B.again[c.k] <= 2 ? " Er kommt gleich nochmal." : " Er bleibt in der Kiste.")) + "</p>";
+    h += '<div class="center" style="margin-bottom:12px">' + spkBtn(x.pl, "Anhören") + '</div><button class="btn primary block" style="min-height:58px" data-act="boxNext">Weiter ' + ic("arrow", 20) + "</button>";
+  }
+  return h + "</div>";
+}
+function viewBoxHome() {
+  const n = boxN();
+  let h = '<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="img/thinking.webp" alt="" height="96"><div style="flex:1"><b class="serif" style="font-weight:400;font-size:22px">' + (n ? n + (n === 1 ? " Fehler wartet" : " Fehler warten") : "Keine Fehler offen") + '</b><p class="sub" style="margin:4px 0 0">Alles, was du in Tests, Prüfungen und bei den Vokabeln falsch hattest, landet hier. Jeder Fehler muss <b>dreimal hintereinander</b> sitzen: erst hören, dann auswählen, dann laut sagen. Dann fliegt er raus.</p></div></div>';
+  if (n) h += '<button class="btn red block" style="min-height:58px;margin-top:12px" data-act="boxGo" data-v="">' + ic("play") + " Jetzt üben (5 Min)</button>";
+  h += "</div>";
+  const secs = Object.keys(SECN).filter(k => boxN(k));
+  if (secs.length > 1) h += '<div class="h2">Gezielt üben</div><div class="opts">' + secs.map(k => '<button data-act="boxGo" data-v="' + k + '">' + SECN[k] + " · " + boxN(k) + "</button>").join("") + "</div>";
+  if (n) h += '<div class="h2">In der Kiste</div><div class="card">' + boxList().sort((a, b) => b[1].t - a[1].t).slice(0, 40).map(([, x]) => '<div class="jrow" style="display:block"><div class="serif" style="font-size:18px">' + esc(x.pl) + '</div><div class="sub">' + esc(x.de) + " · " + SECN[x.sec] + " · " + "●".repeat(x.n) + "○".repeat(3 - x.n) + "</div></div>").join("") + "</div>";
+  return h;
+}
+
+/* ---------- Wochenbericht ---------- */
+function wkSum(from) {
+  const o = {app: 0, listen: 0, speak: 0, nw: 0, rv: 0, ch: 0, days: 0, per: []}; const d = new Date(); d.setDate(d.getDate() - from);
+  for (let i = 0; i < 7; i++) { const r = S.days[ymd(d)] || {}; o.app += r.app || 0; o.listen += r.listen || 0; o.speak += r.speak || 0; o.nw += r.nw || 0; o.rv += r.rv || 0; o.ch += r.ch || 0; if (r.act || r.app || r.listen || r.speak) o.days++; o.per.unshift({d: new Date(d), a: (r.app || 0) + (r.listen || 0), s: r.speak || 0}); d.setDate(d.getDate() - 1); }
+  return o;
+}
+const monKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
+function wkSnap() { S.wk = S.wk || {}; const k = monKey(); if (!S.wk[k]) { S.wk[k] = {sure: sureCount()}; } S.wk[k].now = sureCount(); }
+function wkSecs(from) {
+  const lo = new Date(); lo.setDate(lo.getDate() - from - 6); const hi = new Date(); hi.setDate(hi.getDate() - from);
+  const a = ymd(lo), b = ymd(hi), out = {};
+  (S.log || []).filter(x => x.d >= a && x.d <= b && x.sec).forEach(x => Object.entries(x.sec).forEach(([k, v]) => { const o = out[k] || (out[k] = {n: 0, p: 0}); o.n += v.n; o.p += v.p; }));
+  return out;
+}
+function coachTip(w, secs) {
+  const m = x => Math.round(x / 60), tot = m(w.app + w.listen + w.speak), due = dueAll().length;
+  const weak = Object.entries(secs).filter(([, v]) => v.n >= 4).map(([k, v]) => [k, Math.round(100 * v.p / v.n)]).sort((a, b) => a[1] - b[1])[0];
+  if (w.days < 4) return ["Beständigkeit vor Menge", "Du warst an " + w.days + " von 7 Tagen da. Für dein Gehirn sind 7 × 10 Minuten viel besser als 2 × 35. Hänge das Lernen an etwas, das du sowieso jeden Tag tust, zum Beispiel an den ersten Kaffee. An schlechten Tagen reichen 5 Minuten Karten.", null];
+  if (m(w.speak) < 20) return ["Mehr sprechen", "Nur " + m(w.speak) + " Minuten gesprochen bei " + tot + " Minuten insgesamt. Sprechen ist dein Ziel, also das, was am meisten trainiert werden muss. Diese Woche: jeden Tag die Sprech-Challenge oder 5 Minuten im Modus „Übersetzen“.", ["tab", "speak", "Zum Sprechen"]];
+  if (weak && weak[1] < 80) return ["Schwachstelle: " + SECN[weak[0]], "In deinen Tests lag " + SECN[weak[0]] + " diese Woche bei " + weak[1] + " %. Übe genau das gezielt in der Fehlerkiste, das bringt mehr als alles gleichmäßig zu wiederholen.", boxN(weak[0]) ? ["boxGo", weak[0], SECN[weak[0]] + " üben"] : null];
+  if (boxN() >= 15) return ["Fehlerkiste leeren", boxN() + " Fehler warten. Zwei kurze Runden am Tag, dann ist die Kiste in ein paar Tagen leer.", ["boxGo", "", "Fehlerkiste üben"]];
+  if (due > 60) return ["Wiederholungen zuerst", due + " Karten sind fällig. Bevor du neue Wörter nimmst, erst den Stapel abbauen, sonst wird er immer größer.", ["tab", "review", "Wiederholen"]];
+  if (!w.nw) return ["Neue Wörter", "Diese Woche sind keine neuen Wörter dazugekommen. 10 bis 15 am Tag sind ideal.", ["tab", "review", "Zu den Vokabeln"]];
+  return ["Starke Woche!", "Du warst regelmäßig da, hast gesprochen und keine große Schwachstelle. Genau so weiter. Nächster Schritt: die nächste Lektion.", null];
+}
+function viewWeek() {
+  wkSnap(); S.wkSeen = monKey(); save();
+  const w = wkSum(0), p = wkSum(7), m = x => Math.round(x / 60), secs = wkSecs(0);
+  const dl = (a, b, u) => { const d = a - b; return '<span style="font-size:13px;font-weight:800;color:' + (d > 0 ? "var(--ok)" : d < 0 ? "var(--red)" : "var(--muted)") + '">' + (d > 0 ? "▲ +" : d < 0 ? "▼ " : "± ") + d + (u || "") + "</span>"; };
+  const row = (t, a, b, u) => '<div class="jrow" style="align-items:center"><span style="flex:1">' + t + '</span><b style="font-size:18px;margin-right:10px">' + a + (u || "") + "</b>" + dl(a, b, u) + "</div>";
+  const tip = coachTip(w, secs), mx = Math.max(1, ...w.per.map(x => x.a + x.s));
+  let h = '<div class="card"><div class="kick" style="color:var(--muted)">Letzte 7 Tage · im Vergleich zur Woche davor</div><div style="display:flex;align-items:flex-end;gap:8px;height:110px;margin:14px 0 6px">' + w.per.map(x => '<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><i style="display:block;background:var(--red);border-radius:6px 6px 0 0;height:' + (100 * x.s / mx) + '%"></i><i style="display:block;background:var(--green);border-radius:' + (x.s ? "0" : "6px 6px 0 0") + ';height:' + (100 * x.a / mx) + '%"></i></div>').join("") + '</div><div style="display:flex;gap:8px">' + w.per.map(x => '<span class="sub" style="flex:1;text-align:center;font-size:12px">' + ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][x.d.getDay()] + "</span>").join("") + '</div><p class="sub" style="margin:8px 0 0"><span style="color:var(--red)">■</span> Sprechen <span style="color:var(--green);margin-left:8px">■</span> Lernen und Hören</p></div>';
+  h += '<div class="card">' + row("Tage aktiv", w.days, p.days) + row("Minuten gesprochen", m(w.speak), m(p.speak)) + row("Minuten gehört", m(w.listen), m(p.listen)) + row("Minuten gelernt", m(w.app), m(p.app)) + row("Neue Wörter", w.nw, p.nw) + row("Wiederholungen", w.rv, p.rv);
+  const ws = S.wk[monKey()]; if (ws) h += '<div class="jrow" style="align-items:center"><span style="flex:1">Neu sicher gelernt seit Montag</span><b style="font-size:18px">' + Math.max(0, sureCount() - ws.sure) + "</b></div>";
+  h += "</div>";
+  const sk = Object.keys(SECN).filter(k => secs[k]);
+  if (sk.length) h += '<div class="card"><b>Deine Tests diese Woche</b>' + sk.map(k => { const pc = Math.round(100 * secs[k].p / secs[k].n); return '<div class="mini" style="margin:8px 0 0"><span style="width:96px;font-weight:800">' + SECN[k] + '</span><div class="bar dark" style="flex:1"><i style="width:' + pc + '%"></i></div><span style="width:48px;text-align:right">' + pc + " %</span></div>"; }).join("") + "</div>";
+  h += '<div class="card" style="display:flex;gap:14px;align-items:flex-start;box-shadow:inset 0 0 0 2px var(--accent)"><img src="img/happy.webp" alt="" height="84"><div style="flex:1"><div class="kick" style="color:var(--accent)">Tipp vom Drachen</div><b class="serif" style="font-weight:400;font-size:21px">' + esc(tip[0]) + '</b><p class="sub" style="margin:4px 0 0">' + esc(tip[1]) + "</p>" + (tip[2] ? '<button class="btn primary" style="margin-top:10px" data-act="' + tip[2][0] + '" data-v="' + tip[2][1] + '">' + esc(tip[2][2]) + " " + ic("arrow", 16) + "</button>" : "") + "</div></div>";
+  return h;
+}
 
 /* ---------- Kapitelprüfung ---------- */
 const examBest = ch => (S.exam || {})[ch];
 const examOK = ch => !gatePct() || (examBest(ch) || 0) >= gatePct();
 const chapterReady = ch => { const ls = lessonsOf(ch); return ls.length > 0 && !(D.upcoming[ch] || []).length && ls.every(l => S.done[l.id] && passed(l)); };
-const EXSEC = [["hoeren", "Hören"], ["lesen", "Lesen"], ["wort", "Wortschatz"], ["gram", "Grammatik"], ["satz", "Satzbau"]];
+const EXSEC = [["hoeren", "Hören"], ["lesen", "Lesen"], ["wort", "Wortschatz"], ["gram", "Grammatik"], ["satz", "Satzbau"], ["sprechen", "Sprechen"]];
 function genExam(ch) {
   const ls = lessonsOf(ch), Q = [];
   const pick4 = (right, pool) => shuf([right].concat(shuf(pool.filter(x => x && x !== right)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)));
@@ -1727,6 +1901,7 @@ function genExam(ch) {
     Q.push({sec: "gram", t: "gap", q: ln.t.map((t, i) => i === g.i ? t[0].replace(stripP(t[0]), "___") : t[0]).join(" "), de: ln.sense, a: g.w, full: lineText(ln), o: pick4(g.w, toks.filter(w => w.toLowerCase() !== g.w.toLowerCase()))});
   });
   shuf(chunks).map(c => mkBuild(c, chunks.map(x => x[0]), "satz")).filter(Boolean).slice(0, 4).forEach(q => Q.push(q));
+  shuf(chunks.filter(c => c[0].split(" ").length >= 2)).slice(0, 4).forEach(c => Q.push({sec: "sprechen", t: "say", q: c[1], a: c[0]}));
   return Q;
 }
 function startExam(ch) {
@@ -1777,11 +1952,12 @@ function applyTheme() {
 function render() {
   applyTheme();
   if (!D) return;
-  const key = ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
+  const key = ui.box ? "box-" + ui.box.i : ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
   const y = key === lastKey ? window.scrollY : 0;
   let h;
   if (ui.lesson) h = viewLesson();
   else if (ui.test) h = viewTest();
+  else if (ui.box) h = viewBox();
   else {
     const v = ui.tab === "path" ? viewPath() : ui.tab === "review" ? viewReview() : ui.tab === "listen" ? viewListen() : ui.tab === "speak" ? viewSpeak() : viewProgress();
     h = '<main class="scroll' + (PT ? " withplan" : "") + '">' + v + "</main>" + tabbar() + planBar();
@@ -1838,6 +2014,19 @@ const A = {
   decode(d) { S.set.decode = d.v; save(); render(); },
   open(d) { ui.test = null; openLesson(d.id); },
   testStart(d) { startTest(d.id); },
+  micStop() { if (MIC.r) try { MIC.r.stop(); } catch (e) {} },
+  sayMic() { unlockAudio(); const T = ui.test, q = T.q[T.i]; micListen(q.a, (said, sc) => { T.said = said; testScore(micRes(sc), said); render(); say(q.a); }); },
+  sayShow() { ui.test.self = true; render(); say(ui.test.q[ui.test.i].a); },
+  sayRate(d) { testScore(d.v); render(); },
+  vMic() { unlockAudio(); const it = ui.vt.q[0], pl = it.id.slice(2); micListen(pl, (said, sc) => { it.said = said; it.flipped = true; if (sc < .6) it.hint = true; sc >= .85 ? sfx.ok() : sfx.bad(); render(); say(pl); }); },
+  wkOpen() { ui.tab = "progress"; ui.pseg = "week"; render(); },
+  boxGo(d) { startBox(d.v || null); },
+  boxQuit() { stopSpeech(); ui.box = null; render(); },
+  boxPick(d) { const B = ui.box; if (B.res) return; const x = B.cur.x; B.ans = +d.i; const ok = B.cur.o[B.ans] === (B.cur.t === "listen" ? x.de : x.pl); boxScore(ok); render(); if (B.cur.t === "rev") say(x.pl); },
+  boxMic() { unlockAudio(); const B = ui.box, pl = B.cur.x.pl; micListen(pl, (said, sc) => { B.said = said; boxScore(sc >= .75); render(); say(pl); }); },
+  boxShow() { ui.box.self = true; render(); say(ui.box.cur.x.pl); },
+  boxSelf(d) { boxScore(d.v === "1"); render(); },
+  boxNext() { const B = ui.box; B.i++; while (B.i < B.q.length && !S.box[B.q[B.i]]) B.i++; if (B.i < B.q.length) boxPrep(); else { sfx.done(); checkBadges(); } render(); window.scrollTo(0, 0); boxAuto(); },
   exam(d) { if (d.st === "lock") toast("Bestehe zuerst alle Lektionen dieses Kapitels.", "img/thinking.webp"); else startExam(d.id); },
   testGo() { ui.test.phase = "q"; render(); const q = ui.test.q[0]; if (q.t === "listen" || q.t === "qa") say(q.q); },
   testQuit() { stopSpeech(); ui.test = null; ui.tab = "path"; render(); },
@@ -1852,9 +2041,10 @@ const A = {
     const target = vNorm(q.a); testScore(t === target ? "ok" : vStrip(t) === vStrip(target) ? "almost" : "bad", i.value.trim()); render(); say(q.a);
   },
   testNext() {
-    const T = ui.test; T.i++; T.res = null; T.ans = null;
+    const T = ui.test; T.i++; T.res = null; T.ans = null; T.said = null; T.self = false;
     if (T.i >= T.q.length) {
       const pct = Math.round(100 * T.pts / T.q.length); S.pass = S.pass || {};
+      S.log = (S.log || []).concat([{d: today(), k: T.kind || "test", id: T.id, pct, sec: T.sec || {}}]).slice(-300);
       if (T.kind === "exam") { S.exam = S.exam || {}; const first = !((S.exam[T.id] || 0) >= (gatePct() || 60)); S.exam[T.id] = Math.max(S.exam[T.id] || 0, pct); T.phase = "end"; if (pct >= (gatePct() || 60)) { sfx.done(); if (first) { addPts(100); checkBadges(); } } save(); render(); window.scrollTo(0, 0); return; }
       const was = passed(D.lessons.find(x => x.id === T.id));
       S.pass[T.id] = Math.max(S.pass[T.id] || 0, pct); T.phase = "end";
