@@ -145,6 +145,9 @@ h1.page{font-family:'DM Serif Display',Georgia,serif;font-size:28px;margin:4px 0
 /* Sheet */
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(20,28,46,.45);display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.tw{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;line-height:inherit;cursor:pointer;text-decoration:underline dotted rgba(127,127,127,.45);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.tw:active{background:rgba(242,183,5,.35);border-radius:4px}
+.tw.in{text-decoration:underline solid var(--accent);text-decoration-thickness:2px}
 .sheet label{display:block;font-weight:800;margin:16px 0 6px}
 .sheet .seg{margin-bottom:4px}
 textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:10px}
@@ -565,6 +568,7 @@ const gtag = g => GEN[g] ? '<span class="gtag" style="background:' + GEN[g][2] +
 function loadVocab(d) {
   V = d; VW = {};
   d.packs.forEach(p => p.words.forEach(w => { VW[w[0]] = {pl: w[0], de: w[1], g: w[2], ex: w[3], exDe: w[4], note: w[5], mn: w[6], pack: p.id, level: p.level}; }));
+  Object.values(S.myw || {}).forEach(w => { if (!VW[w.pl]) VW[w.pl] = Object.assign({pack: "mine", level: "Text"}, w); });
   vClean();
 }
 // Lektionswörter, die es auch im Trainer gibt, nicht doppelt abfragen
@@ -1510,13 +1514,13 @@ function viewTextOne() {
     if (U.i >= x.lines.length) {
       const ok = U.score.filter(v => v === 2).length, mid = U.score.filter(v => v === 1).length;
       h += '<div class="card center"><img src="img/celebrating.webp" alt="" height="150"><p class="serif" style="font-size:24px;margin:8px 0 4px">Gotowe!</p><p class="sub">' + ok + (ok === 1 ? " Satz passte, " : " Sätze passten, ") + mid + " fast.</p></div>";
-      h += '<div class="card">' + x.lines.map(l => '<div class="stline" data-act="vSay" data-w="' + esc(l[0]) + '"><div class="serif" style="font-size:19px">' + esc(l[0]) + '</div><div class="sub">' + esc(l[1]) + "</div></div>").join("") + "</div>";
+      h += '<div class="card">' + x.lines.map((l, li) => '<div class="stline" data-act="vSay" data-w="' + esc(l[0]) + '"><div class="serif" style="font-size:19px">' + tapLine(l[0], x.gl && x.gl[li], x.id + "|" + li) + '</div><div class="sub">' + esc(l[1]) + "</div></div>").join("") + "</div>";
       h += '<button class="btn ghost block" data-act="txAll">' + ic("play") + " Ganzen Text anhören</button><button class=\"btn red block\" style=\"margin-top:10px\" data-act=\"txBack\">Zur Übersicht</button>";
       return h;
     }
     const l = x.lines[U.i];
     h += '<p class="sub" style="margin-top:0">' + esc(x.task) + " Satz " + (U.i + 1) + " von " + x.lines.length + ".</p>";
-    h += '<div class="card"><div class="big">' + esc(l[0]) + '</div><button class="linkbtn" style="padding-left:0" data-act="vSay" data-w="' + esc(l[0]) + '">' + ic("spk", 16) + " Anhören</button></div>";
+    h += '<div class="card"><div class="big">' + tapLine(l[0], x.gl && x.gl[U.i], x.id + "|" + U.i) + '</div><button class="linkbtn" style="padding-left:0" data-act="vSay" data-w="' + esc(l[0]) + '">' + ic("spk", 16) + " Anhören</button>" + (x.gl ? '<p class="note" style="margin:4px 0 0">Wort unbekannt? Antippen für Übersetzung und Fall.</p>' : "") + "</div>";
     if (!U.shown) {
       h += '<textarea id="txin" class="vin small" rows="2" style="min-height:76px;padding:10px 14px" placeholder="Deine Übersetzung (oder nur im Kopf)">' + esc(U.typed || "") + "</textarea>";
       h += '<button class="btn primary block" style="margin-top:10px;min-height:56px" data-act="txShow">Vergleichen</button>';
@@ -1532,7 +1536,7 @@ function viewTextOne() {
   if (x.kind === "med") {
     const hideTxt = x.listen && !U.showText;
     h += '<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:' + (hideTxt ? 0 : 10) + 'px"><button class="btn red" data-act="txAll">' + ic("play") + " Anhören</button>" + (x.listen ? '<button class="btn ghost" data-act="txText">' + (hideTxt ? "Text zeigen" : "Text verbergen") + "</button>" : "") + "</div>";
-    if (!hideTxt) h += '<div class="notice">' + x.lines.map(l => '<p class="serif" data-act="vSay" data-w="' + esc(l[0]) + '">' + esc(l[0]) + "</p>").join("") + "</div>";
+    if (!hideTxt) h += '<div class="notice">' + x.lines.map((l, li) => '<p class="serif" data-act="vSay" data-w="' + esc(l[0]) + '">' + tapLine(l[0], x.gl && x.gl[li], x.id + "|" + li) + "</p>").join("") + '</div><p class="note" style="margin:8px 0 0">Tippe auf ein Wort für Übersetzung und Grammatik. Es kommt dann in deine Vokabeln.</p>';
     h += "</div>";
   }
   if (!U.shown) {
@@ -1541,13 +1545,43 @@ function viewTextOne() {
   } else {
     if (U.typed) h += '<div class="card"><div class="kick" style="color:var(--muted)">Dein Text</div><div>' + esc(U.typed) + "</div></div>";
     h += '<div class="card"><b>' + (x.kind === "med" ? "Das sollte drin sein" : "Diese Teile sollten drin sein") + '</b><p class="sub" style="margin:2px 0 6px">Tippe an, was du erwähnt hast.</p>' + x.points.map((p, i) => '<button class="msrow' + (U.pts[i] ? " on" : "") + '" data-act="txPt" data-i="' + i + '"><span class="box">' + (U.pts[i] ? ic("check", 16, 3) : "") + '</span><span' + (x.kind === "medr" ? ' class="serif" style="font-size:18px"' : "") + ">" + esc(p) + "</span></button>").join("") + "</div>";
-    h += '<div class="model"><div class="kick" style="color:#6B4E00">Musterlösung</div><div style="font-size:19px;margin-top:4px"' + (x.kind === "medr" ? ' class="serif"' : "") + ">" + esc(x.model) + "</div>" + (x.kind === "medr" ? '<button class="linkbtn" data-act="vSay" data-w="' + esc(x.model) + '" style="padding-left:0">' + ic("spk", 16) + " Anhören</button>" : "") + "</div>";
+    h += '<div class="model"><div class="kick" style="color:#6B4E00">Musterlösung</div><div style="font-size:19px;margin-top:4px"' + (x.kind === "medr" ? ' class="serif"' : "") + ">" + (x.kind === "medr" ? tapLine(x.model, x.glm, x.id + "|m") : esc(x.model)) + "</div>" + (x.kind === "medr" ? '<button class="linkbtn" data-act="vSay" data-w="' + esc(x.model) + '" style="padding-left:0">' + ic("spk", 16) + " Anhören</button>" : "") + "</div>";
     h += '<p class="note">Bei der Sprachmittlung zählt nicht Wort für Wort, sondern dass die wichtigen Informationen ankommen.</p>';
     h += '<button class="btn red block" style="min-height:56px" data-act="txDone">Fertig</button>';
   }
   return h;
 }
 
+
+
+/* ---------- Texte: Wort antippen → Übersetzung, Grammatik, ab in die Vokabeln ---------- */
+const WRE = /[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/g;
+function tapLine(t, gl, key) {
+  if (!gl) return esc(t);
+  let i = 0, last = 0, out = "";
+  t.replace(WRE, (m, off) => { out += esc(t.slice(last, off)); const a = gl[i]; out += '<button class="tw' + (a && S.cards["v:" + a[0]] ? " in" : "") + '" data-act="tw" data-k="' + key + '" data-i="' + i + '">' + esc(m) + "</button>"; i++; last = off + m.length; return m; });
+  return out + esc(t.slice(last));
+}
+function twGet(k, i) {
+  const [id, li] = k.split("|"), x = TX.texts.find(t => t.id === id); if (!x) return null;
+  const text = li === "m" ? x.model : x.lines[+li][0], gl = li === "m" ? x.glm : x.gl[+li];
+  return {a: gl[i], form: text.match(WRE)[i], ex: text, exDe: li === "m" ? "" : x.lines[+li][1]};
+}
+function myAdd(w) {
+  const a = w.a, pl = a[0], id = "v:" + pl;
+  if (S.cards[id]) return "had";
+  if (!VW[pl]) { S.myw = S.myw || {}; S.myw[pl] = {pl, de: a[1], g: a[3] || "", ex: w.ex, exDe: w.exDe || "", note: "Im Text gesehen: " + w.form + " = " + a[2]}; VW[pl] = Object.assign({pack: "mine", level: "Text"}, S.myw[pl]); w.mine = true; }
+  S.cards[id] = {due: Date.now(), reps: 0}; { const r = dayRec(today()); r.nw = (r.nw || 0) + 1; } save(); return "added";
+}
+function twSheet() {
+  const w = ui.tw, a = w.a, name = /^Name/.test(a[2]);
+  let h = '<div class="sheet" data-act="twBg"><div role="dialog" aria-label="Wort">';
+  h += '<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="serif" style="font-size:34px;line-height:1.1">' + esc(w.form) + "</div>" + (a[0].toLowerCase() !== w.form.toLowerCase() ? '<div class="sub">Grundform: <b class="serif" style="font-size:19px;font-weight:400;color:var(--ink)">' + esc(a[0]) + "</b> " + gtag(a[3]) + "</div>" : a[3] ? "<div>" + gtag(a[3]) + "</div>" : "") + '</div><button class="iconbtn" data-act="vSay" data-w="' + esc(w.form) + '" aria-label="Anhören">' + ic("spk") + "</button></div>";
+  h += '<div style="font-size:22px;font-weight:800;margin:12px 0">' + esc(a[1]) + "</div>";
+  h += '<div class="card" style="margin:0 0 12px;box-shadow:inset 0 0 0 2px var(--line)"><div class="kick" style="color:var(--muted)">Grammatik</div><div style="font-size:17px;margin-top:4px">' + esc(a[2]) + "</div></div>";
+  h += '<p class="sub" style="margin:0 0 12px">' + (name ? "Ein Name, er kommt nicht in deine Vokabeln." : w.st === "had" ? ic("check", 15, 3) + " Ist schon in deinen Vokabeln." : w.st === "added" ? '<span style="color:var(--ok);font-weight:800">' + ic("check", 15, 3) + " Zu deinen Vokabeln hinzugefügt.</span> " + '<button class="linkbtn" style="padding:0" data-act="twUndo">Rückgängig</button>' : "Nicht mehr in deinen Vokabeln.") + "</p>";
+  return h + '<button class="btn primary block" style="min-height:54px" data-act="twClose">Weiter lesen</button></div></div>';
+}
 
 /* ---------- Lesemodus: Vokabeln nur lesen ---------- */
 function rdSources() {
@@ -1963,6 +1997,7 @@ function render() {
     h = '<main class="scroll' + (PT ? " withplan" : "") + '">' + v + "</main>" + tabbar() + planBar();
   }
   if (ui.sheet) h += sheet();
+  if (ui.tw) h += twSheet();
   $("#app").innerHTML = h;
   if (key === lastKey) window.scrollTo(0, y); else window.scrollTo(0, 0);
   lastKey = key;
@@ -2019,6 +2054,10 @@ const A = {
   sayShow() { ui.test.self = true; render(); say(ui.test.q[ui.test.i].a); },
   sayRate(d) { testScore(d.v); render(); },
   vMic() { unlockAudio(); const it = ui.vt.q[0], pl = it.id.slice(2); micListen(pl, (said, sc) => { it.said = said; it.flipped = true; if (sc < .6) it.hint = true; sc >= .85 ? sfx.ok() : sfx.bad(); render(); say(pl); }); },
+  tw(d) { const w = twGet(d.k, +d.i); if (!w || !w.a) return; w.st = /^Name/.test(w.a[2]) ? "name" : myAdd(w); ui.tw = w; render(); say(w.form); },
+  twUndo() { const w = ui.tw; if (w.st !== "added") return; delete S.cards["v:" + w.a[0]]; if (w.mine) { delete S.myw[w.a[0]]; delete VW[w.a[0]]; } { const r = dayRec(today()); r.nw = Math.max(0, (r.nw || 0) - 1); } w.st = "removed"; save(); render(); },
+  twClose() { ui.tw = null; render(); },
+  twBg(d, el, e) { if (e.target === el) { ui.tw = null; render(); } },
   wkOpen() { ui.tab = "progress"; ui.pseg = "week"; render(); },
   boxGo(d) { startBox(d.v || null); },
   boxQuit() { stopSpeech(); ui.box = null; render(); },

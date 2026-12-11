@@ -1,72 +1,2334 @@
-{"texts": [
-{"id": "t-ola", "kind": "tr", "level": "A1", "title": "Wiadomość od Oli", "de": "Eine Nachricht von Ola", "task": "Übersetze die Nachricht Satz für Satz ins Deutsche.",
- "lines": [
-  ["Cześć Semyon! Jutro mam wolny dzień.", "Hallo Semyon! Morgen habe ich einen freien Tag."],
-  ["Może pójdziemy razem na rynek?", "Vielleicht gehen wir zusammen auf den Markt?"],
-  ["Spotkajmy się o dziesiątej przed kawiarnią.", "Treffen wir uns um zehn vor dem Café."],
-  ["Potem możemy zjeść obiad u mojej babci.", "Danach können wir bei meiner Oma zu Mittag essen."],
-  ["Ona robi najlepsze pierogi w mieście.", "Sie macht die besten Piroggen der Stadt."],
-  ["Daj mi znać!", "Gib mir Bescheid!"]]},
-{"id": "t-mieszkanie", "kind": "tr", "level": "A1", "title": "Moje mieszkanie", "de": "Meine Wohnung", "task": "Übersetze den Text Satz für Satz ins Deutsche.",
- "lines": [
-  ["Mieszkam w małym mieszkaniu w centrum.", "Ich wohne in einer kleinen Wohnung im Zentrum."],
-  ["Mam jeden pokój, kuchnię i łazienkę.", "Ich habe ein Zimmer, eine Küche und ein Bad."],
-  ["Okno jest duże, więc w pokoju jest jasno.", "Das Fenster ist groß, deshalb ist es im Zimmer hell."],
-  ["Obok domu jest park i sklep.", "Neben dem Haus gibt es einen Park und einen Laden."],
-  ["Sąsiedzi są mili i spokojni.", "Die Nachbarn sind nett und ruhig."],
-  ["Lubię moje mieszkanie, chociaż jest małe.", "Ich mag meine Wohnung, obwohl sie klein ist."]]},
-{"id": "t-gory", "kind": "tr", "level": "A2", "title": "Weekend w górach", "de": "Ein Wochenende in den Bergen", "task": "Übersetze den Text Satz für Satz ins Deutsche. Achte auf die Vergangenheit.",
- "lines": [
-  ["W zeszły weekend pojechałem z kolegami w góry.", "Letztes Wochenende bin ich mit Freunden in die Berge gefahren."],
-  ["W sobotę rano wyjechaliśmy z Krakowa pociągiem.", "Am Samstagmorgen sind wir mit dem Zug aus Krakau losgefahren."],
-  ["Pogoda była piękna, ale w górach było zimno.", "Das Wetter war schön, aber in den Bergen war es kalt."],
-  ["Weszliśmy na szczyt i zrobiliśmy dużo zdjęć.", "Wir sind auf den Gipfel gestiegen und haben viele Fotos gemacht."],
-  ["Wieczorem zjedliśmy kolację w małej restauracji.", "Am Abend haben wir in einem kleinen Restaurant zu Abend gegessen."],
-  ["Byłem zmęczony, ale bardzo zadowolony.", "Ich war müde, aber sehr zufrieden."]]},
-{"id": "t-lekarz", "kind": "tr", "level": "A2", "title": "Jestem przeziębiony", "de": "Ich bin erkältet", "task": "Übersetze den Text Satz für Satz ins Deutsche.",
- "lines": [
-  ["Od trzech dni boli mnie gardło i mam katar.", "Seit drei Tagen tut mir der Hals weh und ich habe Schnupfen."],
-  ["Wczoraj wieczorem miałem też gorączkę.", "Gestern Abend hatte ich auch Fieber."],
-  ["Rano zadzwoniłem do przychodni i umówiłem się na wizytę.", "Am Morgen habe ich in der Praxis angerufen und einen Termin vereinbart."],
-  ["Lekarz powiedział, że to tylko przeziębienie.", "Der Arzt hat gesagt, dass es nur eine Erkältung ist."],
-  ["Muszę pić dużo herbaty i odpoczywać.", "Ich muss viel Tee trinken und mich ausruhen."],
-  ["Do piątku jestem na zwolnieniu.", "Bis Freitag bin ich krankgeschrieben."]]},
-{"id": "m-woda", "kind": "med", "level": "A1", "title": "Ogłoszenie w bloku", "de": "Ein Zettel im Hausflur", "task": "Dein Besuch aus Deutschland versteht kein Polnisch. Erkläre ihm auf Deutsch, was auf dem Zettel im Hausflur steht.",
- "lines": [
-  ["Szanowni Mieszkańcy!", "Sehr geehrte Bewohner!"],
-  ["W środę, piętnastego stycznia, od ósmej do czternastej nie będzie wody.", "Am Mittwoch, dem 15. Januar, gibt es von 8 bis 14 Uhr kein Wasser."],
-  ["Firma naprawia rury w piwnicy.", "Eine Firma repariert die Rohre im Keller."],
-  ["Prosimy przygotować wodę wcześniej.", "Bitte stellen Sie sich vorher Wasser bereit."],
-  ["Za utrudnienia przepraszamy. Administracja", "Wir bitten um Entschuldigung für die Unannehmlichkeiten. Die Hausverwaltung"]],
- "points": ["Wann: Mittwoch, 15. Januar, 8 bis 14 Uhr", "Was: kein Wasser", "Warum: Rohre im Keller werden repariert", "Was wir tun sollen: vorher Wasser bereitstellen"],
- "model": "Am Mittwoch, dem 15. Januar, gibt es von 8 bis 14 Uhr kein Wasser, weil im Keller die Rohre repariert werden. Wir sollen uns vorher Wasser abfüllen."},
-{"id": "m-menu", "kind": "med", "level": "A1", "title": "Zestaw dnia", "de": "Das Tagesmenü", "task": "Du bist mit einer Kollegin aus Deutschland im Restaurant. Sie fragt: Was gibt es heute im Tagesmenü, was kostet es, und bis wann bekommt man es?",
- "lines": [
-  ["Dzisiaj polecamy zestaw obiadowy.", "Heute empfehlen wir das Mittagsmenü."],
-  ["Na pierwsze danie jest zupa pomidorowa z makaronem.", "Als ersten Gang gibt es Tomatensuppe mit Nudeln."],
-  ["Na drugie danie mamy kotlet schabowy z ziemniakami i surówką.", "Als Hauptgericht haben wir Schweineschnitzel mit Kartoffeln und Rohkostsalat."],
-  ["Do tego kompot z jabłek.", "Dazu ein Apfelkompott zum Trinken."],
-  ["Cały zestaw kosztuje trzydzieści dwa złote.", "Das ganze Menü kostet 32 Złoty."],
-  ["Zestaw podajemy od dwunastej do szesnastej.", "Das Menü gibt es von 12 bis 16 Uhr."]],
- "points": ["Suppe: Tomatensuppe mit Nudeln", "Hauptgericht: Schweineschnitzel mit Kartoffeln und Rohkostsalat", "Getränk: Kompott aus Äpfeln (ein süßes Fruchtgetränk)", "Preis: 32 Złoty für alles", "Zeit: von 12 bis 16 Uhr"],
- "model": "Es gibt ein Menü für 32 Złoty: zuerst Tomatensuppe mit Nudeln, dann Schweineschnitzel mit Kartoffeln und Rohkostsalat, dazu ein Apfelkompott. Das bekommt man von 12 bis 16 Uhr."},
-{"id": "m-pralka", "kind": "med", "level": "A2", "listen": true, "title": "Wiadomość od właścicielki", "de": "Nachricht auf der Mailbox", "task": "Hör dir die Sprachnachricht der Vermieterin an (erst ohne Text). Deine Mitbewohnerin spricht kein Polnisch. Sag ihr auf Deutsch, worum es geht und was ihr tun müsst.",
- "lines": [
-  ["Dzień dobry, tu Anna Kowalska, właścicielka mieszkania.", "Guten Tag, hier ist Anna Kowalska, die Vermieterin."],
-  ["Dzwonię w sprawie pralki.", "Ich rufe wegen der Waschmaschine an."],
-  ["Technik przyjdzie w czwartek między dziesiątą a dwunastą.", "Der Techniker kommt am Donnerstag zwischen zehn und zwölf."],
-  ["Proszę być w domu albo zostawić klucz u sąsiadki z mieszkania numer pięć.", "Bitte seien Sie zu Hause oder lassen Sie den Schlüssel bei der Nachbarin aus Wohnung Nummer fünf."],
-  ["Naprawa jest za darmo, płacę ja.", "Die Reparatur ist kostenlos, ich bezahle."],
-  ["Jeśli czwartek nie pasuje, proszę do mnie zadzwonić. Do usłyszenia!", "Wenn Donnerstag nicht passt, rufen Sie mich bitte an. Bis bald!"]],
- "points": ["Wer: die Vermieterin, Anna Kowalska", "Worum: die Waschmaschine", "Wann: Donnerstag zwischen 10 und 12 Uhr kommt ein Techniker", "Was tun: zu Hause sein oder den Schlüssel bei der Nachbarin in Wohnung 5 lassen", "Kosten: keine, die Vermieterin zahlt", "Falls Donnerstag nicht passt: sie anrufen"],
- "model": "Das war die Vermieterin. Am Donnerstag zwischen 10 und 12 kommt ein Techniker für die Waschmaschine. Einer von uns muss da sein, sonst geben wir den Schlüssel der Nachbarin in Wohnung 5. Wir zahlen nichts. Wenn Donnerstag nicht geht, sollen wir sie anrufen."},
-{"id": "m-kawa", "kind": "medr", "level": "A1", "title": "Zamówienie dla kolegi", "de": "Für den Kollegen bestellen", "task": "Dein Kollege aus Deutschland sagt: „Ich hätte gern einen großen Kaffee mit Milch, aber ohne Zucker, und ein Stück Apfelkuchen. Zum Mitnehmen bitte.“ Sag es der Bedienung auf Polnisch.",
- "points": ["dużą kawę z mlekiem", "bez cukru", "kawałek szarlotki", "na wynos"],
- "model": "Dzień dobry. Poproszę dużą kawę z mlekiem, bez cukru, i kawałek szarlotki. Na wynos, proszę."},
-{"id": "m-rower", "kind": "medr", "level": "A2", "title": "Wiadomość do właścicielki", "de": "Nachricht an die Vermieterin", "task": "Deine Freundin aus Deutschland kommt am Freitag zu Besuch und bleibt eine Woche. Sie fragt, ob sie ihr Fahrrad im Keller abstellen darf. Schreib oder sag das der Vermieterin, Frau Anna, auf Polnisch.",
- "points": ["w piątek przyjeżdża do mnie koleżanka z Niemiec", "zostanie tydzień", "Czy może zostawić rower w piwnicy?"],
- "model": "Dzień dobry, pani Anno! W piątek przyjeżdża do mnie koleżanka z Niemiec. Zostanie u mnie tydzień. Czy może zostawić rower w piwnicy? Dziękuję i pozdrawiam, Semyon."},
-{"id": "m-lekarz", "kind": "medr", "level": "A2", "title": "U lekarza z mamą", "de": "Beim Arzt für die Mama übersetzen", "task": "Du begleitest deine Mutter zum Arzt in Polen. Sie sagt: „Seit gestern habe ich starke Kopfschmerzen und mir ist schlecht. Ich nehme keine Medikamente.“ Sag es dem Arzt auf Polnisch.",
- "points": ["Od wczoraj mama ma silny ból głowy", "jest jej niedobrze", "nie bierze żadnych lekarstw"],
- "model": "Od wczoraj moja mama ma silny ból głowy i jest jej niedobrze. Nie bierze żadnych lekarstw."}
-]}
+{
+ "texts": [
+  {
+   "id": "t-ola",
+   "kind": "tr",
+   "level": "A1",
+   "title": "Wiadomość od Oli",
+   "de": "Eine Nachricht von Ola",
+   "task": "Übersetze die Nachricht Satz für Satz ins Deutsche.",
+   "lines": [
+    [
+     "Cześć Semyon! Jutro mam wolny dzień.",
+     "Hallo Semyon! Morgen habe ich einen freien Tag."
+    ],
+    [
+     "Może pójdziemy razem na rynek?",
+     "Vielleicht gehen wir zusammen auf den Markt?"
+    ],
+    [
+     "Spotkajmy się o dziesiątej przed kawiarnią.",
+     "Treffen wir uns um zehn vor dem Café."
+    ],
+    [
+     "Potem możemy zjeść obiad u mojej babci.",
+     "Danach können wir bei meiner Oma zu Mittag essen."
+    ],
+    [
+     "Ona robi najlepsze pierogi w mieście.",
+     "Sie macht die besten Piroggen der Stadt."
+    ],
+    [
+     "Daj mi znać!",
+     "Gib mir Bescheid!"
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "cześć",
+      "hallo, tschüss",
+      "Gruß, unveränderlich",
+      ""
+     ],
+     [
+      "Semyon",
+      "Semyon",
+      "Name",
+      ""
+     ],
+     [
+      "jutro",
+      "morgen",
+      "Adverb",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "wolny",
+      "frei",
+      "Akkusativ Sg. m (= Nominativ, weil unbelebt) · passt zu dzień",
+      ""
+     ],
+     [
+      "dzień",
+      "Tag",
+      "Akkusativ Sg. m (= Nominativ, weil unbelebt) · nach mieć",
+      "m"
+     ]
+    ],
+    [
+     [
+      "może",
+      "vielleicht",
+      "Adverb (wörtlich: „er/sie kann“)",
+      ""
+     ],
+     [
+      "pójść",
+      "gehen (vollendet)",
+      "Futur, wir · vollendeter Aspekt (Paar: iść)",
+      ""
+     ],
+     [
+      "razem",
+      "zusammen",
+      "Adverb",
+      ""
+     ],
+     [
+      "na",
+      "auf, zu",
+      "Präposition · Richtung → Akkusativ",
+      ""
+     ],
+     [
+      "rynek",
+      "Markt, Marktplatz",
+      "Akkusativ Sg. m · nach na (Richtung)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "spotkać się",
+      "sich treffen (vollendet)",
+      "Imperativ, wir: „treffen wir uns“",
+      ""
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen",
+      ""
+     ],
+     [
+      "o",
+      "um (Uhrzeit)",
+      "Präposition · Uhrzeit → Lokativ",
+      ""
+     ],
+     [
+      "dziesiąta",
+      "zehn Uhr",
+      "Lokativ Sg. f (godzina dziesiąta) · nach o",
+      ""
+     ],
+     [
+      "przed",
+      "vor",
+      "Präposition · Ort → Instrumental",
+      ""
+     ],
+     [
+      "kawiarnia",
+      "Café",
+      "Instrumental Sg. f · nach przed",
+      "f"
+     ]
+    ],
+    [
+     [
+      "potem",
+      "danach",
+      "Adverb",
+      ""
+     ],
+     [
+      "móc",
+      "können",
+      "Präsens, wir",
+      ""
+     ],
+     [
+      "zjeść",
+      "essen, aufessen (vollendet)",
+      "Infinitiv · vollendet (Paar: jeść)",
+      ""
+     ],
+     [
+      "obiad",
+      "Mittagessen",
+      "Akkusativ Sg. m (= Nominativ, weil unbelebt)",
+      "m"
+     ],
+     [
+      "u",
+      "bei",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "mój",
+      "mein",
+      "Genitiv Sg. f · passt zu babci",
+      ""
+     ],
+     [
+      "babcia",
+      "Oma",
+      "Genitiv Sg. f · nach u",
+      "f"
+     ]
+    ],
+    [
+     [
+      "ona",
+      "sie",
+      "Pronomen, Nominativ",
+      ""
+     ],
+     [
+      "robić",
+      "machen",
+      "Präsens, er/sie",
+      ""
+     ],
+     [
+      "najlepszy",
+      "der beste",
+      "Superlativ von dobry · Akkusativ Pl. (Sachform)",
+      ""
+     ],
+     [
+      "pieróg",
+      "Pirogge",
+      "Akkusativ Pl. m (= Nominativ) · Einzahl: pieróg",
+      "m"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "miasto",
+      "Stadt",
+      "Lokativ Sg. n · nach w (t wird zu ś: miasto → mieście)",
+      "n"
+     ]
+    ],
+    [
+     [
+      "dać",
+      "geben (vollendet)",
+      "Imperativ, du",
+      ""
+     ],
+     [
+      "ja",
+      "ich",
+      "Dativ: mi = mir",
+      ""
+     ],
+     [
+      "znać",
+      "kennen",
+      "Infinitiv · „daj znać“ = gib Bescheid",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "t-mieszkanie",
+   "kind": "tr",
+   "level": "A1",
+   "title": "Moje mieszkanie",
+   "de": "Meine Wohnung",
+   "task": "Übersetze den Text Satz für Satz ins Deutsche.",
+   "lines": [
+    [
+     "Mieszkam w małym mieszkaniu w centrum.",
+     "Ich wohne in einer kleinen Wohnung im Zentrum."
+    ],
+    [
+     "Mam jeden pokój, kuchnię i łazienkę.",
+     "Ich habe ein Zimmer, eine Küche und ein Bad."
+    ],
+    [
+     "Okno jest duże, więc w pokoju jest jasno.",
+     "Das Fenster ist groß, deshalb ist es im Zimmer hell."
+    ],
+    [
+     "Obok domu jest park i sklep.",
+     "Neben dem Haus gibt es einen Park und einen Laden."
+    ],
+    [
+     "Sąsiedzi są mili i spokojni.",
+     "Die Nachbarn sind nett und ruhig."
+    ],
+    [
+     "Lubię moje mieszkanie, chociaż jest małe.",
+     "Ich mag meine Wohnung, obwohl sie klein ist."
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "mieszkać",
+      "wohnen",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Lokativ Sg. n · passt zu mieszkaniu",
+      ""
+     ],
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Lokativ Sg. n · nach w",
+      "n"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "centrum",
+      "Zentrum",
+      "Lokativ Sg. n (bleibt im Singular unverändert)",
+      "n"
+     ]
+    ],
+    [
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "jeden",
+      "ein, eins",
+      "Zahlwort, Akkusativ Sg. m",
+      ""
+     ],
+     [
+      "pokój",
+      "Zimmer",
+      "Akkusativ Sg. m (= Nominativ, weil unbelebt) · nach mieć",
+      "m"
+     ],
+     [
+      "kuchnia",
+      "Küche",
+      "Akkusativ Sg. f (-a wird zu -ę) · nach mieć",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "łazienka",
+      "Bad, Badezimmer",
+      "Akkusativ Sg. f (-a wird zu -ę)",
+      "f"
+     ]
+    ],
+    [
+     [
+      "okno",
+      "Fenster",
+      "Nominativ Sg. n",
+      "n"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "duży",
+      "groß",
+      "Nominativ Sg. n · passt zu okno",
+      ""
+     ],
+     [
+      "więc",
+      "also, deshalb",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "pokój",
+      "Zimmer",
+      "Lokativ Sg. m · nach w (pokój → pokoju)",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, es",
+      ""
+     ],
+     [
+      "jasno",
+      "hell",
+      "Adverb: „jest jasno“ = es ist hell",
+      ""
+     ]
+    ],
+    [
+     [
+      "obok",
+      "neben",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "dom",
+      "Haus",
+      "Genitiv Sg. m · nach obok",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "„jest“ = es gibt, ist",
+      ""
+     ],
+     [
+      "park",
+      "Park",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "sklep",
+      "Laden, Geschäft",
+      "Nominativ Sg. m",
+      "m"
+     ]
+    ],
+    [
+     [
+      "sąsiad",
+      "Nachbar",
+      "Nominativ Pl. (Männerform: sąsiad → sąsiedzi)",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, sie (Pl.)",
+      ""
+     ],
+     [
+      "miły",
+      "nett",
+      "Nominativ Pl., Männerform",
+      ""
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "spokojny",
+      "ruhig",
+      "Nominativ Pl., Männerform",
+      ""
+     ]
+    ],
+    [
+     [
+      "lubić",
+      "mögen",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "mój",
+      "mein",
+      "Akkusativ Sg. n · passt zu mieszkanie",
+      ""
+     ],
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Akkusativ Sg. n (= Nominativ) · nach lubić",
+      "n"
+     ],
+     [
+      "chociaż",
+      "obwohl",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, es",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Nominativ Sg. n",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "t-gory",
+   "kind": "tr",
+   "level": "A2",
+   "title": "Weekend w górach",
+   "de": "Ein Wochenende in den Bergen",
+   "task": "Übersetze den Text Satz für Satz ins Deutsche. Achte auf die Vergangenheit.",
+   "lines": [
+    [
+     "W zeszły weekend pojechałem z kolegami w góry.",
+     "Letztes Wochenende bin ich mit Freunden in die Berge gefahren."
+    ],
+    [
+     "W sobotę rano wyjechaliśmy z Krakowa pociągiem.",
+     "Am Samstagmorgen sind wir mit dem Zug aus Krakau losgefahren."
+    ],
+    [
+     "Pogoda była piękna, ale w górach było zimno.",
+     "Das Wetter war schön, aber in den Bergen war es kalt."
+    ],
+    [
+     "Weszliśmy na szczyt i zrobiliśmy dużo zdjęć.",
+     "Wir sind auf den Gipfel gestiegen und haben viele Fotos gemacht."
+    ],
+    [
+     "Wieczorem zjedliśmy kolację w małej restauracji.",
+     "Am Abend haben wir in einem kleinen Restaurant zu Abend gegessen."
+    ],
+    [
+     "Byłem zmęczony, ale bardzo zadowolony.",
+     "Ich war müde, aber sehr zufrieden."
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "w",
+      "an, in",
+      "Präposition · Zeitpunkt → Akkusativ",
+      ""
+     ],
+     [
+      "zeszły",
+      "letzter, vergangener",
+      "Akkusativ Sg. m · passt zu weekend",
+      ""
+     ],
+     [
+      "weekend",
+      "Wochenende",
+      "Akkusativ Sg. m (= Nominativ) · w + Zeitpunkt",
+      "m"
+     ],
+     [
+      "pojechać",
+      "(hin)fahren (vollendet)",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "kolega",
+      "Kollege, Freund",
+      "Instrumental Pl. m · nach z",
+      "m"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Richtung → Akkusativ",
+      ""
+     ],
+     [
+      "góra",
+      "Berg",
+      "Akkusativ Pl. f · w + Richtung",
+      "f"
+     ]
+    ],
+    [
+     [
+      "w",
+      "am",
+      "Präposition · Wochentag → Akkusativ",
+      ""
+     ],
+     [
+      "sobota",
+      "Samstag",
+      "Akkusativ Sg. f · w + Wochentag",
+      "f"
+     ],
+     [
+      "rano",
+      "morgens",
+      "Adverb",
+      ""
+     ],
+     [
+      "wyjechać",
+      "losfahren, abfahren (vollendet)",
+      "Vergangenheit, wir (Männer oder gemischt)",
+      ""
+     ],
+     [
+      "z",
+      "aus",
+      "Präposition · Herkunft → Genitiv",
+      ""
+     ],
+     [
+      "Kraków",
+      "Krakau",
+      "Genitiv Sg. m · nach z (aus)",
+      "m"
+     ],
+     [
+      "pociąg",
+      "Zug",
+      "Instrumental Sg. m · Verkehrsmittel ohne Präposition: „mit dem Zug“",
+      "m"
+     ]
+    ],
+    [
+     [
+      "pogoda",
+      "Wetter",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "być",
+      "sein",
+      "Vergangenheit, sie (f)",
+      ""
+     ],
+     [
+      "piękny",
+      "schön",
+      "Nominativ Sg. f · passt zu pogoda",
+      ""
+     ],
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "góra",
+      "Berg",
+      "Lokativ Pl. f · nach w",
+      "f"
+     ],
+     [
+      "być",
+      "sein",
+      "Vergangenheit, es (n) · „było zimno“ = es war kalt",
+      ""
+     ],
+     [
+      "zimno",
+      "kalt",
+      "Adverb: „jest zimno“ = es ist kalt",
+      ""
+     ]
+    ],
+    [
+     [
+      "wejść",
+      "hineingehen, hinaufsteigen (vollendet)",
+      "Vergangenheit, wir",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · Richtung → Akkusativ",
+      ""
+     ],
+     [
+      "szczyt",
+      "Gipfel",
+      "Akkusativ Sg. m · nach na (Richtung)",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "zrobić",
+      "machen (vollendet)",
+      "Vergangenheit, wir · Paar: robić",
+      ""
+     ],
+     [
+      "dużo",
+      "viel",
+      "nach dużo folgt der Genitiv",
+      ""
+     ],
+     [
+      "zdjęcie",
+      "Foto",
+      "Genitiv Pl. n · nach dużo",
+      "n"
+     ]
+    ],
+    [
+     [
+      "wieczór",
+      "Abend",
+      "Instrumental Sg. als Zeitangabe: wieczorem = am Abend",
+      "m"
+     ],
+     [
+      "zjeść",
+      "essen (vollendet)",
+      "Vergangenheit, wir",
+      ""
+     ],
+     [
+      "kolacja",
+      "Abendessen",
+      "Akkusativ Sg. f",
+      "f"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "mały",
+      "klein",
+      "Lokativ Sg. f · passt zu restauracji",
+      ""
+     ],
+     [
+      "restauracja",
+      "Restaurant",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ]
+    ],
+    [
+     [
+      "być",
+      "sein",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "zmęczony",
+      "müde",
+      "Nominativ Sg. m",
+      ""
+     ],
+     [
+      "ale",
+      "aber",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "bardzo",
+      "sehr",
+      "Adverb",
+      ""
+     ],
+     [
+      "zadowolony",
+      "zufrieden",
+      "Nominativ Sg. m",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "t-lekarz",
+   "kind": "tr",
+   "level": "A2",
+   "title": "Jestem przeziębiony",
+   "de": "Ich bin erkältet",
+   "task": "Übersetze den Text Satz für Satz ins Deutsche.",
+   "lines": [
+    [
+     "Od trzech dni boli mnie gardło i mam katar.",
+     "Seit drei Tagen tut mir der Hals weh und ich habe Schnupfen."
+    ],
+    [
+     "Wczoraj wieczorem miałem też gorączkę.",
+     "Gestern Abend hatte ich auch Fieber."
+    ],
+    [
+     "Rano zadzwoniłem do przychodni i umówiłem się na wizytę.",
+     "Am Morgen habe ich in der Praxis angerufen und einen Termin vereinbart."
+    ],
+    [
+     "Lekarz powiedział, że to tylko przeziębienie.",
+     "Der Arzt hat gesagt, dass es nur eine Erkältung ist."
+    ],
+    [
+     "Muszę pić dużo herbaty i odpoczywać.",
+     "Ich muss viel Tee trinken und mich ausruhen."
+    ],
+    [
+     "Do piątku jestem na zwolnieniu.",
+     "Bis Freitag bin ich krankgeschrieben."
+    ]
+   ],
+   "gl": [
+    [
+     [
+      "od",
+      "seit, von",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "trzy",
+      "drei",
+      "Zahlwort, Genitiv",
+      ""
+     ],
+     [
+      "dzień",
+      "Tag",
+      "Genitiv Pl. m (dzień → dni) · nach od",
+      "m"
+     ],
+     [
+      "boleć",
+      "wehtun",
+      "Präsens, es · „boli mnie“ = mir tut weh",
+      ""
+     ],
+     [
+      "ja",
+      "ich",
+      "Akkusativ: mnie = mich",
+      ""
+     ],
+     [
+      "gardło",
+      "Hals, Rachen",
+      "Nominativ Sg. n (Subjekt: der Hals tut weh)",
+      "n"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "katar",
+      "Schnupfen",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "wczoraj",
+      "gestern",
+      "Adverb",
+      ""
+     ],
+     [
+      "wieczór",
+      "Abend",
+      "Instrumental Sg. als Zeitangabe: am Abend",
+      "m"
+     ],
+     [
+      "mieć",
+      "haben",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "też",
+      "auch",
+      "Partikel",
+      ""
+     ],
+     [
+      "gorączka",
+      "Fieber",
+      "Akkusativ Sg. f · nach mieć",
+      "f"
+     ]
+    ],
+    [
+     [
+      "rano",
+      "morgens",
+      "Adverb",
+      ""
+     ],
+     [
+      "zadzwonić",
+      "anrufen (vollendet)",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "do",
+      "zu, in",
+      "Präposition + Genitiv · „dzwonić do“ = anrufen bei",
+      ""
+     ],
+     [
+      "przychodnia",
+      "Arztpraxis, Ambulanz",
+      "Genitiv Sg. f · nach do",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "umówić się",
+      "einen Termin ausmachen (vollendet)",
+      "Vergangenheit, ich (Mann)",
+      ""
+     ],
+     [
+      "się",
+      "sich",
+      "Reflexivpronomen",
+      ""
+     ],
+     [
+      "na",
+      "für, zu",
+      "Präposition · Zweck → Akkusativ",
+      ""
+     ],
+     [
+      "wizyta",
+      "Besuch, Arzttermin",
+      "Akkusativ Sg. f · nach na",
+      "f"
+     ]
+    ],
+    [
+     [
+      "lekarz",
+      "Arzt",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "powiedzieć",
+      "sagen (vollendet)",
+      "Vergangenheit, er",
+      ""
+     ],
+     [
+      "że",
+      "dass",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "to",
+      "das (ist)",
+      "Pronomen",
+      ""
+     ],
+     [
+      "tylko",
+      "nur",
+      "Partikel",
+      ""
+     ],
+     [
+      "przeziębienie",
+      "Erkältung",
+      "Nominativ Sg. n (nach „to“)",
+      "n"
+     ]
+    ],
+    [
+     [
+      "musieć",
+      "müssen",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "pić",
+      "trinken",
+      "Infinitiv · unvollendet",
+      ""
+     ],
+     [
+      "dużo",
+      "viel",
+      "nach dużo folgt der Genitiv",
+      ""
+     ],
+     [
+      "herbata",
+      "Tee",
+      "Genitiv Sg. f · nach dużo",
+      "f"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "odpoczywać",
+      "sich ausruhen",
+      "Infinitiv · unvollendet (Paar: odpocząć)",
+      ""
+     ]
+    ],
+    [
+     [
+      "do",
+      "bis",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "piątek",
+      "Freitag",
+      "Genitiv Sg. m · nach do (piątek → piątku)",
+      "m"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "na",
+      "auf",
+      "Präposition · Zustand → Lokativ",
+      ""
+     ],
+     [
+      "zwolnienie",
+      "Krankschreibung",
+      "Lokativ Sg. n · „być na zwolnieniu“ = krankgeschrieben sein",
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "m-woda",
+   "kind": "med",
+   "level": "A1",
+   "title": "Ogłoszenie w bloku",
+   "de": "Ein Zettel im Hausflur",
+   "task": "Dein Besuch aus Deutschland versteht kein Polnisch. Erkläre ihm auf Deutsch, was auf dem Zettel im Hausflur steht.",
+   "lines": [
+    [
+     "Szanowni Mieszkańcy!",
+     "Sehr geehrte Bewohner!"
+    ],
+    [
+     "W środę, piętnastego stycznia, od ósmej do czternastej nie będzie wody.",
+     "Am Mittwoch, dem 15. Januar, gibt es von 8 bis 14 Uhr kein Wasser."
+    ],
+    [
+     "Firma naprawia rury w piwnicy.",
+     "Eine Firma repariert die Rohre im Keller."
+    ],
+    [
+     "Prosimy przygotować wodę wcześniej.",
+     "Bitte stellen Sie sich vorher Wasser bereit."
+    ],
+    [
+     "Za utrudnienia przepraszamy. Administracja",
+     "Wir bitten um Entschuldigung für die Unannehmlichkeiten. Die Hausverwaltung"
+    ]
+   ],
+   "points": [
+    "Wann: Mittwoch, 15. Januar, 8 bis 14 Uhr",
+    "Was: kein Wasser",
+    "Warum: Rohre im Keller werden repariert",
+    "Was wir tun sollen: vorher Wasser bereitstellen"
+   ],
+   "model": "Am Mittwoch, dem 15. Januar, gibt es von 8 bis 14 Uhr kein Wasser, weil im Keller die Rohre repariert werden. Wir sollen uns vorher Wasser abfüllen.",
+   "gl": [
+    [
+     [
+      "szanowny",
+      "geehrt",
+      "Vokativ Pl., Männerform (Anrede)",
+      ""
+     ],
+     [
+      "mieszkaniec",
+      "Bewohner",
+      "Vokativ Pl. m (Anrede)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "w",
+      "am",
+      "Präposition · Wochentag → Akkusativ",
+      ""
+     ],
+     [
+      "środa",
+      "Mittwoch",
+      "Akkusativ Sg. f · w + Wochentag",
+      "f"
+     ],
+     [
+      "piętnasty",
+      "fünfzehnter",
+      "Genitiv Sg. m · das Datum steht im Genitiv",
+      ""
+     ],
+     [
+      "styczeń",
+      "Januar",
+      "Genitiv Sg. m · Datum: „15. Januar“",
+      "m"
+     ],
+     [
+      "od",
+      "von, ab",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "ósma",
+      "acht Uhr",
+      "Genitiv Sg. f (godzina ósma) · nach od",
+      ""
+     ],
+     [
+      "do",
+      "bis",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "czternasta",
+      "vierzehn Uhr",
+      "Genitiv Sg. f · nach do",
+      ""
+     ],
+     [
+      "nie",
+      "nicht, kein",
+      "Verneinung",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Futur, es: będzie = wird sein · „nie będzie“ = es gibt kein",
+      ""
+     ],
+     [
+      "woda",
+      "Wasser",
+      "Genitiv Sg. f · nach Verneinung (nie ma / nie będzie + Genitiv)",
+      "f"
+     ]
+    ],
+    [
+     [
+      "firma",
+      "Firma",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "naprawiać",
+      "reparieren",
+      "Präsens, er/sie/es · unvollendet (Paar: naprawić)",
+      ""
+     ],
+     [
+      "rura",
+      "Rohr",
+      "Akkusativ Pl. f",
+      "f"
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "piwnica",
+      "Keller",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ]
+    ],
+    [
+     [
+      "prosić",
+      "bitten",
+      "Präsens, wir · „prosimy“ = wir bitten (Sie)",
+      ""
+     ],
+     [
+      "przygotować",
+      "vorbereiten, bereitstellen (vollendet)",
+      "Infinitiv",
+      ""
+     ],
+     [
+      "woda",
+      "Wasser",
+      "Akkusativ Sg. f",
+      "f"
+     ],
+     [
+      "wcześniej",
+      "früher, vorher",
+      "Adverb (Steigerung von wcześnie)",
+      ""
+     ]
+    ],
+    [
+     [
+      "za",
+      "für",
+      "Präposition, hier + Akkusativ",
+      ""
+     ],
+     [
+      "utrudnienie",
+      "Behinderung, Unannehmlichkeit",
+      "Akkusativ Pl. n · nach za",
+      "n"
+     ],
+     [
+      "przepraszać",
+      "sich entschuldigen",
+      "Präsens, wir",
+      ""
+     ],
+     [
+      "administracja",
+      "Hausverwaltung",
+      "Nominativ Sg. f",
+      "f"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "m-menu",
+   "kind": "med",
+   "level": "A1",
+   "title": "Zestaw dnia",
+   "de": "Das Tagesmenü",
+   "task": "Du bist mit einer Kollegin aus Deutschland im Restaurant. Sie fragt: Was gibt es heute im Tagesmenü, was kostet es, und bis wann bekommt man es?",
+   "lines": [
+    [
+     "Dzisiaj polecamy zestaw obiadowy.",
+     "Heute empfehlen wir das Mittagsmenü."
+    ],
+    [
+     "Na pierwsze danie jest zupa pomidorowa z makaronem.",
+     "Als ersten Gang gibt es Tomatensuppe mit Nudeln."
+    ],
+    [
+     "Na drugie danie mamy kotlet schabowy z ziemniakami i surówką.",
+     "Als Hauptgericht haben wir Schweineschnitzel mit Kartoffeln und Rohkostsalat."
+    ],
+    [
+     "Do tego kompot z jabłek.",
+     "Dazu ein Apfelkompott zum Trinken."
+    ],
+    [
+     "Cały zestaw kosztuje trzydzieści dwa złote.",
+     "Das ganze Menü kostet 32 Złoty."
+    ],
+    [
+     "Zestaw podajemy od dwunastej do szesnastej.",
+     "Das Menü gibt es von 12 bis 16 Uhr."
+    ]
+   ],
+   "points": [
+    "Suppe: Tomatensuppe mit Nudeln",
+    "Hauptgericht: Schweineschnitzel mit Kartoffeln und Rohkostsalat",
+    "Getränk: Kompott aus Äpfeln (ein süßes Fruchtgetränk)",
+    "Preis: 32 Złoty für alles",
+    "Zeit: von 12 bis 16 Uhr"
+   ],
+   "model": "Es gibt ein Menü für 32 Złoty: zuerst Tomatensuppe mit Nudeln, dann Schweineschnitzel mit Kartoffeln und Rohkostsalat, dazu ein Apfelkompott. Das bekommt man von 12 bis 16 Uhr.",
+   "gl": [
+    [
+     [
+      "dzisiaj",
+      "heute",
+      "Adverb",
+      ""
+     ],
+     [
+      "polecać",
+      "empfehlen",
+      "Präsens, wir",
+      ""
+     ],
+     [
+      "zestaw",
+      "Set, Menü",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ],
+     [
+      "obiadowy",
+      "Mittags-",
+      "Akkusativ Sg. m · passt zu zestaw",
+      ""
+     ]
+    ],
+    [
+     [
+      "na",
+      "als, für",
+      "Präposition + Akkusativ",
+      ""
+     ],
+     [
+      "pierwszy",
+      "erster",
+      "Akkusativ Sg. n · passt zu danie",
+      ""
+     ],
+     [
+      "danie",
+      "Gericht, Gang",
+      "Akkusativ Sg. n · nach na",
+      "n"
+     ],
+     [
+      "być",
+      "sein",
+      "„jest“ = es gibt",
+      ""
+     ],
+     [
+      "zupa",
+      "Suppe",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "pomidorowy",
+      "Tomaten-",
+      "Nominativ Sg. f · passt zu zupa",
+      ""
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "makaron",
+      "Nudeln",
+      "Instrumental Sg. m · nach z",
+      "m"
+     ]
+    ],
+    [
+     [
+      "na",
+      "als, für",
+      "Präposition + Akkusativ",
+      ""
+     ],
+     [
+      "drugi",
+      "zweiter",
+      "Akkusativ Sg. n · passt zu danie",
+      ""
+     ],
+     [
+      "danie",
+      "Gericht, Gang",
+      "Akkusativ Sg. n · nach na",
+      "n"
+     ],
+     [
+      "mieć",
+      "haben",
+      "Präsens, wir",
+      ""
+     ],
+     [
+      "kotlet",
+      "Kotelett, Schnitzel",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ],
+     [
+      "schabowy",
+      "vom Schweinerücken",
+      "Akkusativ Sg. m · „kotlet schabowy“ = Schweineschnitzel",
+      ""
+     ],
+     [
+      "z",
+      "mit",
+      "Präposition + Instrumental",
+      ""
+     ],
+     [
+      "ziemniak",
+      "Kartoffel",
+      "Instrumental Pl. m · nach z",
+      "m"
+     ],
+     [
+      "i",
+      "und",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "surówka",
+      "Rohkostsalat",
+      "Instrumental Sg. f · nach z",
+      "f"
+     ]
+    ],
+    [
+     [
+      "do",
+      "zu",
+      "Präposition + Genitiv · „do tego“ = dazu",
+      ""
+     ],
+     [
+      "to",
+      "das",
+      "Genitiv Sg. n: tego",
+      ""
+     ],
+     [
+      "kompot",
+      "Kompott (Fruchtgetränk)",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "z",
+      "aus",
+      "Präposition · Material → Genitiv",
+      ""
+     ],
+     [
+      "jabłko",
+      "Apfel",
+      "Genitiv Pl. n · nach z (aus)",
+      "n"
+     ]
+    ],
+    [
+     [
+      "cały",
+      "ganz",
+      "Nominativ Sg. m · passt zu zestaw",
+      ""
+     ],
+     [
+      "zestaw",
+      "Set, Menü",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "kosztować",
+      "kosten",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "trzydzieści",
+      "dreißig",
+      "Zahlwort",
+      ""
+     ],
+     [
+      "dwa",
+      "zwei",
+      "Zahlwort, m",
+      ""
+     ],
+     [
+      "złoty",
+      "Złoty (Währung)",
+      "Akkusativ Pl. · nach 2, 3, 4 steht der Nominativ Pl. (złote), ab 5 der Genitiv Pl. (złotych)",
+      "m"
+     ]
+    ],
+    [
+     [
+      "zestaw",
+      "Set, Menü",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ],
+     [
+      "podawać",
+      "servieren, reichen",
+      "Präsens, wir",
+      ""
+     ],
+     [
+      "od",
+      "von, ab",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "dwunasta",
+      "zwölf Uhr",
+      "Genitiv Sg. f · nach od",
+      ""
+     ],
+     [
+      "do",
+      "bis",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "szesnasta",
+      "sechzehn Uhr",
+      "Genitiv Sg. f · nach do",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "m-pralka",
+   "kind": "med",
+   "level": "A2",
+   "listen": true,
+   "title": "Wiadomość od właścicielki",
+   "de": "Nachricht auf der Mailbox",
+   "task": "Hör dir die Sprachnachricht der Vermieterin an (erst ohne Text). Deine Mitbewohnerin spricht kein Polnisch. Sag ihr auf Deutsch, worum es geht und was ihr tun müsst.",
+   "lines": [
+    [
+     "Dzień dobry, tu Anna Kowalska, właścicielka mieszkania.",
+     "Guten Tag, hier ist Anna Kowalska, die Vermieterin."
+    ],
+    [
+     "Dzwonię w sprawie pralki.",
+     "Ich rufe wegen der Waschmaschine an."
+    ],
+    [
+     "Technik przyjdzie w czwartek między dziesiątą a dwunastą.",
+     "Der Techniker kommt am Donnerstag zwischen zehn und zwölf."
+    ],
+    [
+     "Proszę być w domu albo zostawić klucz u sąsiadki z mieszkania numer pięć.",
+     "Bitte seien Sie zu Hause oder lassen Sie den Schlüssel bei der Nachbarin aus Wohnung Nummer fünf."
+    ],
+    [
+     "Naprawa jest za darmo, płacę ja.",
+     "Die Reparatur ist kostenlos, ich bezahle."
+    ],
+    [
+     "Jeśli czwartek nie pasuje, proszę do mnie zadzwonić. Do usłyszenia!",
+     "Wenn Donnerstag nicht passt, rufen Sie mich bitte an. Bis bald!"
+    ]
+   ],
+   "points": [
+    "Wer: die Vermieterin, Anna Kowalska",
+    "Worum: die Waschmaschine",
+    "Wann: Donnerstag zwischen 10 und 12 Uhr kommt ein Techniker",
+    "Was tun: zu Hause sein oder den Schlüssel bei der Nachbarin in Wohnung 5 lassen",
+    "Kosten: keine, die Vermieterin zahlt",
+    "Falls Donnerstag nicht passt: sie anrufen"
+   ],
+   "model": "Das war die Vermieterin. Am Donnerstag zwischen 10 und 12 kommt ein Techniker für die Waschmaschine. Einer von uns muss da sein, sonst geben wir den Schlüssel der Nachbarin in Wohnung 5. Wir zahlen nichts. Wenn Donnerstag nicht geht, sollen wir sie anrufen.",
+   "gl": [
+    [
+     [
+      "dzień",
+      "Tag",
+      "„Dzień dobry“ = Guten Tag",
+      "m"
+     ],
+     [
+      "dobry",
+      "gut",
+      "Nominativ Sg. m",
+      ""
+     ],
+     [
+      "tu",
+      "hier",
+      "Adverb",
+      ""
+     ],
+     [
+      "Anna",
+      "Anna",
+      "Name",
+      ""
+     ],
+     [
+      "Kowalska",
+      "Kowalska",
+      "Name (weibliche Form von Kowalski)",
+      ""
+     ],
+     [
+      "właścicielka",
+      "Eigentümerin, Vermieterin",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Genitiv Sg. n: „der Wohnung“",
+      "n"
+     ]
+    ],
+    [
+     [
+      "dzwonić",
+      "anrufen, klingeln",
+      "Präsens, ich · unvollendet (Paar: zadzwonić)",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "„w sprawie“ = wegen, bezüglich",
+      ""
+     ],
+     [
+      "sprawa",
+      "Angelegenheit",
+      "Lokativ Sg. f · nach w",
+      "f"
+     ],
+     [
+      "pralka",
+      "Waschmaschine",
+      "Genitiv Sg. f · nach „w sprawie“",
+      "f"
+     ]
+    ],
+    [
+     [
+      "technik",
+      "Techniker",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "przyjść",
+      "kommen (vollendet)",
+      "Futur, er · vollendetes Präsens = Zukunft",
+      ""
+     ],
+     [
+      "w",
+      "am",
+      "Präposition · Wochentag → Akkusativ",
+      ""
+     ],
+     [
+      "czwartek",
+      "Donnerstag",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ],
+     [
+      "między",
+      "zwischen",
+      "Präposition · Ort, Zeit → Instrumental",
+      ""
+     ],
+     [
+      "dziesiąta",
+      "zehn Uhr",
+      "Instrumental Sg. f · nach między",
+      ""
+     ],
+     [
+      "a",
+      "und",
+      "„między … a …“ = zwischen … und …",
+      ""
+     ],
+     [
+      "dwunasta",
+      "zwölf Uhr",
+      "Instrumental Sg. f · nach między",
+      ""
+     ]
+    ],
+    [
+     [
+      "prosić",
+      "bitten",
+      "Präsens, ich · „Proszę + Infinitiv“ = Bitte …",
+      ""
+     ],
+     [
+      "być",
+      "sein",
+      "Infinitiv",
+      ""
+     ],
+     [
+      "w",
+      "in",
+      "Präposition · Ort → Lokativ",
+      ""
+     ],
+     [
+      "dom",
+      "Haus, Zuhause",
+      "Lokativ Sg. m · „w domu“ = zu Hause",
+      "m"
+     ],
+     [
+      "albo",
+      "oder",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "zostawić",
+      "lassen, hinterlassen (vollendet)",
+      "Infinitiv",
+      ""
+     ],
+     [
+      "klucz",
+      "Schlüssel",
+      "Akkusativ Sg. m (= Nominativ)",
+      "m"
+     ],
+     [
+      "u",
+      "bei",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "sąsiadka",
+      "Nachbarin",
+      "Genitiv Sg. f · nach u",
+      "f"
+     ],
+     [
+      "z",
+      "aus",
+      "Präposition · Herkunft → Genitiv",
+      ""
+     ],
+     [
+      "mieszkanie",
+      "Wohnung",
+      "Genitiv Sg. n · nach z",
+      "n"
+     ],
+     [
+      "numer",
+      "Nummer",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "pięć",
+      "fünf",
+      "Zahlwort",
+      ""
+     ]
+    ],
+    [
+     [
+      "naprawa",
+      "Reparatur",
+      "Nominativ Sg. f",
+      "f"
+     ],
+     [
+      "być",
+      "sein",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "za",
+      "für",
+      "„za darmo“ = kostenlos",
+      ""
+     ],
+     [
+      "darmo",
+      "umsonst",
+      "nur in „za darmo“",
+      ""
+     ],
+     [
+      "płacić",
+      "zahlen",
+      "Präsens, ich",
+      ""
+     ],
+     [
+      "ja",
+      "ich",
+      "Pronomen, betont am Satzende",
+      ""
+     ]
+    ],
+    [
+     [
+      "jeśli",
+      "wenn, falls",
+      "Konjunktion",
+      ""
+     ],
+     [
+      "czwartek",
+      "Donnerstag",
+      "Nominativ Sg. m",
+      "m"
+     ],
+     [
+      "nie",
+      "nicht",
+      "Verneinung",
+      ""
+     ],
+     [
+      "pasować",
+      "passen",
+      "Präsens, er/sie/es",
+      ""
+     ],
+     [
+      "prosić",
+      "bitten",
+      "„proszę + Infinitiv“ = bitte …",
+      ""
+     ],
+     [
+      "do",
+      "zu",
+      "Präposition + Genitiv · „dzwonić do kogoś“ = jemanden anrufen",
+      ""
+     ],
+     [
+      "ja",
+      "ich",
+      "Genitiv: mnie",
+      ""
+     ],
+     [
+      "zadzwonić",
+      "anrufen (vollendet)",
+      "Infinitiv",
+      ""
+     ],
+     [
+      "do",
+      "bis",
+      "Präposition + Genitiv",
+      ""
+     ],
+     [
+      "usłyszenie",
+      "das Hören",
+      "Genitiv Sg. n · „Do usłyszenia!“ = Auf Wiederhören!",
+      "n"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "m-kawa",
+   "kind": "medr",
+   "level": "A1",
+   "title": "Zamówienie dla kolegi",
+   "de": "Für den Kollegen bestellen",
+   "task": "Dein Kollege aus Deutschland sagt: „Ich hätte gern einen großen Kaffee mit Milch, aber ohne Zucker, und ein Stück Apfelkuchen. Zum Mitnehmen bitte.“ Sag es der Bedienung auf Polnisch.",
+   "points": [
+    "dużą kawę z mlekiem",
+    "bez cukru",
+    "kawałek szarlotki",
+    "na wynos"
+   ],
+   "model": "Dzień dobry. Poproszę dużą kawę z mlekiem, bez cukru, i kawałek szarlotki. Na wynos, proszę.",
+   "glm": [
+    [
+     "dzień",
+     "Tag",
+     "„Dzień dobry“ = Guten Tag",
+     "m"
+    ],
+    [
+     "dobry",
+     "gut",
+     "Nominativ Sg. m",
+     ""
+    ],
+    [
+     "poprosić",
+     "bitten (vollendet)",
+     "Futur, ich · „Poproszę …“ = Ich hätte gern …",
+     ""
+    ],
+    [
+     "duży",
+     "groß",
+     "Akkusativ Sg. f · passt zu kawę",
+     ""
+    ],
+    [
+     "kawa",
+     "Kaffee",
+     "Akkusativ Sg. f · nach poproszę",
+     "f"
+    ],
+    [
+     "z",
+     "mit",
+     "Präposition + Instrumental",
+     ""
+    ],
+    [
+     "mleko",
+     "Milch",
+     "Instrumental Sg. n · nach z",
+     "n"
+    ],
+    [
+     "bez",
+     "ohne",
+     "Präposition + Genitiv",
+     ""
+    ],
+    [
+     "cukier",
+     "Zucker",
+     "Genitiv Sg. m · nach bez",
+     "m"
+    ],
+    [
+     "i",
+     "und",
+     "Konjunktion",
+     ""
+    ],
+    [
+     "kawałek",
+     "Stück",
+     "Akkusativ Sg. m (= Nominativ)",
+     "m"
+    ],
+    [
+     "szarlotka",
+     "Apfelkuchen",
+     "Genitiv Sg. f · „ein Stück wovon?“ → Genitiv",
+     "f"
+    ],
+    [
+     "na",
+     "zum",
+     "„na wynos“ = zum Mitnehmen",
+     ""
+    ],
+    [
+     "wynos",
+     "Mitnahme",
+     "nur in „na wynos“",
+     "m"
+    ],
+    [
+     "prosić",
+     "bitten",
+     "„proszę“ = bitte",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m-rower",
+   "kind": "medr",
+   "level": "A2",
+   "title": "Wiadomość do właścicielki",
+   "de": "Nachricht an die Vermieterin",
+   "task": "Deine Freundin aus Deutschland kommt am Freitag zu Besuch und bleibt eine Woche. Sie fragt, ob sie ihr Fahrrad im Keller abstellen darf. Schreib oder sag das der Vermieterin, Frau Anna, auf Polnisch.",
+   "points": [
+    "w piątek przyjeżdża do mnie koleżanka z Niemiec",
+    "zostanie tydzień",
+    "Czy może zostawić rower w piwnicy?"
+   ],
+   "model": "Dzień dobry, pani Anno! W piątek przyjeżdża do mnie koleżanka z Niemiec. Zostanie u mnie tydzień. Czy może zostawić rower w piwnicy? Dziękuję i pozdrawiam, Semyon.",
+   "glm": [
+    [
+     "dzień",
+     "Tag",
+     "„Dzień dobry“ = Guten Tag",
+     "m"
+    ],
+    [
+     "dobry",
+     "gut",
+     "Nominativ Sg. m",
+     ""
+    ],
+    [
+     "pani",
+     "Frau (Anrede), Sie",
+     "Vokativ Sg. f (= Nominativ)",
+     "f"
+    ],
+    [
+     "Anna",
+     "Anna",
+     "Name, Vokativ (Anrede): Anno!",
+     ""
+    ],
+    [
+     "w",
+     "am",
+     "Präposition · Wochentag → Akkusativ",
+     ""
+    ],
+    [
+     "piątek",
+     "Freitag",
+     "Akkusativ Sg. m (= Nominativ)",
+     "m"
+    ],
+    [
+     "przyjeżdżać",
+     "ankommen (mit Fahrzeug)",
+     "Präsens, er/sie · unvollendet",
+     ""
+    ],
+    [
+     "do",
+     "zu",
+     "Präposition + Genitiv",
+     ""
+    ],
+    [
+     "ja",
+     "ich",
+     "Genitiv: mnie · „do mnie“ = zu mir",
+     ""
+    ],
+    [
+     "koleżanka",
+     "Freundin, Kollegin",
+     "Nominativ Sg. f",
+     "f"
+    ],
+    [
+     "z",
+     "aus",
+     "Präposition · Herkunft → Genitiv",
+     ""
+    ],
+    [
+     "Niemcy",
+     "Deutschland",
+     "Genitiv · Niemcy gibt es nur im Plural",
+     "pl"
+    ],
+    [
+     "zostać",
+     "bleiben (vollendet)",
+     "Futur, er/sie",
+     ""
+    ],
+    [
+     "u",
+     "bei",
+     "Präposition + Genitiv",
+     ""
+    ],
+    [
+     "ja",
+     "ich",
+     "Genitiv: mnie · „u mnie“ = bei mir",
+     ""
+    ],
+    [
+     "tydzień",
+     "Woche",
+     "Akkusativ Sg. m · Zeitdauer",
+     "m"
+    ],
+    [
+     "czy",
+     "ob (Fragewort)",
+     "leitet Ja/Nein-Fragen ein",
+     ""
+    ],
+    [
+     "móc",
+     "können",
+     "Präsens, er/sie",
+     ""
+    ],
+    [
+     "zostawić",
+     "lassen (vollendet)",
+     "Infinitiv",
+     ""
+    ],
+    [
+     "rower",
+     "Fahrrad",
+     "Akkusativ Sg. m (= Nominativ)",
+     "m"
+    ],
+    [
+     "w",
+     "in",
+     "Präposition · Ort → Lokativ",
+     ""
+    ],
+    [
+     "piwnica",
+     "Keller",
+     "Lokativ Sg. f · nach w",
+     "f"
+    ],
+    [
+     "dziękować",
+     "danken",
+     "Präsens, ich · „dziękuję“ = danke",
+     ""
+    ],
+    [
+     "i",
+     "und",
+     "Konjunktion",
+     ""
+    ],
+    [
+     "pozdrawiać",
+     "grüßen",
+     "Präsens, ich · „pozdrawiam“ = viele Grüße",
+     ""
+    ],
+    [
+     "Semyon",
+     "Semyon",
+     "Name",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m-lekarz",
+   "kind": "medr",
+   "level": "A2",
+   "title": "U lekarza z mamą",
+   "de": "Beim Arzt für die Mama übersetzen",
+   "task": "Du begleitest deine Mutter zum Arzt in Polen. Sie sagt: „Seit gestern habe ich starke Kopfschmerzen und mir ist schlecht. Ich nehme keine Medikamente.“ Sag es dem Arzt auf Polnisch.",
+   "points": [
+    "Od wczoraj mama ma silny ból głowy",
+    "jest jej niedobrze",
+    "nie bierze żadnych lekarstw"
+   ],
+   "model": "Od wczoraj moja mama ma silny ból głowy i jest jej niedobrze. Nie bierze żadnych lekarstw.",
+   "glm": [
+    [
+     "od",
+     "seit",
+     "„od wczoraj“ = seit gestern",
+     ""
+    ],
+    [
+     "wczoraj",
+     "gestern",
+     "Adverb",
+     ""
+    ],
+    [
+     "mój",
+     "mein",
+     "Nominativ Sg. f · passt zu mama",
+     ""
+    ],
+    [
+     "mama",
+     "Mama",
+     "Nominativ Sg. f",
+     "f"
+    ],
+    [
+     "mieć",
+     "haben",
+     "Präsens, er/sie",
+     ""
+    ],
+    [
+     "silny",
+     "stark",
+     "Akkusativ Sg. m · passt zu ból",
+     ""
+    ],
+    [
+     "ból",
+     "Schmerz",
+     "Akkusativ Sg. m (= Nominativ)",
+     "m"
+    ],
+    [
+     "głowa",
+     "Kopf",
+     "Genitiv Sg. f · „ból głowy“ = Schmerz des Kopfes",
+     "f"
+    ],
+    [
+     "i",
+     "und",
+     "Konjunktion",
+     ""
+    ],
+    [
+     "być",
+     "sein",
+     "„jest jej niedobrze“ = ihr ist schlecht",
+     ""
+    ],
+    [
+     "ona",
+     "sie",
+     "Dativ: jej = ihr",
+     ""
+    ],
+    [
+     "niedobrze",
+     "schlecht, übel",
+     "Adverb",
+     ""
+    ],
+    [
+     "nie",
+     "nicht",
+     "Verneinung",
+     ""
+    ],
+    [
+     "brać",
+     "nehmen",
+     "Präsens, er/sie · unvollendet",
+     ""
+    ],
+    [
+     "żaden",
+     "kein",
+     "Genitiv Pl. · nach Verneinung",
+     ""
+    ],
+    [
+     "lekarstwo",
+     "Medikament",
+     "Genitiv Pl. n · nach Verneinung (nie bierze + Genitiv)",
+     "n"
+    ]
+   ]
+  }
+ ]
+}
