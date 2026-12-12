@@ -412,12 +412,24 @@ function remindBox() {
 /* ---------- Days, streak, points ---------- */
 function dayRec(d) { const r = S.days[d] || (S.days[d] = {app: 0, listen: 0, speak: 0, act: false}); if (r.speak == null) r.speak = 0; return r; }
 function markActive() { const r = dayRec(today()); if (!r.act) { r.act = true; save(); } }
-function streak() {
-  const d = new Date(); let n = 0;
-  if (!(S.days[ymd(d)] || {}).act) d.setDate(d.getDate() - 1);
-  while ((S.days[ymd(d)] || {}).act) { n++; d.setDate(d.getDate() - 1); }
-  return n;
+/* Lernserie mit Ruhetagen: bis zu 2 verpasste Tage pro Woche (Mo–So) halten die Serie, zählen aber nicht mit. */
+const REST_PER_WEEK = 2;
+const weekOf = dt => { const x = new Date(dt); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x); };
+function streakInfo() {
+  const act = k => (S.days[k] || {}).act, first = Object.keys(S.days).filter(act).sort()[0];
+  if (!first) return {n: 0, rest: []};
+  const d = new Date(); if (!act(ymd(d))) d.setDate(d.getDate() - 1);
+  let n = 0; const used = {}, rest = [];
+  while (ymd(d) >= first) {
+    const k = ymd(d);
+    if (act(k)) n++;
+    else { const w = weekOf(d); if ((used[w] || 0) < REST_PER_WEEK) { used[w] = (used[w] || 0) + 1; rest.push(k); } else break; }
+    d.setDate(d.getDate() - 1);
+  }
+  while (rest.length && rest[rest.length - 1] < first) rest.pop();
+  return {n, rest};
 }
+function streak() { return streakInfo().n; }
 const level = () => Math.floor(S.pts / 150) + 1;
 function addPts(n) { const l0 = level(); S.pts += n; markActive(); if (level() > l0) toast("Level " + level() + " erreicht!", "img/flying.webp"); checkBadges(); save(); }
 
@@ -638,7 +650,7 @@ function viewPath() {
   h += '<div class="mini"><span>Lernen</span><div class="bar"><i style="width:' + pa + '%"></i></div><span>' + minutes(r.app) + "/" + S.set.goalApp + " Min</span></div>";
   const ps = Math.min(100, 100 * r.speak / 60 / S.set.goalSpeak);
   h += '<div class="mini"><span>Hören</span><div class="bar"><i style="width:' + pl + '%"></i></div><span>' + minutes(r.listen) + "/" + S.set.goalListen + " Min</span></div>";
-  h += '<div class="mini"><span>Sprechen</span><div class="bar"><i style="width:' + ps + '%"></i></div><span>' + minutes(r.speak) + "/" + S.set.goalSpeak + " Min</span></div>" + cta + "</section>";
+  h += '<div class="mini"><span>Sprechen</span><div class="bar"><i style="width:' + ps + '%"></i></div><span>' + minutes(r.speak) + "/" + S.set.goalSpeak + " Min</span></div>" + cta + (!(S.days[today()] || {}).act ? '<button class="linkbtn" style="color:#FFFFFF;display:block;margin-top:10px;padding:0;opacity:.95" data-act="mini">' + ic("play", 14) + " Wenig Zeit? 5-Minuten-Runde</button>" : "") + "</section>";
   h += '<div class="trio"><div><b>' + sureCount() + '</b><span>Wörter sicher</span></div><div><b>' + weekMin("speak") + ' Min</b><span>gesprochen / Woche</span></div><div><b>' + weekMin("listen") + ' Min</b><span>gehört / Woche</span></div></div>';
   wkSnap();
   h += quietCard();
@@ -740,7 +752,11 @@ function choices(pl) {
 function startVocab(o = {}) {
   const q = [];
   if (o.drill) o.drill.forEach(pl => q.push({k: "card", id: "v:" + pl, drill: true}));
-  else {
+  else if (o.mini) {
+    const due = dueAll().slice(0, 10);
+    due.forEach(([id]) => q.push({k: "card", id}));
+    if (due.length < 6) { const fresh = nextNew(4); fresh.forEach(pl => q.push({k: "intro", w: pl})); shuf(fresh).forEach(pl => q.push({k: "card", id: "v:" + pl})); }
+  } else {
     if (!o.extra) dueAll().slice(0, 80).forEach(([id]) => q.push({k: "card", id}));
     const fresh = nextNew(o.extra || Math.max(0, S.set.newPerDay - newToday()));
     for (let i = 0; i < fresh.length; i += 5) {
@@ -2034,7 +2050,7 @@ function wkSecs(from) {
 function coachTip(w, secs) {
   const m = x => Math.round(x / 60), tot = m(w.app + w.listen + w.speak), due = dueAll().length;
   const weak = Object.entries(secs).filter(([, v]) => v.n >= 4).map(([k, v]) => [k, Math.round(100 * v.p / v.n)]).sort((a, b) => a[1] - b[1])[0];
-  if (w.days < 4) return ["Beständigkeit vor Menge", "Du warst an " + w.days + " von 7 Tagen da. Für dein Gehirn sind 7 × 10 Minuten viel besser als 2 × 35. Hänge das Lernen an etwas, das du sowieso jeden Tag tust, zum Beispiel an den ersten Kaffee. An schlechten Tagen reichen 5 Minuten Karten.", null];
+  if (w.days < 4) return ["Beständigkeit vor Menge", "Du warst an " + w.days + " von 7 Tagen da. Für dein Gehirn sind 7 × 10 Minuten viel besser als 2 × 35. Hänge das Lernen an etwas, das du sowieso jeden Tag tust, zum Beispiel an den ersten Kaffee. An schlechten Tagen reicht die 5-Minuten-Runde.", ["mini", "", "5-Minuten-Runde"]];
   if (m(w.speak) < 20) return ["Mehr sprechen", "Nur " + m(w.speak) + " Minuten gesprochen bei " + tot + " Minuten insgesamt. Sprechen ist dein Ziel, also das, was am meisten trainiert werden muss. Diese Woche: jeden Tag die Sprech-Challenge oder 5 Minuten im Modus „Übersetzen“.", ["tab", "speak", "Zum Sprechen"]];
   if (weak && weak[1] < 80) return ["Schwachstelle: " + SECN[weak[0]], "In deinen Tests lag " + SECN[weak[0]] + " diese Woche bei " + weak[1] + " %. Übe genau das gezielt in der Fehlerkiste, das bringt mehr als alles gleichmäßig zu wiederholen.", boxN(weak[0]) ? ["boxGo", weak[0], SECN[weak[0]] + " üben"] : null];
   if (boxN() >= 15) return ["Fehlerkiste leeren", boxN() + " Fehler warten. Zwei kurze Runden am Tag, dann ist die Kiste in ein paar Tagen leer.", ["boxGo", "", "Fehlerkiste üben"]];
@@ -2049,6 +2065,8 @@ function viewWeek() {
   const row = (t, a, b, u) => '<div class="jrow" style="align-items:center"><span style="flex:1">' + t + '</span><b style="font-size:18px;margin-right:10px">' + a + (u || "") + "</b>" + dl(a, b, u) + "</div>";
   const tip = coachTip(w, secs), mx = Math.max(1, ...w.per.map(x => x.a + x.s));
   let h = '<div class="card"><div class="kick" style="color:var(--muted)">Letzte 7 Tage · im Vergleich zur Woche davor</div><div style="display:flex;align-items:flex-end;gap:8px;height:110px;margin:14px 0 6px">' + w.per.map(x => '<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><i style="display:block;background:var(--red);border-radius:6px 6px 0 0;height:' + (100 * x.s / mx) + '%"></i><i style="display:block;background:var(--green);border-radius:' + (x.s ? "0" : "6px 6px 0 0") + ';height:' + (100 * x.a / mx) + '%"></i></div>').join("") + '</div><div style="display:flex;gap:8px">' + w.per.map(x => '<span class="sub" style="flex:1;text-align:center;font-size:12px">' + ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][x.d.getDay()] + "</span>").join("") + '</div><p class="sub" style="margin:8px 0 0"><span style="color:var(--red)">■</span> Sprechen <span style="color:var(--green);margin-left:8px">■</span> Lernen und Hören</p></div>';
+  { const si = streakInfo(), wk = weekOf(new Date()), used = si.rest.filter(k => k >= wk).length;
+    h += '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/kwiat.webp" alt="" height="48"><div style="flex:1"><b>Serie: ' + si.n + (si.n === 1 ? " Tag" : " Tage") + '</b><div class="sub">Ruhetage diese Woche: ' + used + " von " + REST_PER_WEEK + " genutzt. Verpasst du einen Tag, springt automatisch ein Ruhetag ein und deine Serie bleibt.</div></div></div>"; }
   h += '<div class="card">' + row("Tage aktiv", w.days, p.days) + row("Minuten gesprochen", m(w.speak), m(p.speak)) + row("Minuten gehört", m(w.listen), m(p.listen)) + row("Minuten gelernt", m(w.app), m(p.app)) + row("Neue Wörter", w.nw, p.nw) + row("Wiederholungen", w.rv, p.rv);
   const ws = S.wk[monKey()]; if (ws) h += '<div class="jrow" style="align-items:center"><span style="flex:1">Neu sicher gelernt seit Montag</span><b style="font-size:18px">' + Math.max(0, sureCount() - ws.sure) + "</b></div>";
   h += "</div>";
@@ -2234,6 +2252,7 @@ const A = {
   quiet() { S.set.quiet = !S.set.quiet; if (S.set.quiet) { stopSpeech(); try { storyPlayer.pause(); } catch (e) {} if (MIC.r) try { MIC.r.abort(); } catch (e) {} MIC.on = false; } save(); render(); toast(S.set.quiet ? "Leise-Modus an: kein Ton, kein Mikrofon. Hör- und Sprechaufgaben werden zu Lese-Aufgaben." : "Leise-Modus aus. Ton und Mikrofon sind wieder da.", S.set.quiet ? "img/sleeping.webp" : "img/happy.webp"); },
   qGo(d) { ui.tab = "review"; ui.vt = null; ui.vpack = null; if (d.v === "box") { ui.wmode = "box"; render(); startBox(null); return; } ui.wmode = d.v; render(); window.scrollTo(0, 0); },
   qHide() { ui.qHint = true; render(); },
+  mini() { ui.tab = "review"; ui.wmode = "vocab"; ui.vpack = null; startVocab({mini: true}); if (ui.vt && !ui.vt.q.length) { ui.vt = null; startBox(null); } render(); window.scrollTo(0, 0); },
   wkOpen() { ui.tab = "progress"; ui.pseg = "week"; render(); },
   boxGo(d) { startBox(d.v || null); },
   boxQuit() { stopSpeech(); ui.box = null; render(); },
