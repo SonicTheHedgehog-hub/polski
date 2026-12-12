@@ -5,7 +5,12 @@
    "Semyon": "pl-PL-MarekNeural",
    "Ola": "pl-PL-ZofiaNeural",
    "Babcia": "pl-PL-AgnieszkaNeural",
-   "Ekspedientka": "pl-PL-AgnieszkaNeural"
+   "Ekspedientka": "pl-PL-AgnieszkaNeural",
+   "Marek": "pl-PL-MarekNeural",
+   "Lekarz": "pl-PL-MarekNeural",
+   "Tomek": "pl-PL-MarekNeural",
+   "Pani Nowak": "pl-PL-AgnieszkaNeural",
+   "Mama Tomka": "pl-PL-AgnieszkaNeural"
   }
  },
  "chapters": [
@@ -40,28 +45,7 @@
  ],
  "upcoming": {
   "pierwsze": [],
-  "rodzina": [
-   "Która godzina?",
-   "Mój poranek",
-   "Godziny pracy",
-   "Plany na weekend",
-   "Tramwajem czy autobusem?",
-   "Na dworcu",
-   "Gdzie byłeś wczoraj?",
-   "Mój urlop",
-   "Jaka będzie pogoda?",
-   "Kupuję kurtkę",
-   "Boli mnie głowa",
-   "U specjalisty",
-   "Ogłoszenie o pracę",
-   "Co umiesz?",
-   "Rozmowa kwalifikacyjna",
-   "Pierwszy dzień w pracy",
-   "Szkoła w Polsce",
-   "Pierwszy dzień w szkole",
-   "Praca domowa",
-   "Zebranie z rodzicami"
-  ]
+  "rodzina": []
  },
  "sounds": [
   {
@@ -5224,6 +5208,6010 @@
    "tips": [
     "Im Deutschen „gehen“ wir auch mit dem Bus. Im Polnischen nicht: Mit Fahrzeug immer jechać.",
     "idę ≈ I-de, das ę am Wortende klingt fast wie e."
+   ]
+  },
+  {
+   "id": "c1",
+   "chapter": "rodzina",
+   "book": "Modul 6",
+   "title": "Która godzina?",
+   "de": "Uhrzeit, um wie viel Uhr",
+   "lines": [
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Przepraszam,",
+       "Entschuldigung,"
+      ],
+      [
+       "która",
+       "welche"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "godzina?",
+       "Stunde?"
+      ]
+     ],
+     "sense": "Entschuldigung, wie spät ist es?"
+    },
+    {
+     "who": "Pani",
+     "t": [
+      [
+       "Jest",
+       "ist-es"
+      ],
+      [
+       "wpół",
+       "halb"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "dziewiątej.",
+       "neunten."
+      ]
+     ],
+     "sense": "Es ist halb neun.",
+     "tip": "wpół do dziewiątej = halb neun"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "O",
+       "oh"
+      ],
+      [
+       "nie!",
+       "nein!"
+      ],
+      [
+       "Spóźnię",
+       "verspäte-ich"
+      ],
+      [
+       "się",
+       "mich"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "pracy.",
+       "Arbeit."
+      ]
+     ],
+     "sense": "Oh nein! Ich komme zu spät zur Arbeit."
+    },
+    {
+     "who": "Pani",
+     "t": [
+      [
+       "O",
+       "um"
+      ],
+      [
+       "której",
+       "welcher"
+      ],
+      [
+       "zaczyna",
+       "beginnt"
+      ],
+      [
+       "pan",
+       "Sie"
+      ],
+      [
+       "pracę?",
+       "Arbeit?"
+      ]
+     ],
+     "sense": "Um wie viel Uhr fangen Sie an zu arbeiten?",
+     "tip": "o której? = um wie viel Uhr?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "O",
+       "um"
+      ],
+      [
+       "dziewiątej,",
+       "neunten,"
+      ],
+      [
+       "a",
+       "und"
+      ],
+      [
+       "tramwaj",
+       "Straßenbahn"
+      ],
+      [
+       "jedzie",
+       "fährt"
+      ],
+      [
+       "dwadzieścia",
+       "zwanzig"
+      ],
+      [
+       "minut.",
+       "Minuten."
+      ]
+     ],
+     "sense": "Um neun, und die Straßenbahn braucht zwanzig Minuten."
+    },
+    {
+     "who": "Pani",
+     "t": [
+      [
+       "To",
+       "dann"
+      ],
+      [
+       "jeszcze",
+       "noch"
+      ],
+      [
+       "pan",
+       "Sie"
+      ],
+      [
+       "zdąży.",
+       "schafft-es."
+      ],
+      [
+       "Powodzenia!",
+       "Viel-Glück!"
+      ]
+     ],
+     "sense": "Dann schaffen Sie es noch. Viel Glück!"
+    }
+   ],
+   "chunks": [
+    [
+     "Która jest godzina?",
+     "Wie spät ist es?"
+    ],
+    [
+     "Jest wpół do dziewiątej.",
+     "Es ist halb neun."
+    ],
+    [
+     "O której?",
+     "Um wie viel Uhr?"
+    ],
+    [
+     "o dziewiątej",
+     "um neun"
+    ],
+    [
+     "Spóźnię się.",
+     "Ich komme zu spät."
+    ]
+   ],
+   "words": [
+    [
+     "godzina",
+     "Stunde; Uhr"
+    ],
+    [
+     "wpół do",
+     "halb (vor der Uhrzeit)"
+    ],
+    [
+     "spóźnić się",
+     "sich verspäten"
+    ],
+    [
+     "zaczynać",
+     "anfangen"
+    ],
+    [
+     "minuta",
+     "Minute"
+    ],
+    [
+     "zdążyć",
+     "es rechtzeitig schaffen"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Która jest godzina?",
+     "qde": "Wie spät ist es?",
+     "a": "Jest wpół do dziewiątej.",
+     "ade": "Es ist halb neun."
+    },
+    {
+     "who": "Ola",
+     "q": "O której zaczynasz pracę?",
+     "qde": "Um wie viel Uhr fängst du an zu arbeiten?",
+     "a": "Zaczynam pracę o dziewiątej.",
+     "ade": "Ich fange um neun an zu arbeiten."
+    }
+   ],
+   "grammar": {
+    "title": "Uhrzeit mit Ordnungszahlen",
+    "text": "Die Uhrzeit nennt man mit Ordnungszahlen in weiblicher Form, weil godzina weiblich ist: pierwsza, druga, trzecia … ósma, dziewiąta. Jest ósma = es ist acht. Um wie viel Uhr? O której? Danach steht der Lokativ: o ósmej, o dziewiątej, o dwunastej. Halb: wpół do + Genitiv der nächsten Stunde: wpół do dziewiątej = halb neun. Minuten: dziesięć po ósmej (8:10), za dziesięć dziewiąta (8:50)."
+   },
+   "tips": [
+    "Im Alltag sagt man oft einfach die Zahlen: Jest ósma trzydzieści (8:30).",
+    "Wie im Deutschen: wpół do dziewiątej ist halb neun, nicht halb zehn."
+   ]
+  },
+  {
+   "id": "c2",
+   "chapter": "rodzina",
+   "book": "Modul 6",
+   "title": "Mój poranek",
+   "de": "Der Morgen: reflexive Verben",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Jak",
+       "wie"
+      ],
+      [
+       "wygląda",
+       "aussieht"
+      ],
+      [
+       "twój",
+       "dein"
+      ],
+      [
+       "poranek?",
+       "Morgen?"
+      ]
+     ],
+     "sense": "Wie sieht dein Morgen aus?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Budzę",
+       "wache-ich"
+      ],
+      [
+       "się",
+       "mich"
+      ],
+      [
+       "o",
+       "um"
+      ],
+      [
+       "siódmej,",
+       "siebten,"
+      ],
+      [
+       "ale",
+       "aber"
+      ],
+      [
+       "wstaję",
+       "stehe-auf-ich"
+      ],
+      [
+       "dopiero",
+       "erst"
+      ],
+      [
+       "o",
+       "um"
+      ],
+      [
+       "wpół",
+       "halb"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "ósmej.",
+       "achten."
+      ]
+     ],
+     "sense": "Ich wache um sieben auf, aber stehe erst um halb acht auf."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "potem?",
+       "dann?"
+      ]
+     ],
+     "sense": "Und dann?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Potem",
+       "dann"
+      ],
+      [
+       "myję",
+       "wasche-ich"
+      ],
+      [
+       "się,",
+       "mich,"
+      ],
+      [
+       "ubieram",
+       "ziehe-an-ich"
+      ],
+      [
+       "się",
+       "mich"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "robię",
+       "mache-ich"
+      ],
+      [
+       "kawę.",
+       "Kaffee."
+      ]
+     ],
+     "sense": "Dann wasche ich mich, ziehe mich an und mache Kaffee."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Jesz",
+       "isst-du"
+      ],
+      [
+       "śniadanie",
+       "Frühstück"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "domu?",
+       "Haus?"
+      ]
+     ],
+     "sense": "Frühstückst du zu Hause?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Nie,",
+       "nein,"
+      ],
+      [
+       "nie",
+       "nicht"
+      ],
+      [
+       "mam",
+       "habe-ich"
+      ],
+      [
+       "czasu.",
+       "Zeit."
+      ],
+      [
+       "Jem",
+       "esse-ich"
+      ],
+      [
+       "kanapkę",
+       "Brot"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "tramwaju.",
+       "Straßenbahn."
+      ]
+     ],
+     "sense": "Nein, ich habe keine Zeit. Ich esse ein belegtes Brot in der Straßenbahn.",
+     "tip": "nie mam czasu: nach Verneinung Genitiv"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Ja",
+       "ich"
+      ],
+      [
+       "zawsze",
+       "immer"
+      ],
+      [
+       "jem",
+       "esse"
+      ],
+      [
+       "śniadanie",
+       "Frühstück"
+      ],
+      [
+       "spokojnie!",
+       "ruhig!"
+      ]
+     ],
+     "sense": "Ich frühstücke immer in Ruhe!"
+    }
+   ],
+   "chunks": [
+    [
+     "Budzę się o siódmej.",
+     "Ich wache um sieben auf."
+    ],
+    [
+     "Wstaję o wpół do ósmej.",
+     "Ich stehe um halb acht auf."
+    ],
+    [
+     "Myję się i ubieram się.",
+     "Ich wasche mich und ziehe mich an."
+    ],
+    [
+     "Nie mam czasu.",
+     "Ich habe keine Zeit."
+    ],
+    [
+     "Jem śniadanie.",
+     "Ich frühstücke."
+    ]
+   ],
+   "words": [
+    [
+     "poranek",
+     "Morgen (Tageszeit)"
+    ],
+    [
+     "budzić się",
+     "aufwachen"
+    ],
+    [
+     "wstawać",
+     "aufstehen"
+    ],
+    [
+     "myć się",
+     "sich waschen"
+    ],
+    [
+     "ubierać się",
+     "sich anziehen"
+    ],
+    [
+     "śniadanie",
+     "Frühstück"
+    ],
+    [
+     "kanapka",
+     "belegtes Brot"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "O której wstajesz?",
+     "qde": "Um wie viel Uhr stehst du auf?",
+     "a": "Wstaję o siódmej.",
+     "ade": "Ich stehe um sieben auf."
+    },
+    {
+     "who": "Ola",
+     "q": "Co robisz rano?",
+     "qde": "Was machst du morgens?",
+     "a": "Myję się, ubieram się i jem śniadanie.",
+     "ade": "Ich wasche mich, ziehe mich an und frühstücke."
+    }
+   ],
+   "grammar": {
+    "title": "Reflexive Verben mit się",
+    "text": "Viele Alltagsverben haben się (sich): budzić się (aufwachen), myć się (sich waschen), ubierać się (sich anziehen), spóźniać się (sich verspäten). się bleibt immer gleich: myję się, myjesz się, myje się, myjemy się. Es steht gern weit vorne: Potem się myję ist auch richtig. wstawać: wstaję, wstajesz, wstaje, wstajemy, wstajecie, wstają."
+   },
+   "tips": [
+    "wstaję ≈ FSTA-je: w vor st klingt wie f.",
+    "jeść ist unregelmäßig: jem, jesz, je, jemy, jecie, jedzą."
+   ]
+  },
+  {
+   "id": "c3",
+   "chapter": "rodzina",
+   "book": "Modul 6",
+   "title": "Godziny pracy",
+   "de": "Wochentage und Öffnungszeiten",
+   "lines": [
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "jakich",
+       "welchen"
+      ],
+      [
+       "godzinach",
+       "Stunden"
+      ],
+      [
+       "pracuje",
+       "arbeitet"
+      ],
+      [
+       "urząd?",
+       "Amt?"
+      ]
+     ],
+     "sense": "Guten Tag, wann hat das Amt geöffnet?"
+    },
+    {
+     "who": "Urzędniczka",
+     "t": [
+      [
+       "Od",
+       "von"
+      ],
+      [
+       "poniedziałku",
+       "Montag"
+      ],
+      [
+       "do",
+       "bis"
+      ],
+      [
+       "piątku,",
+       "Freitag,"
+      ],
+      [
+       "od",
+       "von"
+      ],
+      [
+       "ósmej",
+       "achten"
+      ],
+      [
+       "do",
+       "bis"
+      ],
+      [
+       "szesnastej.",
+       "sechzehnten."
+      ]
+     ],
+     "sense": "Montag bis Freitag, von acht bis sechzehn Uhr.",
+     "tip": "od … do + Genitiv"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "w",
+       "am"
+      ],
+      [
+       "sobotę?",
+       "Samstag?"
+      ]
+     ],
+     "sense": "Und am Samstag?"
+    },
+    {
+     "who": "Urzędniczka",
+     "t": [
+      [
+       "W",
+       "an"
+      ],
+      [
+       "soboty",
+       "Samstagen"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "w",
+       "an"
+      ],
+      [
+       "niedziele",
+       "Sonntagen"
+      ],
+      [
+       "urząd",
+       "Amt"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "zamknięty.",
+       "geschlossen."
+      ]
+     ],
+     "sense": "Samstags und sonntags ist das Amt geschlossen."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Szkoda.",
+       "schade."
+      ],
+      [
+       "Ja",
+       "ich"
+      ],
+      [
+       "pracuję",
+       "arbeite"
+      ],
+      [
+       "do",
+       "bis"
+      ],
+      [
+       "siedemnastej.",
+       "siebzehnten."
+      ]
+     ],
+     "sense": "Schade. Ich arbeite bis siebzehn Uhr."
+    },
+    {
+     "who": "Urzędniczka",
+     "t": [
+      [
+       "We",
+       "an"
+      ],
+      [
+       "wtorki",
+       "Dienstagen"
+      ],
+      [
+       "jesteśmy",
+       "sind-wir"
+      ],
+      [
+       "otwarci",
+       "geöffnet"
+      ],
+      [
+       "do",
+       "bis"
+      ],
+      [
+       "osiemnastej.",
+       "achtzehnten."
+      ]
+     ],
+     "sense": "Dienstags haben wir bis achtzehn Uhr geöffnet.",
+     "tip": "we statt w vor w-"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Świetnie,",
+       "toll,"
+      ],
+      [
+       "to",
+       "dann"
+      ],
+      [
+       "przyjdę",
+       "komme-ich"
+      ],
+      [
+       "we",
+       "am"
+      ],
+      [
+       "wtorek.",
+       "Dienstag."
+      ]
+     ],
+     "sense": "Toll, dann komme ich am Dienstag."
+    }
+   ],
+   "chunks": [
+    [
+     "od poniedziałku do piątku",
+     "von Montag bis Freitag"
+    ],
+    [
+     "od ósmej do szesnastej",
+     "von acht bis sechzehn Uhr"
+    ],
+    [
+     "w sobotę",
+     "am Samstag"
+    ],
+    [
+     "Urząd jest zamknięty.",
+     "Das Amt ist geschlossen."
+    ],
+    [
+     "Przyjdę we wtorek.",
+     "Ich komme am Dienstag."
+    ]
+   ],
+   "words": [
+    [
+     "urząd",
+     "Amt, Behörde"
+    ],
+    [
+     "poniedziałek",
+     "Montag"
+    ],
+    [
+     "wtorek",
+     "Dienstag"
+    ],
+    [
+     "sobota",
+     "Samstag"
+    ],
+    [
+     "niedziela",
+     "Sonntag"
+    ],
+    [
+     "zamknięty",
+     "geschlossen"
+    ],
+    [
+     "otwarty",
+     "geöffnet"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "W jakich godzinach pracujesz?",
+     "qde": "Wann arbeitest du?",
+     "a": "Pracuję od dziewiątej do siedemnastej.",
+     "ade": "Ich arbeite von neun bis siebzehn Uhr."
+    },
+    {
+     "who": "Ola",
+     "q": "Kiedy masz wolne?",
+     "qde": "Wann hast du frei?",
+     "a": "Mam wolne w sobotę i w niedzielę.",
+     "ade": "Ich habe am Samstag und am Sonntag frei."
+    }
+   ],
+   "grammar": {
+    "title": "Wochentage, od … do …",
+    "text": "poniedziałek, wtorek, środa, czwartek, piątek, sobota, niedziela. Am … heißt w + Akkusativ: w poniedziałek, we wtorek, w środę, w sobotę. Regelmäßig steht im Plural: w soboty (samstags), we wtorki (dienstags). od … do … verlangt den Genitiv: od poniedziałku do piątku, od ósmej do szesnastej."
+   },
+   "tips": [
+    "Vor Wörtern mit w- oder f- wird w zu we: we wtorek, we Wrocławiu.",
+    "środa heißt wörtlich „die Mitte“, wie Mittwoch."
+   ]
+  },
+  {
+   "id": "c4",
+   "chapter": "rodzina",
+   "book": "Modul 6",
+   "title": "Plany na weekend",
+   "de": "Pläne: die Zukunft",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Co",
+       "was"
+      ],
+      [
+       "będziesz",
+       "wirst-du"
+      ],
+      [
+       "robić",
+       "machen"
+      ],
+      [
+       "w",
+       "an"
+      ],
+      [
+       "weekend?",
+       "Wochenende?"
+      ]
+     ],
+     "sense": "Was machst du am Wochenende?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "W",
+       "am"
+      ],
+      [
+       "sobotę",
+       "Samstag"
+      ],
+      [
+       "będę",
+       "werde-ich"
+      ],
+      [
+       "sprzątać",
+       "aufräumen"
+      ],
+      [
+       "mieszkanie,",
+       "Wohnung,"
+      ],
+      [
+       "a",
+       "und"
+      ],
+      [
+       "potem",
+       "dann"
+      ],
+      [
+       "będę",
+       "werde-ich"
+      ],
+      [
+       "czytać.",
+       "lesen."
+      ]
+     ],
+     "sense": "Am Samstag räume ich die Wohnung auf, und dann lese ich.",
+     "tip": "będę + Infinitiv"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "w",
+       "am"
+      ],
+      [
+       "niedzielę?",
+       "Sonntag?"
+      ],
+      [
+       "Może",
+       "vielleicht"
+      ],
+      [
+       "pojedziemy",
+       "fahren-wir"
+      ],
+      [
+       "nad",
+       "an"
+      ],
+      [
+       "morze?",
+       "Meer?"
+      ]
+     ],
+     "sense": "Und am Sonntag? Fahren wir vielleicht ans Meer?",
+     "tip": "nad + Akkusativ: ans Wasser"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Dobry",
+       "gute"
+      ],
+      [
+       "pomysł!",
+       "Idee!"
+      ],
+      [
+       "Będzie",
+       "wird-sein"
+      ],
+      [
+       "ładna",
+       "schönes"
+      ],
+      [
+       "pogoda?",
+       "Wetter?"
+      ]
+     ],
+     "sense": "Gute Idee! Wird das Wetter schön?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Tak,",
+       "ja,"
+      ],
+      [
+       "będzie",
+       "wird-sein"
+      ],
+      [
+       "słonecznie.",
+       "sonnig."
+      ],
+      [
+       "Weźmiemy",
+       "nehmen-wir"
+      ],
+      [
+       "rowery.",
+       "Fahrräder."
+      ]
+     ],
+     "sense": "Ja, es wird sonnig. Wir nehmen die Fahrräder."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Super.",
+       "super."
+      ],
+      [
+       "Spotkamy",
+       "treffen-wir"
+      ],
+      [
+       "się",
+       "uns"
+      ],
+      [
+       "o",
+       "um"
+      ],
+      [
+       "dziesiątej",
+       "zehnten"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "dworcu.",
+       "Bahnhof."
+      ]
+     ],
+     "sense": "Super. Wir treffen uns um zehn am Bahnhof."
+    }
+   ],
+   "chunks": [
+    [
+     "Co będziesz robić w weekend?",
+     "Was machst du am Wochenende?"
+    ],
+    [
+     "Będę sprzątać.",
+     "Ich werde aufräumen."
+    ],
+    [
+     "Pojedziemy nad morze.",
+     "Wir fahren ans Meer."
+    ],
+    [
+     "Będzie ładna pogoda.",
+     "Das Wetter wird schön."
+    ],
+    [
+     "Spotkamy się na dworcu.",
+     "Wir treffen uns am Bahnhof."
+    ]
+   ],
+   "words": [
+    [
+     "weekend",
+     "Wochenende"
+    ],
+    [
+     "sprzątać",
+     "aufräumen, putzen"
+    ],
+    [
+     "czytać",
+     "lesen"
+    ],
+    [
+     "morze",
+     "Meer"
+    ],
+    [
+     "pomysł",
+     "Idee"
+    ],
+    [
+     "słonecznie",
+     "sonnig"
+    ],
+    [
+     "dworzec",
+     "Bahnhof"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Co będziesz robić w sobotę?",
+     "qde": "Was machst du am Samstag?",
+     "a": "W sobotę będę sprzątać mieszkanie.",
+     "ade": "Am Samstag räume ich die Wohnung auf."
+    },
+    {
+     "who": "Ola",
+     "q": "Pojedziemy nad morze?",
+     "qde": "Fahren wir ans Meer?",
+     "a": "Tak, dobry pomysł!",
+     "ade": "Ja, gute Idee!"
+    }
+   ],
+   "grammar": {
+    "title": "Zukunft: będę + Infinitiv",
+    "text": "Für Handlungen, die dauern oder sich wiederholen (unvollendet), bildet man die Zukunft mit być: będę, będziesz, będzie, będziemy, będziecie, będą + Infinitiv: będę czytać (ich werde lesen). Vollendete Verben haben keine Gegenwart, ihre Präsensform ist schon Zukunft: pojedziemy (wir fahren hin), spotkamy się (wir treffen uns), weźmiemy (wir nehmen)."
+   },
+   "tips": [
+    "będę ≈ BEN-de: ę vor d klingt wie „en“.",
+    "Statt będę czytać geht auch będę czytał (Mann) oder będę czytała (Frau)."
+   ]
+  },
+  {
+   "id": "c5",
+   "chapter": "rodzina",
+   "book": "Modul 7",
+   "title": "Tramwajem czy autobusem?",
+   "de": "Nach dem Weg fragen, Fahrkarten",
+   "lines": [
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Przepraszam,",
+       "Entschuldigung,"
+      ],
+      [
+       "jak",
+       "wie"
+      ],
+      [
+       "dojechać",
+       "hinkommen"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "centrum?",
+       "Zentrum?"
+      ]
+     ],
+     "sense": "Entschuldigung, wie komme ich ins Zentrum?"
+    },
+    {
+     "who": "Pani",
+     "t": [
+      [
+       "Najlepiej",
+       "am-besten"
+      ],
+      [
+       "tramwajem",
+       "mit-Straßenbahn"
+      ],
+      [
+       "numer",
+       "Nummer"
+      ],
+      [
+       "osiem",
+       "acht"
+      ],
+      [
+       "albo",
+       "oder"
+      ],
+      [
+       "autobusem",
+       "mit-Bus"
+      ],
+      [
+       "sto",
+       "hundert"
+      ],
+      [
+       "dwadzieścia.",
+       "zwanzig."
+      ]
+     ],
+     "sense": "Am besten mit der Straßenbahn Nummer acht oder mit dem Bus 120.",
+     "tip": "Verkehrsmittel im Instrumental"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "gdzie",
+       "wo"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "przystanek?",
+       "Haltestelle?"
+      ]
+     ],
+     "sense": "Und wo ist die Haltestelle?"
+    },
+    {
+     "who": "Pani",
+     "t": [
+      [
+       "Tam,",
+       "dort,"
+      ],
+      [
+       "po",
+       "auf"
+      ],
+      [
+       "drugiej",
+       "zweiten"
+      ],
+      [
+       "stronie",
+       "Seite"
+      ],
+      [
+       "ulicy.",
+       "Straße."
+      ]
+     ],
+     "sense": "Dort, auf der anderen Straßenseite."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Gdzie",
+       "wo"
+      ],
+      [
+       "mogę",
+       "kann-ich"
+      ],
+      [
+       "kupić",
+       "kaufen"
+      ],
+      [
+       "bilet?",
+       "Fahrkarte?"
+      ]
+     ],
+     "sense": "Wo kann ich eine Fahrkarte kaufen?"
+    },
+    {
+     "who": "Pani",
+     "t": [
+      [
+       "W",
+       "in"
+      ],
+      [
+       "automacie",
+       "Automaten"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "tramwaju",
+       "Straßenbahn"
+      ],
+      [
+       "albo",
+       "oder"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "aplikacji.",
+       "App."
+      ],
+      [
+       "Musi",
+       "muss"
+      ],
+      [
+       "pan",
+       "Sie"
+      ],
+      [
+       "skasować",
+       "entwerten"
+      ],
+      [
+       "bilet!",
+       "Fahrkarte!"
+      ]
+     ],
+     "sense": "Am Automaten in der Straßenbahn oder in der App. Sie müssen die Fahrkarte entwerten!",
+     "tip": "skasować = entwerten"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Dziękuję",
+       "danke"
+      ],
+      [
+       "bardzo",
+       "sehr"
+      ],
+      [
+       "za",
+       "für"
+      ],
+      [
+       "pomoc!",
+       "Hilfe!"
+      ]
+     ],
+     "sense": "Vielen Dank für die Hilfe!"
+    }
+   ],
+   "chunks": [
+    [
+     "Jak dojechać do centrum?",
+     "Wie komme ich ins Zentrum?"
+    ],
+    [
+     "tramwajem numer osiem",
+     "mit der Straßenbahn Nummer acht"
+    ],
+    [
+     "po drugiej stronie ulicy",
+     "auf der anderen Straßenseite"
+    ],
+    [
+     "Gdzie mogę kupić bilet?",
+     "Wo kann ich eine Fahrkarte kaufen?"
+    ],
+    [
+     "Musi pan skasować bilet.",
+     "Sie müssen die Fahrkarte entwerten."
+    ]
+   ],
+   "words": [
+    [
+     "dojechać",
+     "hinkommen (mit Fahrzeug)"
+    ],
+    [
+     "tramwaj",
+     "Straßenbahn"
+    ],
+    [
+     "autobus",
+     "Bus"
+    ],
+    [
+     "bilet",
+     "Fahrkarte"
+    ],
+    [
+     "automat",
+     "Automat"
+    ],
+    [
+     "skasować",
+     "entwerten"
+    ],
+    [
+     "pomoc",
+     "Hilfe"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Jak jeździsz do pracy?",
+     "qde": "Wie fährst du zur Arbeit?",
+     "a": "Jeżdżę do pracy tramwajem.",
+     "ade": "Ich fahre mit der Straßenbahn zur Arbeit."
+    },
+    {
+     "who": "Pani",
+     "q": "Gdzie jest przystanek?",
+     "qde": "Wo ist die Haltestelle?",
+     "a": "Przystanek jest po drugiej stronie ulicy.",
+     "ade": "Die Haltestelle ist auf der anderen Straßenseite."
+    }
+   ],
+   "grammar": {
+    "title": "Instrumental, jechać und jeździć",
+    "text": "Womit? steht ohne Präposition im Instrumental: tramwajem, autobusem, pociągiem, samochodem, rowerem. Zu Fuß: pieszo. jechać ist eine Fahrt jetzt oder einmal: Jadę do centrum. jeździć ist regelmäßig: Jeżdżę do pracy tramwajem (ich fahre immer mit der Straßenbahn). Genauso iść (jetzt) und chodzić (oft): idę, chodzę."
+   },
+   "tips": [
+    "skasować heißt entwerten, nicht kassieren.",
+    "po drugiej stronie heißt wörtlich „auf der zweiten Seite“, also gegenüber."
+   ]
+  },
+  {
+   "id": "c6",
+   "chapter": "rodzina",
+   "book": "Modul 7",
+   "title": "Na dworcu",
+   "de": "Fahrkarte kaufen, wohin?",
+   "lines": [
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "poproszę",
+       "bitte-ich"
+      ],
+      [
+       "bilet",
+       "Fahrkarte"
+      ],
+      [
+       "do",
+       "nach"
+      ],
+      [
+       "Krakowa",
+       "Krakau"
+      ],
+      [
+       "na",
+       "für"
+      ],
+      [
+       "jutro.",
+       "morgen."
+      ]
+     ],
+     "sense": "Guten Tag, eine Fahrkarte nach Krakau für morgen, bitte.",
+     "tip": "do + Genitiv: wohin?"
+    },
+    {
+     "who": "Kasjerka",
+     "t": [
+      [
+       "W",
+       "in"
+      ],
+      [
+       "jedną",
+       "eine"
+      ],
+      [
+       "stronę",
+       "Richtung"
+      ],
+      [
+       "czy",
+       "oder"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "obie",
+       "beide"
+      ],
+      [
+       "strony?",
+       "Richtungen?"
+      ]
+     ],
+     "sense": "Einfach oder hin und zurück?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "W",
+       "in"
+      ],
+      [
+       "obie",
+       "beide"
+      ],
+      [
+       "strony.",
+       "Richtungen."
+      ],
+      [
+       "Wracam",
+       "kehre-zurück-ich"
+      ],
+      [
+       "w",
+       "am"
+      ],
+      [
+       "niedzielę.",
+       "Sonntag."
+      ]
+     ],
+     "sense": "Hin und zurück. Ich komme am Sonntag zurück."
+    },
+    {
+     "who": "Kasjerka",
+     "t": [
+      [
+       "Pociąg",
+       "Zug"
+      ],
+      [
+       "odjeżdża",
+       "fährt-ab"
+      ],
+      [
+       "o",
+       "um"
+      ],
+      [
+       "siódmej",
+       "siebten"
+      ],
+      [
+       "dwadzieścia",
+       "zwanzig"
+      ],
+      [
+       "z",
+       "von"
+      ],
+      [
+       "peronu",
+       "Bahnsteig"
+      ],
+      [
+       "trzeciego.",
+       "dritten."
+      ]
+     ],
+     "sense": "Der Zug fährt um 7:20 von Bahnsteig drei ab."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Ile",
+       "wie-viel"
+      ],
+      [
+       "kosztuje",
+       "kostet"
+      ],
+      [
+       "bilet?",
+       "Fahrkarte?"
+      ]
+     ],
+     "sense": "Was kostet die Fahrkarte?"
+    },
+    {
+     "who": "Kasjerka",
+     "t": [
+      [
+       "Sto",
+       "hundert"
+      ],
+      [
+       "czterdzieści",
+       "vierzig"
+      ],
+      [
+       "złotych.",
+       "Złoty."
+      ],
+      [
+       "Płaci",
+       "zahlt"
+      ],
+      [
+       "pan",
+       "Sie"
+      ],
+      [
+       "kartą?",
+       "mit-Karte?"
+      ]
+     ],
+     "sense": "140 Złoty. Zahlen Sie mit Karte?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Tak,",
+       "ja,"
+      ],
+      [
+       "kartą.",
+       "mit-Karte."
+      ],
+      [
+       "Czy",
+       "ob"
+      ],
+      [
+       "to",
+       "das"
+      ],
+      [
+       "pociąg",
+       "Zug"
+      ],
+      [
+       "bezpośredni?",
+       "direkter?"
+      ]
+     ],
+     "sense": "Ja, mit Karte. Ist das ein direkter Zug?"
+    },
+    {
+     "who": "Kasjerka",
+     "t": [
+      [
+       "Tak,",
+       "ja,"
+      ],
+      [
+       "bez",
+       "ohne"
+      ],
+      [
+       "przesiadki.",
+       "Umsteigen."
+      ],
+      [
+       "Miłej",
+       "angenehmer"
+      ],
+      [
+       "podróży!",
+       "Reise!"
+      ]
+     ],
+     "sense": "Ja, ohne Umsteigen. Gute Reise!",
+     "tip": "Wünsche im Genitiv"
+    }
+   ],
+   "chunks": [
+    [
+     "bilet do Krakowa",
+     "eine Fahrkarte nach Krakau"
+    ],
+    [
+     "w obie strony",
+     "hin und zurück"
+    ],
+    [
+     "Pociąg odjeżdża o siódmej.",
+     "Der Zug fährt um sieben ab."
+    ],
+    [
+     "z peronu trzeciego",
+     "von Bahnsteig drei"
+    ],
+    [
+     "Miłej podróży!",
+     "Gute Reise!"
+    ]
+   ],
+   "words": [
+    [
+     "pociąg",
+     "Zug"
+    ],
+    [
+     "peron",
+     "Bahnsteig"
+    ],
+    [
+     "odjeżdżać",
+     "abfahren"
+    ],
+    [
+     "wracać",
+     "zurückkehren"
+    ],
+    [
+     "bezpośredni",
+     "direkt"
+    ],
+    [
+     "przesiadka",
+     "Umsteigen"
+    ],
+    [
+     "podróż",
+     "Reise"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Kasjerka",
+     "q": "Dokąd pan jedzie?",
+     "qde": "Wohin fahren Sie?",
+     "a": "Jadę do Krakowa.",
+     "ade": "Ich fahre nach Krakau."
+    },
+    {
+     "who": "Kasjerka",
+     "q": "W jedną stronę czy w obie strony?",
+     "qde": "Einfach oder hin und zurück?",
+     "a": "W obie strony, poproszę.",
+     "ade": "Hin und zurück, bitte."
+    }
+   ],
+   "grammar": {
+    "title": "do und z + Genitiv",
+    "text": "Wohin in eine Stadt oder ein Land? do + Genitiv: do Krakowa, do Warszawy, do Gdańska, do Polski, do Niemiec. Woher? z + Genitiv: z Berlina, z peronu trzeciego. Ans Meer, in die Berge: nad morze, w góry. Fahrplanzeiten sagt man mit Zahlen: o siódmej dwadzieścia (7:20)."
+   },
+   "tips": [
+    "Geld: dwa złote, trzy złote, vier złote, ab fünf złotych: sto czterdzieści złotych.",
+    "bezpośredni ≈ bes-posch-RED-ni."
+   ]
+  },
+  {
+   "id": "c7",
+   "chapter": "rodzina",
+   "book": "Modul 7",
+   "title": "Gdzie byłeś wczoraj?",
+   "de": "Die Vergangenheit",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Gdzie",
+       "wo"
+      ],
+      [
+       "byłeś",
+       "warst-du"
+      ],
+      [
+       "wczoraj?",
+       "gestern?"
+      ],
+      [
+       "Dzwoniłam",
+       "rief-an-ich"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "ciebie",
+       "dir"
+      ],
+      [
+       "trzy",
+       "drei"
+      ],
+      [
+       "razy!",
+       "Mal!"
+      ]
+     ],
+     "sense": "Wo warst du gestern? Ich habe dich dreimal angerufen!",
+     "tip": "dzwoniłam: Frau spricht"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Przepraszam,",
+       "Entschuldigung,"
+      ],
+      [
+       "byłem",
+       "war-ich"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "Krakowie.",
+       "Krakau."
+      ]
+     ],
+     "sense": "Entschuldigung, ich war in Krakau."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "W",
+       "in"
+      ],
+      [
+       "Krakowie?",
+       "Krakau?"
+      ],
+      [
+       "Co",
+       "was"
+      ],
+      [
+       "tam",
+       "dort"
+      ],
+      [
+       "robiłeś?",
+       "machtest-du?"
+      ]
+     ],
+     "sense": "In Krakau? Was hast du dort gemacht?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Byłem",
+       "war-ich"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "konferencji.",
+       "Konferenz."
+      ],
+      [
+       "Cały",
+       "ganzen"
+      ],
+      [
+       "dzień",
+       "Tag"
+      ],
+      [
+       "siedziałem",
+       "saß-ich"
+      ],
+      [
+       "na",
+       "in"
+      ],
+      [
+       "sali.",
+       "Saal."
+      ]
+     ],
+     "sense": "Ich war auf einer Konferenz. Ich saß den ganzen Tag im Saal."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "wieczorem?",
+       "abends?"
+      ],
+      [
+       "Byłeś",
+       "warst-du"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "rynku?",
+       "Markt?"
+      ]
+     ],
+     "sense": "Und am Abend? Warst du auf dem Marktplatz?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Tak,",
+       "ja,"
+      ],
+      [
+       "jadłem",
+       "aß-ich"
+      ],
+      [
+       "kolację",
+       "Abendessen"
+      ],
+      [
+       "z",
+       "mit"
+      ],
+      [
+       "kolegami.",
+       "Kollegen."
+      ],
+      [
+       "Telefon",
+       "Telefon"
+      ],
+      [
+       "był",
+       "war"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "hotelu.",
+       "Hotel."
+      ]
+     ],
+     "sense": "Ja, ich habe mit Kollegen zu Abend gegessen. Das Handy lag im Hotel."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Następnym",
+       "nächstes"
+      ],
+      [
+       "razem",
+       "Mal"
+      ],
+      [
+       "napisz",
+       "schreib"
+      ],
+      [
+       "SMS-a!",
+       "SMS!"
+      ]
+     ],
+     "sense": "Schreib nächstes Mal eine SMS!"
+    }
+   ],
+   "chunks": [
+    [
+     "Gdzie byłeś wczoraj?",
+     "Wo warst du gestern?"
+    ],
+    [
+     "Byłem w Krakowie.",
+     "Ich war in Krakau."
+    ],
+    [
+     "Co tam robiłeś?",
+     "Was hast du dort gemacht?"
+    ],
+    [
+     "cały dzień",
+     "den ganzen Tag"
+    ],
+    [
+     "następnym razem",
+     "nächstes Mal"
+    ]
+   ],
+   "words": [
+    [
+     "wczoraj",
+     "gestern"
+    ],
+    [
+     "konferencja",
+     "Konferenz"
+    ],
+    [
+     "sala",
+     "Saal"
+    ],
+    [
+     "siedzieć",
+     "sitzen"
+    ],
+    [
+     "hotel",
+     "Hotel"
+    ],
+    [
+     "raz",
+     "Mal"
+    ],
+    [
+     "napisać",
+     "schreiben (vollendet)"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Gdzie byłeś wczoraj?",
+     "qde": "Wo warst du gestern?",
+     "a": "Wczoraj byłem w pracy.",
+     "ade": "Gestern war ich auf der Arbeit."
+    },
+    {
+     "who": "Ola",
+     "q": "Co robiłeś wieczorem?",
+     "qde": "Was hast du am Abend gemacht?",
+     "a": "Wieczorem czytałem książkę.",
+     "ade": "Am Abend habe ich ein Buch gelesen."
+    }
+   ],
+   "grammar": {
+    "title": "Die Vergangenheit",
+    "text": "Man nimmt den Infinitiv ohne -ć und hängt -ł- mit Endung an. Mann: byłem, byłeś, był. Frau: byłam, byłaś, była. Es: było. Plural: byliśmy (Männer oder gemischt), byłyśmy (nur Frauen), byli, były. Genauso: robić → robiłem, czytać → czytałem, dzwonić → dzwoniłam. jeść ist unregelmäßig: jadłem, jadłam."
+   },
+   "tips": [
+    "Als Frau sagt man: byłam, robiłam, jadłam.",
+    "Bei byliśmy liegt die Betonung auf -li-: by-LI-śmy."
+   ]
+  },
+  {
+   "id": "c8",
+   "chapter": "rodzina",
+   "book": "Modul 7",
+   "title": "Mój urlop",
+   "de": "Vom Urlaub erzählen: Aspekt",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Jak",
+       "wie"
+      ],
+      [
+       "było",
+       "war-es"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "urlopie?",
+       "Urlaub?"
+      ]
+     ],
+     "sense": "Wie war der Urlaub?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Wspaniale!",
+       "großartig!"
+      ],
+      [
+       "Pojechałem",
+       "fuhr-ich"
+      ],
+      [
+       "z",
+       "mit"
+      ],
+      [
+       "bratem",
+       "Bruder"
+      ],
+      [
+       "do",
+       "nach"
+      ],
+      [
+       "Zakopanego.",
+       "Zakopane."
+      ]
+     ],
+     "sense": "Großartig! Ich bin mit meinem Bruder nach Zakopane gefahren."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Chodziliście",
+       "gingt-ihr"
+      ],
+      [
+       "po",
+       "durch"
+      ],
+      [
+       "górach?",
+       "Bergen?"
+      ]
+     ],
+     "sense": "Seid ihr in den Bergen gewandert?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Tak,",
+       "ja,"
+      ],
+      [
+       "codziennie",
+       "täglich"
+      ],
+      [
+       "chodziliśmy",
+       "gingen-wir"
+      ],
+      [
+       "po",
+       "durch"
+      ],
+      [
+       "górach,",
+       "Bergen,"
+      ],
+      [
+       "a",
+       "und"
+      ],
+      [
+       "w",
+       "am"
+      ],
+      [
+       "czwartek",
+       "Donnerstag"
+      ],
+      [
+       "weszliśmy",
+       "stiegen-hinauf-wir"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "Giewont.",
+       "Giewont."
+      ]
+     ],
+     "sense": "Ja, wir sind jeden Tag gewandert, und am Donnerstag sind wir auf den Giewont gestiegen.",
+     "tip": "chodziliśmy: oft · weszliśmy: einmal, geschafft"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Zrobiłeś",
+       "machtest-du"
+      ],
+      [
+       "dużo",
+       "viel"
+      ],
+      [
+       "zdjęć?",
+       "Fotos?"
+      ]
+     ],
+     "sense": "Hast du viele Fotos gemacht?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Ponad",
+       "über"
+      ],
+      [
+       "dwieście!",
+       "zweihundert!"
+      ],
+      [
+       "Ale",
+       "aber"
+      ],
+      [
+       "wszystkie",
+       "alle"
+      ],
+      [
+       "są",
+       "sind"
+      ],
+      [
+       "podobne:",
+       "ähnlich:"
+      ],
+      [
+       "góry,",
+       "Berge,"
+      ],
+      [
+       "góry,",
+       "Berge,"
+      ],
+      [
+       "góry.",
+       "Berge."
+      ]
+     ],
+     "sense": "Über zweihundert! Aber alle sind ähnlich: Berge, Berge, Berge."
+    }
+   ],
+   "chunks": [
+    [
+     "Jak było na urlopie?",
+     "Wie war der Urlaub?"
+    ],
+    [
+     "Pojechałem do Zakopanego.",
+     "Ich bin nach Zakopane gefahren."
+    ],
+    [
+     "Chodziliśmy po górach.",
+     "Wir sind in den Bergen gewandert."
+    ],
+    [
+     "Weszliśmy na szczyt.",
+     "Wir sind auf den Gipfel gestiegen."
+    ],
+    [
+     "Zrobiłem dużo zdjęć.",
+     "Ich habe viele Fotos gemacht."
+    ]
+   ],
+   "words": [
+    [
+     "urlop",
+     "Urlaub"
+    ],
+    [
+     "wspaniale",
+     "großartig"
+    ],
+    [
+     "chodzić po górach",
+     "in den Bergen wandern"
+    ],
+    [
+     "codziennie",
+     "täglich"
+    ],
+    [
+     "wejść",
+     "hinaufsteigen, hineingehen"
+    ],
+    [
+     "podobny",
+     "ähnlich"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Jak było na urlopie?",
+     "qde": "Wie war der Urlaub?",
+     "a": "Było wspaniale!",
+     "ade": "Es war großartig!"
+    },
+    {
+     "who": "Ola",
+     "q": "Dokąd pojechałeś?",
+     "qde": "Wohin bist du gefahren?",
+     "a": "Pojechałem do Zakopanego.",
+     "ade": "Ich bin nach Zakopane gefahren."
+    }
+   ],
+   "grammar": {
+    "title": "Aspekt in der Vergangenheit",
+    "text": "Unvollendet (robić, chodzić) beschreibt, was dauerte oder sich wiederholte: Codziennie chodziliśmy po górach. Vollendet (zrobić, wejść, pojechać) beschreibt ein Ergebnis: Weszliśmy na Giewont. Zrobiłem dużo zdjęć. Wer nach dem Ergebnis fragt, nimmt vollendet: Zrobiłeś zdjęcia? Wer fragt, womit jemand beschäftigt war, nimmt unvollendet: Co robiłeś?"
+   },
+   "tips": [
+    "Zakopane ist ein Adjektiv: do Zakopanego, w Zakopanem.",
+    "po + Lokativ heißt hier „herum, durch“: po górach, po mieście."
+   ]
+  },
+  {
+   "id": "c9",
+   "chapter": "rodzina",
+   "book": "Modul 8",
+   "title": "Jaka będzie pogoda?",
+   "de": "Wetter und Temperatur",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Słyszałeś",
+       "hörtest-du"
+      ],
+      [
+       "prognozę",
+       "Vorhersage"
+      ],
+      [
+       "pogody",
+       "Wetters"
+      ],
+      [
+       "na",
+       "für"
+      ],
+      [
+       "jutro?",
+       "morgen?"
+      ]
+     ],
+     "sense": "Hast du die Wettervorhersage für morgen gehört?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Tak.",
+       "ja."
+      ],
+      [
+       "Rano",
+       "morgens"
+      ],
+      [
+       "będzie",
+       "wird-sein"
+      ],
+      [
+       "pochmurno,",
+       "bewölkt,"
+      ],
+      [
+       "a",
+       "und"
+      ],
+      [
+       "po",
+       "nach"
+      ],
+      [
+       "południu",
+       "Mittag"
+      ],
+      [
+       "będzie",
+       "wird"
+      ],
+      [
+       "padać",
+       "fallen"
+      ],
+      [
+       "deszcz.",
+       "Regen."
+      ]
+     ],
+     "sense": "Ja. Morgens wird es bewölkt, und am Nachmittag regnet es."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Jaka",
+       "welche"
+      ],
+      [
+       "będzie",
+       "wird-sein"
+      ],
+      [
+       "temperatura?",
+       "Temperatur?"
+      ]
+     ],
+     "sense": "Wie warm wird es?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Tylko",
+       "nur"
+      ],
+      [
+       "pięć",
+       "fünf"
+      ],
+      [
+       "stopni.",
+       "Grad."
+      ],
+      [
+       "I",
+       "und"
+      ],
+      [
+       "będzie",
+       "wird"
+      ],
+      [
+       "wiać",
+       "wehen"
+      ],
+      [
+       "silny",
+       "starker"
+      ],
+      [
+       "wiatr.",
+       "Wind."
+      ]
+     ],
+     "sense": "Nur fünf Grad. Und es weht ein starker Wind."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "To",
+       "dann"
+      ],
+      [
+       "weź",
+       "nimm"
+      ],
+      [
+       "parasol",
+       "Regenschirm"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "ciepłą",
+       "warme"
+      ],
+      [
+       "kurtkę!",
+       "Jacke!"
+      ]
+     ],
+     "sense": "Dann nimm einen Regenschirm und eine warme Jacke mit!"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Nie",
+       "nicht"
+      ],
+      [
+       "mam",
+       "habe-ich"
+      ],
+      [
+       "ciepłej",
+       "warmer"
+      ],
+      [
+       "kurtki.",
+       "Jacke."
+      ],
+      [
+       "Muszę",
+       "muss-ich"
+      ],
+      [
+       "kupić",
+       "kaufen"
+      ],
+      [
+       "nową.",
+       "neue."
+      ]
+     ],
+     "sense": "Ich habe keine warme Jacke. Ich muss eine neue kaufen.",
+     "tip": "nie mam + Genitiv"
+    }
+   ],
+   "chunks": [
+    [
+     "prognoza pogody",
+     "Wettervorhersage"
+    ],
+    [
+     "Będzie pochmurno.",
+     "Es wird bewölkt."
+    ],
+    [
+     "Będzie padać deszcz.",
+     "Es wird regnen."
+    ],
+    [
+     "pięć stopni",
+     "fünf Grad"
+    ],
+    [
+     "Weź parasol!",
+     "Nimm einen Regenschirm mit!"
+    ]
+   ],
+   "words": [
+    [
+     "pogoda",
+     "Wetter"
+    ],
+    [
+     "pochmurno",
+     "bewölkt"
+    ],
+    [
+     "deszcz",
+     "Regen"
+    ],
+    [
+     "padać",
+     "fallen; regnen"
+    ],
+    [
+     "stopień",
+     "Grad"
+    ],
+    [
+     "wiatr",
+     "Wind"
+    ],
+    [
+     "parasol",
+     "Regenschirm"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Jaka będzie jutro pogoda?",
+     "qde": "Wie wird morgen das Wetter?",
+     "a": "Jutro będzie padać deszcz.",
+     "ade": "Morgen wird es regnen."
+    },
+    {
+     "who": "Ola",
+     "q": "Jaka jest dzisiaj temperatura?",
+     "qde": "Wie warm ist es heute?",
+     "a": "Dzisiaj jest pięć stopni.",
+     "ade": "Heute sind es fünf Grad."
+    }
+   ],
+   "grammar": {
+    "title": "Wetter: es ist, es wird",
+    "text": "Beim Wetter steht oft ein Adverb auf -o: jest zimno (kalt), ciepło (warm), pochmurno (bewölkt), słonecznie (sonnig). Zukunft: będzie zimno. Vergangenheit: było zimno. Regen und Schnee: pada deszcz (es regnet), pada śnieg (es schneit). Temperatur: jeden stopień, dwa stopnie, pięć stopni (ab 5 Genitiv Plural)."
+   },
+   "tips": [
+    "Minusgrade: minus pięć stopni.",
+    "weź ist der Imperativ von wziąć (nehmen): Weź parasol!"
+   ]
+  },
+  {
+   "id": "c10",
+   "chapter": "rodzina",
+   "book": "Modul 8",
+   "title": "Kupuję kurtkę",
+   "de": "Kleidung, Größe, Steigerung",
+   "lines": [
+    {
+     "who": "Sprzedawczyni",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "czym",
+       "was"
+      ],
+      [
+       "mogę",
+       "kann-ich"
+      ],
+      [
+       "pomóc?",
+       "helfen?"
+      ]
+     ],
+     "sense": "Guten Tag, womit kann ich helfen?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Szukam",
+       "suche-ich"
+      ],
+      [
+       "ciepłej",
+       "warmer"
+      ],
+      [
+       "kurtki",
+       "Jacke"
+      ],
+      [
+       "na",
+       "für"
+      ],
+      [
+       "zimę.",
+       "Winter."
+      ]
+     ],
+     "sense": "Ich suche eine warme Winterjacke.",
+     "tip": "szukać + Genitiv"
+    },
+    {
+     "who": "Sprzedawczyni",
+     "t": [
+      [
+       "Jaki",
+       "welche"
+      ],
+      [
+       "rozmiar",
+       "Größe"
+      ],
+      [
+       "pan",
+       "Sie"
+      ],
+      [
+       "nosi?",
+       "trägt?"
+      ]
+     ],
+     "sense": "Welche Größe tragen Sie?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Czterdzieści",
+       "vierzig"
+      ],
+      [
+       "osiem.",
+       "acht."
+      ],
+      [
+       "Czy",
+       "ob"
+      ],
+      [
+       "macie",
+       "habt-ihr"
+      ],
+      [
+       "tę",
+       "diese"
+      ],
+      [
+       "kurtkę",
+       "Jacke"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "kolorze",
+       "Farbe"
+      ],
+      [
+       "granatowym?",
+       "dunkelblauer?"
+      ]
+     ],
+     "sense": "Achtundvierzig. Haben Sie diese Jacke in Dunkelblau?"
+    },
+    {
+     "who": "Sprzedawczyni",
+     "t": [
+      [
+       "Tak,",
+       "ja,"
+      ],
+      [
+       "proszę.",
+       "bitte."
+      ],
+      [
+       "Przymierzalnia",
+       "Umkleidekabine"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "tam.",
+       "dort."
+      ]
+     ],
+     "sense": "Ja, bitte. Die Umkleidekabine ist dort."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Jest",
+       "ist"
+      ],
+      [
+       "trochę",
+       "etwas"
+      ],
+      [
+       "za",
+       "zu"
+      ],
+      [
+       "mała.",
+       "klein."
+      ],
+      [
+       "Ma",
+       "hat"
+      ],
+      [
+       "pani",
+       "Sie"
+      ],
+      [
+       "większą?",
+       "größere?"
+      ]
+     ],
+     "sense": "Sie ist etwas zu klein. Haben Sie eine größere?"
+    },
+    {
+     "who": "Sprzedawczyni",
+     "t": [
+      [
+       "Proszę,",
+       "bitte,"
+      ],
+      [
+       "pięćdziesiąt.",
+       "fünfzig."
+      ],
+      [
+       "Ta",
+       "diese"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "tańsza,",
+       "billiger,"
+      ],
+      [
+       "bo",
+       "weil"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "promocji.",
+       "Aktion."
+      ]
+     ],
+     "sense": "Bitte, Größe fünfzig. Diese ist billiger, weil sie im Angebot ist."
+    }
+   ],
+   "chunks": [
+    [
+     "W czym mogę pomóc?",
+     "Womit kann ich helfen?"
+    ],
+    [
+     "Szukam ciepłej kurtki.",
+     "Ich suche eine warme Jacke."
+    ],
+    [
+     "Jaki rozmiar pan nosi?",
+     "Welche Größe tragen Sie?"
+    ],
+    [
+     "Jest za mała.",
+     "Sie ist zu klein."
+    ],
+    [
+     "na promocji",
+     "im Angebot"
+    ]
+   ],
+   "words": [
+    [
+     "kurtka",
+     "Jacke"
+    ],
+    [
+     "zima",
+     "Winter"
+    ],
+    [
+     "rozmiar",
+     "Größe"
+    ],
+    [
+     "nosić",
+     "tragen"
+    ],
+    [
+     "kolor",
+     "Farbe"
+    ],
+    [
+     "granatowy",
+     "dunkelblau"
+    ],
+    [
+     "przymierzalnia",
+     "Umkleidekabine"
+    ],
+    [
+     "tańszy",
+     "billiger"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Sprzedawczyni",
+     "q": "W czym mogę pomóc?",
+     "qde": "Womit kann ich helfen?",
+     "a": "Szukam ciepłej kurtki.",
+     "ade": "Ich suche eine warme Jacke."
+    },
+    {
+     "who": "Sprzedawczyni",
+     "q": "Jak leży kurtka?",
+     "qde": "Wie sitzt die Jacke?",
+     "a": "Jest trochę za mała.",
+     "ade": "Sie ist etwas zu klein."
+    }
+   ],
+   "grammar": {
+    "title": "Steigerung: größer, billiger",
+    "text": "Mit -szy oder -ejszy: tani → tańszy (billiger), ładny → ładniejszy, ciepły → cieplejszy. Unregelmäßig: duży → większy, mały → mniejszy, dobry → lepszy, zły → gorszy. Am meisten: naj- davor: najtańszy, największy. Zu klein: za mały, za mała. tę ist der Akkusativ von ta: Biorę tę kurtkę."
+   },
+   "tips": [
+    "In Polen gelten dieselben Kleidergrößen wie in Deutschland.",
+    "Biorę ją! heißt: Ich nehme sie!"
+   ]
+  },
+  {
+   "id": "c11",
+   "chapter": "rodzina",
+   "book": "Modul 8",
+   "title": "Boli mnie głowa",
+   "de": "Krank sein: was tut weh?",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Co",
+       "was"
+      ],
+      [
+       "ci",
+       "dir"
+      ],
+      [
+       "jest?",
+       "ist?"
+      ],
+      [
+       "Źle",
+       "schlecht"
+      ],
+      [
+       "wyglądasz.",
+       "siehst-aus-du."
+      ]
+     ],
+     "sense": "Was hast du? Du siehst schlecht aus."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Boli",
+       "tut-weh"
+      ],
+      [
+       "mnie",
+       "mich"
+      ],
+      [
+       "głowa",
+       "Kopf"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "gardło.",
+       "Hals."
+      ],
+      [
+       "Chyba",
+       "wohl"
+      ],
+      [
+       "jestem",
+       "bin-ich"
+      ],
+      [
+       "chory.",
+       "krank."
+      ]
+     ],
+     "sense": "Mir tun Kopf und Hals weh. Ich bin wohl krank."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Masz",
+       "hast-du"
+      ],
+      [
+       "gorączkę?",
+       "Fieber?"
+      ]
+     ],
+     "sense": "Hast du Fieber?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Trzydzieści",
+       "dreißig"
+      ],
+      [
+       "osiem",
+       "acht"
+      ],
+      [
+       "stopni.",
+       "Grad."
+      ],
+      [
+       "Bolą",
+       "tun-weh"
+      ],
+      [
+       "mnie",
+       "mich"
+      ],
+      [
+       "też",
+       "auch"
+      ],
+      [
+       "plecy.",
+       "Rücken."
+      ]
+     ],
+     "sense": "38 Grad. Auch mein Rücken tut weh.",
+     "tip": "plecy ist Plural, darum bolą"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Musisz",
+       "musst-du"
+      ],
+      [
+       "iść",
+       "gehen"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "lekarza.",
+       "Arzt."
+      ],
+      [
+       "Zadzwoń",
+       "ruf-an"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "przychodni!",
+       "Praxis!"
+      ]
+     ],
+     "sense": "Du musst zum Arzt. Ruf in der Praxis an!"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Masz",
+       "hast-du"
+      ],
+      [
+       "rację.",
+       "Recht."
+      ],
+      [
+       "A",
+       "und"
+      ],
+      [
+       "teraz",
+       "jetzt"
+      ],
+      [
+       "idę",
+       "gehe-ich"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "łóżka.",
+       "Bett."
+      ]
+     ],
+     "sense": "Du hast recht. Und jetzt gehe ich ins Bett."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Pij",
+       "trink"
+      ],
+      [
+       "dużo",
+       "viel"
+      ],
+      [
+       "herbaty",
+       "Tee"
+      ],
+      [
+       "z",
+       "mit"
+      ],
+      [
+       "cytryną",
+       "Zitrone"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "miodem.",
+       "Honig."
+      ]
+     ],
+     "sense": "Trink viel Tee mit Zitrone und Honig."
+    }
+   ],
+   "chunks": [
+    [
+     "Co ci jest?",
+     "Was hast du?"
+    ],
+    [
+     "Boli mnie głowa.",
+     "Mir tut der Kopf weh."
+    ],
+    [
+     "Bolą mnie plecy.",
+     "Mir tut der Rücken weh."
+    ],
+    [
+     "Jestem chory.",
+     "Ich bin krank."
+    ],
+    [
+     "Musisz iść do lekarza.",
+     "Du musst zum Arzt."
+    ]
+   ],
+   "words": [
+    [
+     "głowa",
+     "Kopf"
+    ],
+    [
+     "gardło",
+     "Hals, Rachen"
+    ],
+    [
+     "plecy",
+     "Rücken"
+    ],
+    [
+     "chory",
+     "krank"
+    ],
+    [
+     "gorączka",
+     "Fieber"
+    ],
+    [
+     "boleć",
+     "wehtun"
+    ],
+    [
+     "cytryna",
+     "Zitrone"
+    ],
+    [
+     "miód",
+     "Honig"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Co cię boli?",
+     "qde": "Was tut dir weh?",
+     "a": "Boli mnie głowa.",
+     "ade": "Mir tut der Kopf weh."
+    },
+    {
+     "who": "Ola",
+     "q": "Masz gorączkę?",
+     "qde": "Hast du Fieber?",
+     "a": "Tak, mam trzydzieści osiem stopni.",
+     "ade": "Ja, ich habe 38 Grad."
+    }
+   ],
+   "grammar": {
+    "title": "boli mnie: mir tut weh",
+    "text": "Was wehtut, ist das Subjekt, die Person steht im Akkusativ: Boli mnie głowa (wörtlich: mich schmerzt der Kopf). Mehrere Dinge oder Pluralwörter: Bolą mnie nogi, bolą mnie plecy. Andere Personen: boli cię (dich), boli go (ihn), boli ją (sie). Fragen: Co cię boli? Co ci jest?"
+   },
+   "tips": [
+    "Körperteile: głowa, gardło, brzuch (Bauch), ząb (Zahn), noga (Bein), ręka (Hand, Arm).",
+    "pij ist der Imperativ von pić: Pij dużo wody!"
+   ]
+  },
+  {
+   "id": "c12",
+   "chapter": "rodzina",
+   "book": "Modul 8",
+   "title": "U specjalisty",
+   "de": "Beim Facharzt: höfliche Bitten",
+   "lines": [
+    {
+     "who": "Lekarz",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "proszę",
+       "bitte"
+      ],
+      [
+       "usiąść.",
+       "hinsetzen."
+      ],
+      [
+       "Co",
+       "was"
+      ],
+      [
+       "panu",
+       "Ihnen"
+      ],
+      [
+       "dolega?",
+       "fehlt?"
+      ]
+     ],
+     "sense": "Guten Tag, setzen Sie sich bitte. Was fehlt Ihnen?",
+     "tip": "panu: Dativ von pan"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Od",
+       "seit"
+      ],
+      [
+       "tygodnia",
+       "Woche"
+      ],
+      [
+       "boli",
+       "tut-weh"
+      ],
+      [
+       "mnie",
+       "mich"
+      ],
+      [
+       "ucho",
+       "Ohr"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "źle",
+       "schlecht"
+      ],
+      [
+       "słyszę.",
+       "höre-ich."
+      ]
+     ],
+     "sense": "Seit einer Woche tut mir das Ohr weh und ich höre schlecht."
+    },
+    {
+     "who": "Lekarz",
+     "t": [
+      [
+       "Proszę",
+       "bitte"
+      ],
+      [
+       "pokazać.",
+       "zeigen."
+      ],
+      [
+       "Mhm,",
+       "mhm,"
+      ],
+      [
+       "to",
+       "das"
+      ],
+      [
+       "zapalenie",
+       "Entzündung"
+      ],
+      [
+       "ucha.",
+       "Ohrs."
+      ]
+     ],
+     "sense": "Zeigen Sie bitte. Mhm, das ist eine Ohrenentzündung."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Czy",
+       "ob"
+      ],
+      [
+       "to",
+       "das"
+      ],
+      [
+       "coś",
+       "etwas"
+      ],
+      [
+       "poważnego?",
+       "Ernstes?"
+      ]
+     ],
+     "sense": "Ist das etwas Ernstes?"
+    },
+    {
+     "who": "Lekarz",
+     "t": [
+      [
+       "Nie,",
+       "nein,"
+      ],
+      [
+       "ale",
+       "aber"
+      ],
+      [
+       "trzeba",
+       "man-muss"
+      ],
+      [
+       "brać",
+       "nehmen"
+      ],
+      [
+       "antybiotyk",
+       "Antibiotikum"
+      ],
+      [
+       "przez",
+       "während"
+      ],
+      [
+       "siedem",
+       "sieben"
+      ],
+      [
+       "dni.",
+       "Tage."
+      ]
+     ],
+     "sense": "Nein, aber Sie müssen sieben Tage lang ein Antibiotikum nehmen.",
+     "tip": "przez = während, lang"
+    },
+    {
+     "who": "Lekarz",
+     "t": [
+      [
+       "Tu",
+       "hier"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "recepta.",
+       "Rezept."
+      ],
+      [
+       "Proszę",
+       "bitte"
+      ],
+      [
+       "przyjść",
+       "kommen"
+      ],
+      [
+       "na",
+       "zu"
+      ],
+      [
+       "kontrolę",
+       "Kontrolle"
+      ],
+      [
+       "za",
+       "in"
+      ],
+      [
+       "tydzień.",
+       "Woche."
+      ]
+     ],
+     "sense": "Hier ist das Rezept. Kommen Sie bitte in einer Woche zur Kontrolle."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Dobrze.",
+       "gut."
+      ],
+      [
+       "Czy",
+       "ob"
+      ],
+      [
+       "potrzebuję",
+       "brauche-ich"
+      ],
+      [
+       "zwolnienia?",
+       "Krankschreibung?"
+      ]
+     ],
+     "sense": "Gut. Brauche ich eine Krankschreibung?",
+     "tip": "potrzebować + Genitiv"
+    }
+   ],
+   "chunks": [
+    [
+     "Co panu dolega?",
+     "Was fehlt Ihnen?"
+    ],
+    [
+     "Źle słyszę.",
+     "Ich höre schlecht."
+    ],
+    [
+     "Czy to coś poważnego?",
+     "Ist das etwas Ernstes?"
+    ],
+    [
+     "Trzeba brać antybiotyk.",
+     "Man muss ein Antibiotikum nehmen."
+    ],
+    [
+     "Proszę przyjść za tydzień.",
+     "Kommen Sie bitte in einer Woche."
+    ]
+   ],
+   "words": [
+    [
+     "specjalista",
+     "Facharzt"
+    ],
+    [
+     "ucho",
+     "Ohr"
+    ],
+    [
+     "słyszeć",
+     "hören"
+    ],
+    [
+     "zapalenie",
+     "Entzündung"
+    ],
+    [
+     "poważny",
+     "ernst"
+    ],
+    [
+     "recepta",
+     "Rezept"
+    ],
+    [
+     "kontrola",
+     "Kontrolle"
+    ],
+    [
+     "zwolnienie",
+     "Krankschreibung"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Lekarz",
+     "q": "Co panu dolega?",
+     "qde": "Was fehlt Ihnen?",
+     "a": "Boli mnie ucho.",
+     "ade": "Mir tut das Ohr weh."
+    },
+    {
+     "who": "Lekarz",
+     "q": "Od kiedy pana boli?",
+     "qde": "Seit wann tut es Ihnen weh?",
+     "a": "Od tygodnia.",
+     "ade": "Seit einer Woche."
+    }
+   ],
+   "grammar": {
+    "title": "Höfliche Bitten: proszę + Infinitiv, trzeba",
+    "text": "Ärzte und Ämter bitten höflich mit proszę + Infinitiv: Proszę usiąść (setzen Sie sich bitte), proszę pokazać, proszę przyjść. trzeba + Infinitiv heißt „man muss“: Trzeba brać lekarstwa. Zeitdauer: przez + Akkusativ: przez siedem dni (sieben Tage lang). In einer Woche: za tydzień. Seit: od + Genitiv: od tygodnia."
+   },
+   "tips": [
+    "Zu einer Ärztin oder Patientin: Co pani dolega?",
+    "Die Krankschreibung nennt man oft L4 (el-cztery)."
+   ]
+  },
+  {
+   "id": "c13",
+   "chapter": "rodzina",
+   "book": "Modul 9",
+   "title": "Ogłoszenie o pracę",
+   "de": "Stellenanzeigen lesen",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Zobacz,",
+       "schau,"
+      ],
+      [
+       "tu",
+       "hier"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "ciekawe",
+       "interessante"
+      ],
+      [
+       "ogłoszenie",
+       "Anzeige"
+      ],
+      [
+       "o",
+       "über"
+      ],
+      [
+       "pracę.",
+       "Arbeit."
+      ]
+     ],
+     "sense": "Schau, hier ist eine interessante Stellenanzeige."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Kogo",
+       "wen"
+      ],
+      [
+       "szukają?",
+       "suchen-sie?"
+      ]
+     ],
+     "sense": "Wen suchen sie?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Firma",
+       "Firma"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "Gdyni",
+       "Gdingen"
+      ],
+      [
+       "szuka",
+       "sucht"
+      ],
+      [
+       "inżyniera",
+       "Ingenieur"
+      ],
+      [
+       "z",
+       "mit"
+      ],
+      [
+       "doświadczeniem.",
+       "Erfahrung."
+      ]
+     ],
+     "sense": "Eine Firma in Gdynia sucht einen Ingenieur mit Erfahrung.",
+     "tip": "szukać + Genitiv"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Jakie",
+       "welche"
+      ],
+      [
+       "są",
+       "sind"
+      ],
+      [
+       "wymagania?",
+       "Anforderungen?"
+      ]
+     ],
+     "sense": "Was sind die Anforderungen?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Trzy",
+       "drei"
+      ],
+      [
+       "lata",
+       "Jahre"
+      ],
+      [
+       "doświadczenia,",
+       "Erfahrung,"
+      ],
+      [
+       "prawo",
+       "Recht"
+      ],
+      [
+       "jazdy",
+       "Fahrens"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "znajomość",
+       "Kenntnis"
+      ],
+      [
+       "języka",
+       "Sprache"
+      ],
+      [
+       "polskiego.",
+       "polnischen."
+      ]
+     ],
+     "sense": "Drei Jahre Erfahrung, Führerschein und Polnischkenntnisse."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Polskiego?",
+       "Polnisch?"
+      ],
+      [
+       "To",
+       "das"
+      ],
+      [
+       "dla",
+       "für"
+      ],
+      [
+       "mnie",
+       "mich"
+      ],
+      [
+       "motywacja!",
+       "Motivation!"
+      ]
+     ],
+     "sense": "Polnisch? Das ist eine Motivation für mich!"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Wyślij",
+       "schick"
+      ],
+      [
+       "CV",
+       "Lebenslauf"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "list",
+       "Brief"
+      ],
+      [
+       "motywacyjny",
+       "motivierenden"
+      ],
+      [
+       "do",
+       "bis"
+      ],
+      [
+       "końca",
+       "Ende"
+      ],
+      [
+       "miesiąca.",
+       "Monats."
+      ]
+     ],
+     "sense": "Schick deinen Lebenslauf und ein Anschreiben bis Ende des Monats."
+    }
+   ],
+   "chunks": [
+    [
+     "ogłoszenie o pracę",
+     "Stellenanzeige"
+    ],
+    [
+     "Firma szuka inżyniera.",
+     "Die Firma sucht einen Ingenieur."
+    ],
+    [
+     "z doświadczeniem",
+     "mit Erfahrung"
+    ],
+    [
+     "Jakie są wymagania?",
+     "Was sind die Anforderungen?"
+    ],
+    [
+     "do końca miesiąca",
+     "bis Ende des Monats"
+    ]
+   ],
+   "words": [
+    [
+     "ogłoszenie",
+     "Anzeige"
+    ],
+    [
+     "doświadczenie",
+     "Erfahrung"
+    ],
+    [
+     "wymagania",
+     "Anforderungen"
+    ],
+    [
+     "prawo jazdy",
+     "Führerschein"
+    ],
+    [
+     "znajomość",
+     "Kenntnis"
+    ],
+    [
+     "wysłać",
+     "schicken"
+    ],
+    [
+     "list motywacyjny",
+     "Anschreiben"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Jakiej pracy szukasz?",
+     "qde": "Was für eine Arbeit suchst du?",
+     "a": "Szukam pracy jako inżynier.",
+     "ade": "Ich suche Arbeit als Ingenieur."
+    },
+    {
+     "who": "Ola",
+     "q": "Masz prawo jazdy?",
+     "qde": "Hast du einen Führerschein?",
+     "a": "Tak, mam prawo jazdy.",
+     "ade": "Ja, ich habe einen Führerschein."
+    }
+   ],
+   "grammar": {
+    "title": "Genitiv nach szukać und bei zwei Nomen",
+    "text": "szukać (suchen) verlangt den Genitiv: szukam pracy, szukają inżyniera. Nach Mengen steht der Genitiv: dużo pracy, trzy lata doświadczenia. Folgen zwei Nomen aufeinander, steht das zweite im Genitiv wie unser „des“: prawo jazdy (Recht des Fahrens), znajomość języka (Kenntnis der Sprache), koniec miesiąca."
+   },
+   "tips": [
+    "jako heißt „als“: pracuję jako inżynier (danach Nominativ).",
+    "CV spricht man auf Polnisch „si-wi“."
+   ]
+  },
+  {
+   "id": "c14",
+   "chapter": "rodzina",
+   "book": "Modul 9",
+   "title": "Co umiesz?",
+   "de": "Fähigkeiten: umieć, znać, wiedzieć",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Co",
+       "was"
+      ],
+      [
+       "umiesz",
+       "kannst-du"
+      ],
+      [
+       "robić",
+       "machen"
+      ],
+      [
+       "oprócz",
+       "außer"
+      ],
+      [
+       "pracy",
+       "Arbeit"
+      ],
+      [
+       "inżyniera?",
+       "Ingenieurs?"
+      ]
+     ],
+     "sense": "Was kannst du außer deiner Arbeit als Ingenieur?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Umiem",
+       "kann-ich"
+      ],
+      [
+       "dobrze",
+       "gut"
+      ],
+      [
+       "gotować",
+       "kochen"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "trochę",
+       "etwas"
+      ],
+      [
+       "grać",
+       "spielen"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "gitarze.",
+       "Gitarre."
+      ]
+     ],
+     "sense": "Ich kann gut kochen und ein bisschen Gitarre spielen.",
+     "tip": "grać na + Lokativ: Instrument"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "jakie",
+       "welche"
+      ],
+      [
+       "języki",
+       "Sprachen"
+      ],
+      [
+       "znasz?",
+       "kennst-du?"
+      ]
+     ],
+     "sense": "Und welche Sprachen sprichst du?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Znam",
+       "kenne-ich"
+      ],
+      [
+       "niemiecki",
+       "Deutsch"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "angielski.",
+       "Englisch."
+      ],
+      [
+       "A",
+       "und"
+      ],
+      [
+       "polski",
+       "Polnisch"
+      ],
+      [
+       "znam",
+       "kenne-ich"
+      ],
+      [
+       "coraz",
+       "immer"
+      ],
+      [
+       "lepiej!",
+       "besser!"
+      ]
+     ],
+     "sense": "Ich spreche Deutsch und Englisch. Und Polnisch immer besser!"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Wiesz,",
+       "weißt-du,"
+      ],
+      [
+       "że",
+       "dass"
+      ],
+      [
+       "nasza",
+       "unsere"
+      ],
+      [
+       "szkoła",
+       "Schule"
+      ],
+      [
+       "szuka",
+       "sucht"
+      ],
+      [
+       "kogoś",
+       "jemanden"
+      ],
+      [
+       "do",
+       "für"
+      ],
+      [
+       "kursu",
+       "Kurs"
+      ],
+      [
+       "gotowania?",
+       "Kochens?"
+      ]
+     ],
+     "sense": "Weißt du, dass unsere Schule jemanden für einen Kochkurs sucht?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Nie",
+       "nicht"
+      ],
+      [
+       "wiedziałem!",
+       "wusste-ich!"
+      ],
+      [
+       "Potrafię",
+       "vermag-ich"
+      ],
+      [
+       "uczyć,",
+       "unterrichten,"
+      ],
+      [
+       "ale",
+       "aber"
+      ],
+      [
+       "nie",
+       "nicht"
+      ],
+      [
+       "po",
+       "auf"
+      ],
+      [
+       "polsku.",
+       "Polnisch."
+      ]
+     ],
+     "sense": "Das wusste ich nicht! Ich kann unterrichten, aber nicht auf Polnisch."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Jeszcze",
+       "noch"
+      ],
+      [
+       "nie.",
+       "nicht."
+      ],
+      [
+       "Ale",
+       "aber"
+      ],
+      [
+       "za",
+       "in"
+      ],
+      [
+       "rok",
+       "Jahr"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "pewno!",
+       "sicher!"
+      ]
+     ],
+     "sense": "Noch nicht. Aber in einem Jahr bestimmt!"
+    }
+   ],
+   "chunks": [
+    [
+     "Co umiesz robić?",
+     "Was kannst du?"
+    ],
+    [
+     "Umiem gotować.",
+     "Ich kann kochen."
+    ],
+    [
+     "grać na gitarze",
+     "Gitarre spielen"
+    ],
+    [
+     "Znam niemiecki.",
+     "Ich spreche Deutsch."
+    ],
+    [
+     "coraz lepiej",
+     "immer besser"
+    ]
+   ],
+   "words": [
+    [
+     "umieć",
+     "können (gelernt)"
+    ],
+    [
+     "potrafić",
+     "können, schaffen"
+    ],
+    [
+     "znać",
+     "kennen"
+    ],
+    [
+     "wiedzieć",
+     "wissen"
+    ],
+    [
+     "gotować",
+     "kochen"
+    ],
+    [
+     "język",
+     "Sprache"
+    ],
+    [
+     "na pewno",
+     "bestimmt"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Co umiesz robić?",
+     "qde": "Was kannst du?",
+     "a": "Umiem dobrze gotować.",
+     "ade": "Ich kann gut kochen."
+    },
+    {
+     "who": "Ola",
+     "q": "Jakie języki znasz?",
+     "qde": "Welche Sprachen sprichst du?",
+     "a": "Znam niemiecki i angielski.",
+     "ade": "Ich spreche Deutsch und Englisch."
+    }
+   ],
+   "grammar": {
+    "title": "Können und wissen",
+    "text": "umieć: etwas Gelerntes können: umiem pływać (schwimmen). potrafić: es schaffen, fähig sein: potrafię to zrobić. móc: können, weil es möglich oder erlaubt ist: mogę przyjść. znać + Akkusativ: Menschen, Orte, Sprachen kennen: znam Olę, znam polski. wiedzieć: eine Tatsache wissen: wiem, że …, nie wiem, gdzie …"
+   },
+   "tips": [
+    "Sprachen: znam polski oder mówię po polsku (ich spreche Polnisch).",
+    "Sport mit w + Akkusativ: grać w piłkę (Fußball spielen)."
+   ]
+  },
+  {
+   "id": "c15",
+   "chapter": "rodzina",
+   "book": "Modul 9",
+   "title": "Rozmowa kwalifikacyjna",
+   "de": "Vorstellungsgespräch: seit wann?",
+   "lines": [
+    {
+     "who": "Pani Nowak",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "proszę",
+       "bitte"
+      ],
+      [
+       "opowiedzieć",
+       "erzählen"
+      ],
+      [
+       "coś",
+       "etwas"
+      ],
+      [
+       "o",
+       "über"
+      ],
+      [
+       "sobie.",
+       "sich."
+      ]
+     ],
+     "sense": "Guten Tag, erzählen Sie bitte etwas über sich."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Nazywam",
+       "nenne-ich"
+      ],
+      [
+       "się",
+       "mich"
+      ],
+      [
+       "Semyon.",
+       "Semyon."
+      ],
+      [
+       "Od",
+       "seit"
+      ],
+      [
+       "pięciu",
+       "fünf"
+      ],
+      [
+       "lat",
+       "Jahren"
+      ],
+      [
+       "pracuję",
+       "arbeite-ich"
+      ],
+      [
+       "jako",
+       "als"
+      ],
+      [
+       "inżynier.",
+       "Ingenieur."
+      ]
+     ],
+     "sense": "Ich heiße Semyon. Seit fünf Jahren arbeite ich als Ingenieur.",
+     "tip": "od + Genitiv mit Präsens"
+    },
+    {
+     "who": "Pani Nowak",
+     "t": [
+      [
+       "Dlaczego",
+       "warum"
+      ],
+      [
+       "chce",
+       "will"
+      ],
+      [
+       "pan",
+       "Sie"
+      ],
+      [
+       "zmienić",
+       "wechseln"
+      ],
+      [
+       "pracę?",
+       "Arbeit?"
+      ]
+     ],
+     "sense": "Warum möchten Sie die Stelle wechseln?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Szukam",
+       "suche-ich"
+      ],
+      [
+       "nowych",
+       "neuer"
+      ],
+      [
+       "wyzwań.",
+       "Herausforderungen."
+      ],
+      [
+       "Interesują",
+       "interessieren"
+      ],
+      [
+       "mnie",
+       "mich"
+      ],
+      [
+       "duże",
+       "große"
+      ],
+      [
+       "projekty.",
+       "Projekte."
+      ]
+     ],
+     "sense": "Ich suche neue Herausforderungen. Mich interessieren große Projekte."
+    },
+    {
+     "who": "Pani Nowak",
+     "t": [
+      [
+       "Jakie",
+       "welche"
+      ],
+      [
+       "są",
+       "sind"
+      ],
+      [
+       "pana",
+       "Ihre"
+      ],
+      [
+       "mocne",
+       "starken"
+      ],
+      [
+       "strony?",
+       "Seiten?"
+      ]
+     ],
+     "sense": "Was sind Ihre Stärken?"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Jestem",
+       "bin-ich"
+      ],
+      [
+       "dokładny,",
+       "genau,"
+      ],
+      [
+       "lubię",
+       "mag-ich"
+      ],
+      [
+       "pracować",
+       "arbeiten"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "zespole",
+       "Team"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "szybko",
+       "schnell"
+      ],
+      [
+       "się",
+       "mich"
+      ],
+      [
+       "uczę.",
+       "lerne-ich."
+      ]
+     ],
+     "sense": "Ich bin genau, arbeite gern im Team und lerne schnell."
+    },
+    {
+     "who": "Pani Nowak",
+     "t": [
+      [
+       "Dziękuję.",
+       "danke."
+      ],
+      [
+       "Odezwiemy",
+       "melden-wir"
+      ],
+      [
+       "się",
+       "uns"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "przyszłym",
+       "nächster"
+      ],
+      [
+       "tygodniu.",
+       "Woche."
+      ]
+     ],
+     "sense": "Danke. Wir melden uns nächste Woche."
+    }
+   ],
+   "chunks": [
+    [
+     "Proszę opowiedzieć coś o sobie.",
+     "Erzählen Sie bitte etwas über sich."
+    ],
+    [
+     "Od pięciu lat pracuję jako inżynier.",
+     "Seit fünf Jahren arbeite ich als Ingenieur."
+    ],
+    [
+     "Szukam nowych wyzwań.",
+     "Ich suche neue Herausforderungen."
+    ],
+    [
+     "Lubię pracować w zespole.",
+     "Ich arbeite gern im Team."
+    ],
+    [
+     "Odezwiemy się.",
+     "Wir melden uns."
+    ]
+   ],
+   "words": [
+    [
+     "rozmowa kwalifikacyjna",
+     "Vorstellungsgespräch"
+    ],
+    [
+     "opowiedzieć",
+     "erzählen"
+    ],
+    [
+     "zmienić",
+     "wechseln, ändern"
+    ],
+    [
+     "wyzwanie",
+     "Herausforderung"
+    ],
+    [
+     "mocna strona",
+     "Stärke"
+    ],
+    [
+     "dokładny",
+     "genau"
+    ],
+    [
+     "zespół",
+     "Team"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Pani Nowak",
+     "q": "Od kiedy pan pracuje jako inżynier?",
+     "qde": "Seit wann arbeiten Sie als Ingenieur?",
+     "a": "Od pięciu lat.",
+     "ade": "Seit fünf Jahren."
+    },
+    {
+     "who": "Pani Nowak",
+     "q": "Jakie są pana mocne strony?",
+     "qde": "Was sind Ihre Stärken?",
+     "a": "Jestem dokładny i szybko się uczę.",
+     "ade": "Ich bin genau und lerne schnell."
+    }
+   ],
+   "grammar": {
+    "title": "Seit wann? od + Genitiv mit Präsens",
+    "text": "Was seit einer Zeit andauert, steht wie im Deutschen im Präsens: Od pięciu lat pracuję jako inżynier. Die Zeit steht im Genitiv: od roku, od dwóch lat, od pięciu lat, od tygodnia. Im Gespräch spricht man höflich mit pan und pani in der 3. Person: Czy pani …? Jakie są pana mocne strony?"
+   },
+   "tips": [
+    "uczyć się heißt lernen, uczyć (ohne się) heißt lehren.",
+    "„Odezwiemy się“ hört man oft am Ende von Gesprächen: Wir melden uns."
+   ]
+  },
+  {
+   "id": "c16",
+   "chapter": "rodzina",
+   "book": "Modul 9",
+   "title": "Pierwszy dzień w pracy",
+   "de": "Neue Kollegen: pan, pani und du",
+   "lines": [
+    {
+     "who": "Pani Nowak",
+     "t": [
+      [
+       "Witamy",
+       "begrüßen-wir"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "firmie!",
+       "Firma!"
+      ],
+      [
+       "To",
+       "das"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "pana",
+       "Ihr"
+      ],
+      [
+       "biurko.",
+       "Schreibtisch."
+      ]
+     ],
+     "sense": "Willkommen in der Firma! Das ist Ihr Schreibtisch."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Dziękuję.",
+       "danke."
+      ],
+      [
+       "Kto",
+       "wer"
+      ],
+      [
+       "jeszcze",
+       "noch"
+      ],
+      [
+       "pracuje",
+       "arbeitet"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "tym",
+       "diesem"
+      ],
+      [
+       "pokoju?",
+       "Zimmer?"
+      ]
+     ],
+     "sense": "Danke. Wer arbeitet noch in diesem Raum?"
+    },
+    {
+     "who": "Pani Nowak",
+     "t": [
+      [
+       "Pan",
+       "Herr"
+      ],
+      [
+       "Marek",
+       "Marek"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "pani",
+       "Frau"
+      ],
+      [
+       "Kasia.",
+       "Kasia."
+      ],
+      [
+       "Proszę",
+       "bitte"
+      ],
+      [
+       "się",
+       "sich"
+      ],
+      [
+       "poznać.",
+       "kennenlernen."
+      ]
+     ],
+     "sense": "Herr Marek und Frau Kasia. Lernen Sie sich bitte kennen."
+    },
+    {
+     "who": "Marek",
+     "t": [
+      [
+       "Cześć,",
+       "hallo,"
+      ],
+      [
+       "jestem",
+       "bin-ich"
+      ],
+      [
+       "Marek.",
+       "Marek."
+      ],
+      [
+       "Mówmy",
+       "sagen-wir"
+      ],
+      [
+       "sobie",
+       "uns"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "ty!",
+       "du!"
+      ]
+     ],
+     "sense": "Hallo, ich bin Marek. Lass uns du sagen!",
+     "tip": "na ty = per du"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Chętnie.",
+       "gern."
+      ],
+      [
+       "O",
+       "um"
+      ],
+      [
+       "której",
+       "welcher"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "przerwa",
+       "Pause"
+      ],
+      [
+       "na",
+       "für"
+      ],
+      [
+       "lunch?",
+       "Mittagessen?"
+      ]
+     ],
+     "sense": "Gern. Um wie viel Uhr ist Mittagspause?"
+    },
+    {
+     "who": "Marek",
+     "t": [
+      [
+       "O",
+       "um"
+      ],
+      [
+       "dwunastej.",
+       "zwölften."
+      ],
+      [
+       "Chodź",
+       "komm"
+      ],
+      [
+       "z",
+       "mit"
+      ],
+      [
+       "nami",
+       "uns"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "stołówki!",
+       "Kantine!"
+      ]
+     ],
+     "sense": "Um zwölf. Komm mit uns in die Kantine!"
+    }
+   ],
+   "chunks": [
+    [
+     "Witamy w firmie!",
+     "Willkommen in der Firma!"
+    ],
+    [
+     "To jest pana biurko.",
+     "Das ist Ihr Schreibtisch."
+    ],
+    [
+     "Mówmy sobie na ty!",
+     "Lass uns du sagen!"
+    ],
+    [
+     "przerwa na lunch",
+     "Mittagspause"
+    ],
+    [
+     "Chodź z nami!",
+     "Komm mit uns!"
+    ]
+   ],
+   "words": [
+    [
+     "biurko",
+     "Schreibtisch"
+    ],
+    [
+     "firma",
+     "Firma"
+    ],
+    [
+     "poznać się",
+     "sich kennenlernen"
+    ],
+    [
+     "przerwa",
+     "Pause"
+    ],
+    [
+     "stołówka",
+     "Kantine"
+    ],
+    [
+     "kolega z pracy",
+     "Arbeitskollege"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Marek",
+     "q": "Jak ci się podoba pierwszy dzień?",
+     "qde": "Wie gefällt dir der erste Tag?",
+     "a": "Bardzo mi się podoba.",
+     "ade": "Er gefällt mir sehr."
+    },
+    {
+     "who": "Marek",
+     "q": "Idziesz z nami do stołówki?",
+     "qde": "Kommst du mit in die Kantine?",
+     "a": "Tak, chętnie!",
+     "ade": "Ja, gern!"
+    }
+   ],
+   "grammar": {
+    "title": "pan, pani und na ty",
+    "text": "Fremde, Ältere und Vorgesetzte spricht man mit pan (Herr) und pani (Frau) an, das Verb steht in der 3. Person: Pan pracuje? Pani wie? Mehrere Personen: państwo. Das Duzen schlägt meist die ältere oder ranghöhere Person vor: Mówmy sobie na ty. Der Imperativ für „wir“ endet auf -my: mówmy, chodźmy, zróbmy."
+   },
+   "tips": [
+    "„Witamy“ heißt wörtlich „wir begrüßen“ und bedeutet Willkommen.",
+    "z + Instrumental: z nami (mit uns), z tobą (mit dir)."
+   ]
+  },
+  {
+   "id": "c17",
+   "chapter": "rodzina",
+   "book": "Modul 10",
+   "title": "Szkoła w Polsce",
+   "de": "Das Schulsystem, Ordnungszahlen",
+   "lines": [
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Ola,",
+       "Ola,"
+      ],
+      [
+       "jak",
+       "wie"
+      ],
+      [
+       "wygląda",
+       "aussieht"
+      ],
+      [
+       "szkoła",
+       "Schule"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "Polsce?",
+       "Polen?"
+      ]
+     ],
+     "sense": "Ola, wie ist die Schule in Polen aufgebaut?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Dzieci",
+       "Kinder"
+      ],
+      [
+       "idą",
+       "gehen"
+      ],
+      [
+       "do",
+       "zu"
+      ],
+      [
+       "szkoły",
+       "Schule"
+      ],
+      [
+       "podstawowej,",
+       "grundlegenden,"
+      ],
+      [
+       "kiedy",
+       "wenn"
+      ],
+      [
+       "mają",
+       "haben-sie"
+      ],
+      [
+       "siedem",
+       "sieben"
+      ],
+      [
+       "lat.",
+       "Jahre."
+      ]
+     ],
+     "sense": "Kinder kommen in die Grundschule, wenn sie sieben Jahre alt sind."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Jak",
+       "wie"
+      ],
+      [
+       "długo",
+       "lange"
+      ],
+      [
+       "trwa",
+       "dauert"
+      ],
+      [
+       "szkoła",
+       "Schule"
+      ],
+      [
+       "podstawowa?",
+       "grundlegende?"
+      ]
+     ],
+     "sense": "Wie lange dauert die Grundschule?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Osiem",
+       "acht"
+      ],
+      [
+       "lat.",
+       "Jahre."
+      ],
+      [
+       "Potem",
+       "dann"
+      ],
+      [
+       "jest",
+       "ist"
+      ],
+      [
+       "liceum,",
+       "Lyzeum,"
+      ],
+      [
+       "technikum",
+       "Technikum"
+      ],
+      [
+       "albo",
+       "oder"
+      ],
+      [
+       "szkoła",
+       "Schule"
+      ],
+      [
+       "zawodowa.",
+       "berufliche."
+      ]
+     ],
+     "sense": "Acht Jahre. Danach gibt es das Lyzeum, das Technikum oder die Berufsschule."
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "matura?",
+       "Abitur?"
+      ]
+     ],
+     "sense": "Und das Abitur?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Maturę",
+       "Abitur"
+      ],
+      [
+       "zdaje",
+       "legt-ab"
+      ],
+      [
+       "się",
+       "man"
+      ],
+      [
+       "na",
+       "an"
+      ],
+      [
+       "końcu",
+       "Ende"
+      ],
+      [
+       "liceum",
+       "Lyzeums"
+      ],
+      [
+       "albo",
+       "oder"
+      ],
+      [
+       "technikum.",
+       "Technikums."
+      ]
+     ],
+     "sense": "Das Abitur macht man am Ende des Lyzeums oder des Technikums.",
+     "tip": "zdawać egzamin = eine Prüfung ablegen"
+    },
+    {
+     "who": "Semyon",
+     "t": [
+      [
+       "Uczysz",
+       "unterrichtest-du"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "liceum,",
+       "Lyzeum,"
+      ],
+      [
+       "prawda?",
+       "Wahrheit?"
+      ]
+     ],
+     "sense": "Du unterrichtest am Lyzeum, oder?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Nie,",
+       "nein,"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "szkole",
+       "Schule"
+      ],
+      [
+       "podstawowej.",
+       "grundlegender."
+      ],
+      [
+       "Uczę",
+       "unterrichte-ich"
+      ],
+      [
+       "w",
+       "in"
+      ],
+      [
+       "czwartej",
+       "vierter"
+      ],
+      [
+       "klasie.",
+       "Klasse."
+      ]
+     ],
+     "sense": "Nein, an der Grundschule. Ich unterrichte in der vierten Klasse."
+    }
+   ],
+   "chunks": [
+    [
+     "szkoła podstawowa",
+     "Grundschule"
+    ],
+    [
+     "Jak długo trwa?",
+     "Wie lange dauert es?"
+    ],
+    [
+     "zdawać maturę",
+     "das Abitur machen"
+    ],
+    [
+     "w czwartej klasie",
+     "in der vierten Klasse"
+    ],
+    [
+     "…, prawda?",
+     "…, oder? (nicht wahr?)"
+    ]
+   ],
+   "words": [
+    [
+     "szkoła",
+     "Schule"
+    ],
+    [
+     "dziecko",
+     "Kind"
+    ],
+    [
+     "trwać",
+     "dauern"
+    ],
+    [
+     "liceum",
+     "Lyzeum (Gymnasium)"
+    ],
+    [
+     "matura",
+     "Abitur"
+    ],
+    [
+     "zdawać",
+     "ablegen (Prüfung)"
+    ],
+    [
+     "klasa",
+     "Klasse"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Ile lat trwa szkoła podstawowa?",
+     "qde": "Wie viele Jahre dauert die Grundschule?",
+     "a": "Szkoła podstawowa trwa osiem lat.",
+     "ade": "Die Grundschule dauert acht Jahre."
+    },
+    {
+     "who": "Ola",
+     "q": "Gdzie uczysz?",
+     "qde": "Wo unterrichtest du?",
+     "a": "Uczę w szkole podstawowej.",
+     "ade": "Ich unterrichte an der Grundschule."
+    }
+   ],
+   "grammar": {
+    "title": "Ordnungszahlen, „man“ mit się",
+    "text": "pierwszy, drugi, trzeci, czwarty, piąty, szósty, siódmy, ósmy. Sie verhalten sich wie Adjektive: pierwsza klasa, w czwartej klasie (Lokativ). „Man“ drückt man mit się aus: zdaje się maturę (man macht das Abitur), mówi się (man sagt). Mit „…, prawda?“ am Satzende fragt man nach Zustimmung."
+   },
+   "tips": [
+    "liceum ≈ li-TSE-um, betont auf der vorletzten Silbe.",
+    "Das Schuljahr beginnt Anfang September."
+   ]
+  },
+  {
+   "id": "c18",
+   "chapter": "rodzina",
+   "book": "Modul 10",
+   "title": "Pierwszy dzień w szkole",
+   "de": "In der Klasse: der Imperativ",
+   "lines": [
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "dzieci!",
+       "Kinder!"
+      ],
+      [
+       "Dzisiaj",
+       "heute"
+      ],
+      [
+       "mamy",
+       "haben-wir"
+      ],
+      [
+       "nowego",
+       "neuen"
+      ],
+      [
+       "ucznia.",
+       "Schüler."
+      ]
+     ],
+     "sense": "Guten Tag, Kinder! Heute haben wir einen neuen Schüler."
+    },
+    {
+     "who": "Tomek",
+     "t": [
+      [
+       "Cześć,",
+       "hallo,"
+      ],
+      [
+       "mam",
+       "habe-ich"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "imię",
+       "Namen"
+      ],
+      [
+       "Tomek.",
+       "Tomek."
+      ],
+      [
+       "Jestem",
+       "bin-ich"
+      ],
+      [
+       "z",
+       "aus"
+      ],
+      [
+       "Niemiec.",
+       "Deutschland."
+      ]
+     ],
+     "sense": "Hallo, ich heiße Tomek. Ich komme aus Deutschland."
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Tomku,",
+       "Tomek,"
+      ],
+      [
+       "usiądź",
+       "setz-dich"
+      ],
+      [
+       "obok",
+       "neben"
+      ],
+      [
+       "Zosi.",
+       "Zosia."
+      ],
+      [
+       "Ona",
+       "sie"
+      ],
+      [
+       "ci",
+       "dir"
+      ],
+      [
+       "pomoże.",
+       "wird-helfen."
+      ]
+     ],
+     "sense": "Tomek, setz dich neben Zosia. Sie hilft dir.",
+     "tip": "Tomku: Anrede (Vokativ)"
+    },
+    {
+     "who": "Tomek",
+     "t": [
+      [
+       "Proszę",
+       "bitte"
+      ],
+      [
+       "pani,",
+       "Frau,"
+      ],
+      [
+       "gdzie",
+       "wo"
+      ],
+      [
+       "mam",
+       "soll-ich"
+      ],
+      [
+       "powiesić",
+       "aufhängen"
+      ],
+      [
+       "kurtkę?",
+       "Jacke?"
+      ]
+     ],
+     "sense": "Frau Lehrerin, wo soll ich meine Jacke aufhängen?",
+     "tip": "So sprechen Kinder die Lehrerin an"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "W",
+       "in"
+      ],
+      [
+       "szatni",
+       "Garderobe"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "dole.",
+       "unten."
+      ],
+      [
+       "A",
+       "und"
+      ],
+      [
+       "teraz",
+       "jetzt"
+      ],
+      [
+       "otwórzcie",
+       "öffnet"
+      ],
+      [
+       "zeszyty.",
+       "Hefte."
+      ]
+     ],
+     "sense": "In der Garderobe unten. Und jetzt öffnet eure Hefte."
+    },
+    {
+     "who": "Tomek",
+     "t": [
+      [
+       "Przepraszam,",
+       "Entschuldigung,"
+      ],
+      [
+       "zapomniałem",
+       "vergaß-ich"
+      ],
+      [
+       "zeszytu.",
+       "Heft."
+      ]
+     ],
+     "sense": "Entschuldigung, ich habe mein Heft vergessen.",
+     "tip": "zapomnieć + Genitiv"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Nic",
+       "nichts"
+      ],
+      [
+       "nie",
+       "nicht"
+      ],
+      [
+       "szkodzi.",
+       "schadet."
+      ],
+      [
+       "Dziś",
+       "heute"
+      ],
+      [
+       "dostaniesz",
+       "bekommst-du"
+      ],
+      [
+       "kartkę.",
+       "Blatt."
+      ]
+     ],
+     "sense": "Macht nichts. Heute bekommst du ein Blatt Papier."
+    }
+   ],
+   "chunks": [
+    [
+     "Mam na imię Tomek.",
+     "Ich heiße Tomek."
+    ],
+    [
+     "Usiądź obok Zosi.",
+     "Setz dich neben Zosia."
+    ],
+    [
+     "Proszę pani!",
+     "Frau Lehrerin! (Anrede)"
+    ],
+    [
+     "Otwórzcie zeszyty.",
+     "Öffnet eure Hefte."
+    ],
+    [
+     "Nic nie szkodzi.",
+     "Macht nichts."
+    ]
+   ],
+   "words": [
+    [
+     "uczeń",
+     "Schüler"
+    ],
+    [
+     "usiąść",
+     "sich hinsetzen"
+    ],
+    [
+     "obok",
+     "neben"
+    ],
+    [
+     "szatnia",
+     "Garderobe"
+    ],
+    [
+     "zeszyt",
+     "Heft"
+    ],
+    [
+     "zapomnieć",
+     "vergessen"
+    ],
+    [
+     "kartka",
+     "Blatt (Papier)"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Jak masz na imię?",
+     "qde": "Wie heißt du?",
+     "a": "Mam na imię Tomek.",
+     "ade": "Ich heiße Tomek."
+    },
+    {
+     "who": "Ola",
+     "q": "Skąd jesteś?",
+     "qde": "Woher kommst du?",
+     "a": "Jestem z Niemiec.",
+     "ade": "Ich komme aus Deutschland."
+    }
+   ],
+   "grammar": {
+    "title": "Imperativ: du und ihr",
+    "text": "Der Imperativ kommt vom Präsensstamm: usiąść → usiądź (setz dich), otworzyć → otwórz (öffne), pisać → pisz (schreib). Für mehrere Personen hängt man -cie an: usiądźcie, otwórzcie, piszcie. Verneint nimmt man meist das unvollendete Verb: Nie otwieraj! Nie siadaj!"
+   },
+   "tips": [
+    "Kinder sagen zur Lehrerin „proszę pani“, zum Lehrer „proszę pana“.",
+    "Niemcy (Deutschland) ist ein Pluralwort: z Niemiec, do Niemiec, w Niemczech."
+   ]
+  },
+  {
+   "id": "c19",
+   "chapter": "rodzina",
+   "book": "Modul 10",
+   "title": "Praca domowa",
+   "de": "Hausaufgaben: müssen und können",
+   "lines": [
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "Tomek,",
+       "Tomek,"
+      ],
+      [
+       "odrobiłeś",
+       "erledigtest-du"
+      ],
+      [
+       "już",
+       "schon"
+      ],
+      [
+       "lekcje?",
+       "Hausaufgaben?"
+      ]
+     ],
+     "sense": "Tomek, hast du deine Hausaufgaben schon gemacht?"
+    },
+    {
+     "who": "Tomek",
+     "t": [
+      [
+       "Jeszcze",
+       "noch"
+      ],
+      [
+       "nie.",
+       "nicht."
+      ],
+      [
+       "Muszę",
+       "muss-ich"
+      ],
+      [
+       "napisać",
+       "schreiben"
+      ],
+      [
+       "wypracowanie",
+       "Aufsatz"
+      ],
+      [
+       "po",
+       "auf"
+      ],
+      [
+       "polsku.",
+       "Polnisch."
+      ]
+     ],
+     "sense": "Noch nicht. Ich muss einen Aufsatz auf Polnisch schreiben."
+    },
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "Na",
+       "auf"
+      ],
+      [
+       "jaki",
+       "welches"
+      ],
+      [
+       "temat?",
+       "Thema?"
+      ]
+     ],
+     "sense": "Zu welchem Thema?"
+    },
+    {
+     "who": "Tomek",
+     "t": [
+      [
+       "Mój",
+       "mein"
+      ],
+      [
+       "ulubiony",
+       "liebstes"
+      ],
+      [
+       "zwierzak.",
+       "Tier."
+      ],
+      [
+       "Napiszę",
+       "schreibe-ich"
+      ],
+      [
+       "o",
+       "über"
+      ],
+      [
+       "naszym",
+       "unseren"
+      ],
+      [
+       "psie.",
+       "Hund."
+      ]
+     ],
+     "sense": "Mein Lieblingstier. Ich schreibe über unseren Hund.",
+     "tip": "o + Lokativ: o psie"
+    },
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "Dobrze.",
+       "gut."
+      ],
+      [
+       "Ile",
+       "wie-viele"
+      ],
+      [
+       "zdań",
+       "Sätze"
+      ],
+      [
+       "musisz",
+       "musst-du"
+      ],
+      [
+       "napisać?",
+       "schreiben?"
+      ]
+     ],
+     "sense": "Gut. Wie viele Sätze musst du schreiben?"
+    },
+    {
+     "who": "Tomek",
+     "t": [
+      [
+       "Dziesięć.",
+       "zehn."
+      ],
+      [
+       "Wczoraj",
+       "gestern"
+      ],
+      [
+       "musiałem",
+       "musste-ich"
+      ],
+      [
+       "nauczyć",
+       "lernen"
+      ],
+      [
+       "się",
+       "mich"
+      ],
+      [
+       "wiersza",
+       "Gedicht"
+      ],
+      [
+       "na",
+       "auf"
+      ],
+      [
+       "pamięć.",
+       "Gedächtnis."
+      ]
+     ],
+     "sense": "Zehn. Gestern musste ich ein Gedicht auswendig lernen."
+    },
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "To",
+       "dann"
+      ],
+      [
+       "dzisiaj",
+       "heute"
+      ],
+      [
+       "będzie",
+       "wird-sein"
+      ],
+      [
+       "łatwiej.",
+       "leichter."
+      ],
+      [
+       "Potem",
+       "dann"
+      ],
+      [
+       "możesz",
+       "kannst-du"
+      ],
+      [
+       "grać.",
+       "spielen."
+      ]
+     ],
+     "sense": "Dann ist es heute leichter. Danach darfst du spielen."
+    }
+   ],
+   "chunks": [
+    [
+     "odrobić lekcje",
+     "die Hausaufgaben machen"
+    ],
+    [
+     "Muszę napisać wypracowanie.",
+     "Ich muss einen Aufsatz schreiben."
+    ],
+    [
+     "Na jaki temat?",
+     "Zu welchem Thema?"
+    ],
+    [
+     "Musiałem się nauczyć.",
+     "Ich musste lernen."
+    ],
+    [
+     "na pamięć",
+     "auswendig"
+    ]
+   ],
+   "words": [
+    [
+     "praca domowa",
+     "Hausaufgabe"
+    ],
+    [
+     "wypracowanie",
+     "Aufsatz"
+    ],
+    [
+     "temat",
+     "Thema"
+    ],
+    [
+     "ulubiony",
+     "Lieblings-"
+    ],
+    [
+     "zwierzak",
+     "Tier (Haustier)"
+    ],
+    [
+     "zdanie",
+     "Satz"
+    ],
+    [
+     "wiersz",
+     "Gedicht"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Mama Tomka",
+     "q": "Odrobiłeś lekcje?",
+     "qde": "Hast du die Hausaufgaben gemacht?",
+     "a": "Jeszcze nie, ale zaraz odrobię.",
+     "ade": "Noch nicht, aber gleich."
+    },
+    {
+     "who": "Mama Tomka",
+     "q": "Co musisz napisać?",
+     "qde": "Was musst du schreiben?",
+     "a": "Muszę napisać wypracowanie.",
+     "ade": "Ich muss einen Aufsatz schreiben."
+    }
+   ],
+   "grammar": {
+    "title": "musieć und móc in allen Zeiten",
+    "text": "musieć (müssen): muszę, musisz, musi, musimy, musicie, muszą. Vergangenheit: musiałem, musiałam. Zukunft: będę musiał, będę musiała. móc (können, dürfen): mogę, możesz, może. Vergangenheit: mogłem, mogłam. Danach immer der Infinitiv: muszę napisać, możesz grać."
+   },
+   "tips": [
+    "Hausaufgaben heißen in der Schule oft einfach lekcje: odrabiać lekcje.",
+    "nauczyć się + Genitiv: nauczyć się wiersza (ein Gedicht lernen)."
+   ]
+  },
+  {
+   "id": "c20",
+   "chapter": "rodzina",
+   "book": "Modul 10",
+   "title": "Zebranie z rodzicami",
+   "de": "Elternabend: der Konditional",
+   "lines": [
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "Dzień",
+       "Tag"
+      ],
+      [
+       "dobry,",
+       "guter,"
+      ],
+      [
+       "pani",
+       "Frau"
+      ],
+      [
+       "Olu.",
+       "Ola."
+      ],
+      [
+       "Jak",
+       "wie"
+      ],
+      [
+       "sobie",
+       "sich"
+      ],
+      [
+       "radzi",
+       "zurechtkommt"
+      ],
+      [
+       "Tomek?",
+       "Tomek?"
+      ]
+     ],
+     "sense": "Guten Tag, Frau Ola. Wie kommt Tomek zurecht?",
+     "tip": "pani Olu: höflich mit Vorname"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Bardzo",
+       "sehr"
+      ],
+      [
+       "dobrze.",
+       "gut."
+      ],
+      [
+       "Jest",
+       "ist-er"
+      ],
+      [
+       "pilny",
+       "fleißig"
+      ],
+      [
+       "i",
+       "und"
+      ],
+      [
+       "ma",
+       "hat"
+      ],
+      [
+       "dużo",
+       "viel"
+      ],
+      [
+       "kolegów.",
+       "Freunde."
+      ]
+     ],
+     "sense": "Sehr gut. Er ist fleißig und hat viele Freunde."
+    },
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "A",
+       "und"
+      ],
+      [
+       "jak",
+       "wie"
+      ],
+      [
+       "mu",
+       "ihm"
+      ],
+      [
+       "idzie",
+       "geht"
+      ],
+      [
+       "polski?",
+       "Polnisch?"
+      ]
+     ],
+     "sense": "Und wie läuft es mit Polnisch?"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Coraz",
+       "immer"
+      ],
+      [
+       "lepiej,",
+       "besser,"
+      ],
+      [
+       "ale",
+       "aber"
+      ],
+      [
+       "ma",
+       "hat"
+      ],
+      [
+       "problemy",
+       "Probleme"
+      ],
+      [
+       "z",
+       "mit"
+      ],
+      [
+       "pisaniem.",
+       "Schreiben."
+      ]
+     ],
+     "sense": "Immer besser, aber er hat Probleme beim Schreiben."
+    },
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "Chciałabym",
+       "möchte-ich"
+      ],
+      [
+       "mu",
+       "ihm"
+      ],
+      [
+       "pomóc.",
+       "helfen."
+      ],
+      [
+       "Co",
+       "was"
+      ],
+      [
+       "pani",
+       "Sie"
+      ],
+      [
+       "radzi?",
+       "rät?"
+      ]
+     ],
+     "sense": "Ich würde ihm gern helfen. Was raten Sie?",
+     "tip": "chciałabym: Frau spricht"
+    },
+    {
+     "who": "Ola",
+     "t": [
+      [
+       "Dobrze",
+       "gut"
+      ],
+      [
+       "by",
+       "würde"
+      ],
+      [
+       "było,",
+       "sein,"
+      ],
+      [
+       "gdyby",
+       "wenn-würde"
+      ],
+      [
+       "czytał",
+       "las-er"
+      ],
+      [
+       "codziennie",
+       "täglich"
+      ],
+      [
+       "dziesięć",
+       "zehn"
+      ],
+      [
+       "minut.",
+       "Minuten."
+      ]
+     ],
+     "sense": "Es wäre gut, wenn er jeden Tag zehn Minuten lesen würde."
+    },
+    {
+     "who": "Mama Tomka",
+     "t": [
+      [
+       "Świetny",
+       "toller"
+      ],
+      [
+       "pomysł.",
+       "Einfall."
+      ],
+      [
+       "Będziemy",
+       "werden-wir"
+      ],
+      [
+       "czytać",
+       "lesen"
+      ],
+      [
+       "razem!",
+       "zusammen!"
+      ]
+     ],
+     "sense": "Tolle Idee. Wir werden zusammen lesen!"
+    }
+   ],
+   "chunks": [
+    [
+     "Jak sobie radzi?",
+     "Wie kommt er zurecht?"
+    ],
+    [
+     "Jest pilny.",
+     "Er ist fleißig."
+    ],
+    [
+     "Jak mu idzie polski?",
+     "Wie läuft es mit Polnisch?"
+    ],
+    [
+     "Chciałabym mu pomóc.",
+     "Ich würde ihm gern helfen."
+    ],
+    [
+     "Dobrze by było, gdyby …",
+     "Es wäre gut, wenn …"
+    ]
+   ],
+   "words": [
+    [
+     "zebranie",
+     "Versammlung, Elternabend"
+    ],
+    [
+     "rodzice",
+     "Eltern"
+    ],
+    [
+     "radzić sobie",
+     "zurechtkommen"
+    ],
+    [
+     "pilny",
+     "fleißig"
+    ],
+    [
+     "pisanie",
+     "Schreiben"
+    ],
+    [
+     "radzić",
+     "raten"
+    ],
+    [
+     "chciałbym",
+     "ich möchte (Mann)"
+    ]
+   ],
+   "qa": [
+    {
+     "who": "Ola",
+     "q": "Jak sobie radzisz z polskim?",
+     "qde": "Wie kommst du mit Polnisch zurecht?",
+     "a": "Coraz lepiej!",
+     "ade": "Immer besser!"
+    },
+    {
+     "who": "Ola",
+     "q": "Co chciałbyś robić w weekend?",
+     "qde": "Was würdest du am Wochenende gern machen?",
+     "a": "Chciałbym pojechać nad morze.",
+     "ade": "Ich würde gern ans Meer fahren."
+    }
+   ],
+   "grammar": {
+    "title": "Konditional: chciałbym, by, gdyby",
+    "text": "Der Konditional entsteht aus der Vergangenheit + by: chciałbym (Mann), chciałabym (Frau) = ich möchte, ich würde gern. Ebenso: mógłbym (ich könnte), byłoby (es wäre). „Wenn … würde“: gdyby + Vergangenheitsform: gdyby czytał (wenn er lesen würde). Höflich bitten: Czy mógłby pan …? (Könnten Sie …?)"
+   },
+   "tips": [
+    "chciałbym ≈ CHTSCHAU-bym, die Betonung bleibt vorne.",
+    "Auch im Café: Chciałbym kawę, poproszę."
    ]
   }
  ],

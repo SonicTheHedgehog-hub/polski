@@ -582,7 +582,9 @@ function viewPath() {
   const r = dayRec(today()), nl = nextLesson(), due = dueCards().length;
   const pa = Math.min(100, 100 * r.app / 60 / S.set.goalApp), pl = Math.min(100, 100 * r.listen / 60 / S.set.goalListen);
   let cta;
-  if (nl && !(due >= 15)) cta = S.done[nl.id] && gatePct() ? '<button class="btn light" data-act="testStart" data-id="' + nl.id + '">Test: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>" : '<button class="btn light" data-act="open" data-id="' + nl.id + '">Weiter: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>";
+  const exCh = D.chapters.find(c => chapterReady(c.id) && !examOK(c.id));
+  if (!nl && exCh) cta = '<button class="btn light" data-act="exam" data-st="cur" data-id="' + exCh.id + '">Kapitelprüfung ' + exCh.level + " " + ic("arrow", 18, 2.5) + "</button>";
+  else if (nl && !(due >= 15)) cta = S.done[nl.id] && gatePct() ? '<button class="btn light" data-act="testStart" data-id="' + nl.id + '">Test: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>" : '<button class="btn light" data-act="open" data-id="' + nl.id + '">Weiter: ' + esc(nl.title) + " " + ic("arrow", 18, 2.5) + "</button>";
   else if (due) cta = '<button class="btn light" data-act="tab" data-v="review">' + due + " Sätze wiederholen " + ic("arrow", 18, 2.5) + "</button>";
   else cta = '<button class="btn light" data-act="tab" data-v="listen">Jetzt hören ' + ic("arrow", 18, 2.5) + "</button>";
   const ch = D.chapters.find(c => c.id === ui.chapter), ls = lessonsOf(ch.id), up = D.upcoming[ch.id] || [];
@@ -986,7 +988,7 @@ function viewLesson() {
   let foot = "";
   const mode = S.set.decode;
   if (L.phase === "grammar") {
-    h += '<img src="img/reading.webp" alt="" class="mascot" style="max-height:170px"><div class="grammar"><div class="kick" style="color:var(--accent)">Grammatik entdeckt</div><h3>' + esc(l.grammar.title) + "</h3><p style=\"margin:0\">" + esc(l.grammar.text) + "</p>" + (l.book && D.book ? '<p class="sub" style="margin:10px 0 0">Im Buch „' + esc(D.book.title) + "“: Einheit " + l.book + ".</p>" : "") + "</div>";
+    h += '<img src="img/reading.webp" alt="" class="mascot" style="max-height:170px"><div class="grammar"><div class="kick" style="color:var(--accent)">Grammatik entdeckt</div><h3>' + esc(l.grammar.title) + "</h3><p style=\"margin:0\">" + esc(l.grammar.text) + "</p>" + (l.book && D.book ? '<p class="sub" style="margin:10px 0 0">Im Buch „' + esc(D.book.title) + "“: " + (/^Modul/.test(l.book) ? l.book : "Einheit " + l.book) + ".</p>" : "") + "</div>";
     if (l.words && l.words.length) h += '<div class="card"><b>Neue Wörter</b>' + l.words.map((w, i) => '<div class="wordrow"><button class="say" data-act="sayWord" data-i="' + i + '" aria-label="' + esc(w[0]) + ' anhören">' + ic("spk", 16) + '</button><div style="flex:1"><span class="serif" style="font-size:19px">' + esc(w[0]) + '</span><div class="sub">' + esc(w[1]) + "</div></div></div>").join("") + "</div>";
     if (l.tips && l.tips.length) h += '<div class="card"><b>Aussprache und Tipps</b><ul class="tips">' + l.tips.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
     foot = '<button class="btn red block" data-act="finish">Lektion abschließen</button>';
