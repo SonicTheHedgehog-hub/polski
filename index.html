@@ -339,7 +339,7 @@ const Sync = {
     if (!j.access_token) return "confirm";
     this.setSess(j); await this.sync(true); return "ok";
   },
-  logout() { clearTimeout(this.t); this.sess = null; this.store(); this.err = ""; },
+  logout() { if (S.set.remind) { Rem.off().catch(() => {}); S.set.remind = false; saveLocal(); } clearTimeout(this.t); this.sess = null; this.store(); this.err = ""; },
   async init() {
     this.load();
     window.addEventListener("online", () => this.enabled && this.doPush());
@@ -363,6 +363,50 @@ function cloudBox() {
     return '<div class="card" style="margin:0"><div style="display:flex;gap:10px;align-items:center"><span style="color:var(--ok)">' + ic("check", 22, 2.5) + '</span><div style="flex:1"><b>Automatisch gesichert</b><div class="sub">' + esc(C.sess.email || "") + (t ? " · zuletzt " + (ymd(t) === today() ? "heute" : t.toLocaleDateString("de-DE")) + " um " + t.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) : "") + "</div></div></div>" + (C.err ? '<p class="note" style="color:var(--red)">' + esc(C.err) + "</p>" : "") + '<p class="note">Dein Fortschritt wird nach jeder Übung im Netz gespeichert. Auf einem neuen iPhone oder iPad meldest du dich einfach mit demselben Konto an.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="syncNow">' + (C.busy ? "Sichert …" : "Jetzt sichern") + '</button><button class="btn ghost" data-act="syncOut">Abmelden</button></div></div>';
   }
   return '<div class="card" style="margin:0"><p class="sub" style="margin-top:0">Melde dich an, dann wird dein Fortschritt automatisch gesichert und ist auf jedem Gerät da. Du kannst <b>dasselbe Konto wie bei Klar Schiff</b> verwenden.</p><input id="sbE" type="email" autocomplete="username" placeholder="E-Mail" class="vin small" style="margin:0 0 8px"><input id="sbP" type="password" autocomplete="current-password" placeholder="Passwort" class="vin small" style="margin:0 0 8px">' + (C.err ? '<p class="note" style="color:var(--red)">' + esc(C.err) + "</p>" : "") + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" data-act="syncIn">' + (ui.syncBusy ? "Einen Moment …" : "Anmelden") + '</button><button class="btn ghost" data-act="syncUp">Neues Konto</button></div><button class="linkbtn" style="padding:10px 0 0" data-act="syncForgot">Passwort vergessen?</button></div>';
+}
+
+
+/* ---------- Tägliche Erinnerung (Web Push) ---------- */
+const Rem = {
+  standalone: () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true,
+  supported: () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window,
+  err: "", busy: false,
+  async api(method, q, body, extra) {
+    const t = await Sync.token();
+    const r = await fetch(SB.url + "/rest/v1/polski_push" + q, {method, headers: Object.assign({apikey: SB.key, Authorization: "Bearer " + t, "Content-Type": "application/json"}, extra || {}), body: body ? JSON.stringify(body) : undefined});
+    if (!r.ok) throw new Error("Server antwortet mit " + r.status);
+  },
+  async fn(action) {
+    const h = {apikey: SB.key, "Content-Type": "application/json"};
+    if (action !== "vapid") h.Authorization = "Bearer " + await Sync.token();
+    const r = await fetch(SB.url + "/functions/v1/polski-push", {method: "POST", headers: h, body: JSON.stringify({action})});
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Fehler " + r.status); return j;
+  },
+  async sub() { const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); },
+  async on() {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") throw new Error("Mitteilungen sind nicht erlaubt. iPhone: Einstellungen › Mitteilungen › Polski.");
+    const {key} = await this.fn("vapid");
+    const reg = await navigator.serviceWorker.ready;
+    const b = atob(key.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((key.length + 3) % 4));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: Uint8Array.from(b, c => c.charCodeAt(0))});
+    const j = sub.toJSON();
+    await this.api("POST", "?on_conflict=endpoint", {endpoint: j.endpoint, user_id: Sync.sess.uid, p256dh: j.keys.p256dh, auth: j.keys.auth, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin", hour: S.set.remindHour || 19}, {Prefer: "resolution=merge-duplicates,return=minimal"});
+  },
+  async setHour(h) { const s = await this.sub(); if (s) await this.api("PATCH", "?endpoint=eq." + encodeURIComponent(s.endpoint), {hour: h, last_sent: null}, {Prefer: "return=minimal"}); },
+  async off() { const s = await this.sub(); if (s) { try { await this.api("DELETE", "?endpoint=eq." + encodeURIComponent(s.endpoint)); } catch (e) {} await s.unsubscribe(); } }
+};
+function remindBox() {
+  const R = Rem;
+  if (!R.supported() || !R.standalone()) return '<p class="note" style="margin-top:0">Erinnerungen gehen auf dem iPhone nur, wenn Polski über <b>Teilen › Zum Home-Bildschirm</b> hinzugefügt ist und du die App von dort öffnest (ab iOS 16.4).</p>';
+  if (!Sync.enabled) return '<p class="note" style="margin-top:0">Richte zuerst oben die <b>Sicherung im Netz</b> ein. Die Erinnerung schaut nach, ob du heute schon gelernt hast, und meldet sich nur dann.</p>';
+  let h = '<div class="card" style="margin:0"><div class="seg" role="group"><button data-act="remSet" data-v="0" aria-pressed="' + !S.set.remind + '">Aus</button><button data-act="remSet" data-v="1" aria-pressed="' + !!S.set.remind + '">An</button></div>';
+  if (S.set.remind) {
+    h += '<p class="sub" style="margin:12px 0 6px">Um wie viel Uhr?</p><div class="seg" role="group">' + [7, 12, 18, 19, 20, 21].map(x => '<button data-act="remHour" data-v="' + x + '" aria-pressed="' + ((S.set.remindHour || 19) === x) + '">' + x + "</button>").join("") + "</div>";
+    h += '<p class="note">Du bekommst höchstens eine Nachricht am Tag, und nur, wenn du an dem Tag noch nicht gelernt hast. Mit deiner Serie und den fälligen Karten.</p><button class="btn ghost" data-act="remTest">' + (R.busy ? "Sendet …" : "Test-Nachricht schicken") + "</button>";
+  }
+  if (R.err) h += '<p class="note" style="color:var(--red)">' + esc(R.err) + "</p>";
+  return h + "</div>";
 }
 
 /* ---------- Days, streak, points ---------- */
@@ -2074,6 +2118,7 @@ function sheet() {
   h += "<label>Tagesziel Hören</label>" + seg("goalListen", [[15, "15 Min"], [20, "20 Min"], [30, "30 Min"]]);
   h += "<label>Tagesziel Sprechen</label>" + seg("goalSpeak", [[5, "5 Min"], [10, "10 Min"], [15, "15 Min"]]);
   h += '<label id="cloud">Sicherung im Netz</label>' + cloudBox();
+  h += '<label>Tägliche Erinnerung</label>' + remindBox();
   h += '<label>Sicherung als Datei</label><p class="note" style="margin-top:0">Zusätzlich kannst du jederzeit eine Datei herunterladen, zum Beispiel in die Dateien-App.</p>';
   h += '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="downloadBackup">Sicherung herunterladen</button><button class="btn ghost" data-act="importToggle">Sicherung laden</button></div>';
   if (ui.backupText) h += '<p class="note">Kopieren ging nicht automatisch. Markiere den Text und kopiere ihn selbst:</p><textarea readonly>' + esc(ui.backupText) + "</textarea>";
@@ -2176,6 +2221,14 @@ const A = {
   async syncNow() { await Sync.doPush(); toast(Sync.err ? "Sichern hat nicht geklappt: " + Sync.err : "Gesichert."); render(); },
   syncOut() { Sync.logout(); toast("Abgemeldet. Dein Fortschritt bleibt auf diesem Gerät."); render(); },
   async syncTake(d) { const r = ui.syncChoice.remote; ui.syncChoice = null; if (d.v === "remote") { Sync.apply(r); toast("Fortschritt aus dem Netz übernommen."); } else { S.updated = Date.now(); saveLocal(); await Sync.doPush(); toast("Dieses Gerät gilt. Im Netz ist jetzt derselbe Stand."); } render(); },
+  async remSet(d) {
+    const on = d.v === "1"; Rem.err = ""; Rem.busy = true; render();
+    try { if (on) await Rem.on(); else await Rem.off(); S.set.remind = on; save(); if (on) toast("Erinnerung an. Bis später!", "img/happy.webp"); }
+    catch (e) { Rem.err = e.message; }
+    Rem.busy = false; render();
+  },
+  async remHour(d) { S.set.remindHour = +d.v; save(); render(); try { await Rem.setHour(+d.v); Rem.err = ""; } catch (e) { Rem.err = e.message; } render(); },
+  async remTest() { Rem.busy = true; render(); try { const r = await Rem.fn("test"); Rem.err = r.sent ? "" : "Keine Verbindung gefunden. Schalte die Erinnerung aus und wieder an."; if (r.sent) toast("Test geschickt. Er kommt gleich als Mitteilung."); } catch (e) { Rem.err = e.message; } Rem.busy = false; render(); },
   cloudOpen() { ui.sheet = true; render(); setTimeout(() => { const c = document.getElementById("cloud"); if (c) c.scrollIntoView({behavior: "smooth"}); }, 50); },
   cloudHide() { S.cloudHint = 1; save(); render(); },
   quiet() { S.set.quiet = !S.set.quiet; if (S.set.quiet) { stopSpeech(); try { storyPlayer.pause(); } catch (e) {} if (MIC.r) try { MIC.r.abort(); } catch (e) {} MIC.on = false; } save(); render(); toast(S.set.quiet ? "Leise-Modus an: kein Ton, kein Mikrofon. Hör- und Sprechaufgaben werden zu Lese-Aufgaben." : "Leise-Modus aus. Ton und Mikrofon sind wieder da.", S.set.quiet ? "img/sleeping.webp" : "img/happy.webp"); },
