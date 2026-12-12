@@ -285,11 +285,85 @@ let ui = {tab: "path", chapter: "pierwsze", speak: {mode: "answer", i: 0, shown:
 
 function saveLocal() { try { localStorage.setItem("polski-v1", JSON.stringify(S)); } catch (e) {} }
 function save() { S.updated = Date.now(); saveLocal(); Sync.push(); }
-/* Sicherung im Netz: hier wird später Supabase eingehängt. */
-const Sync = {enabled: false, push() {}, async init() {}};
+/* ---------- Sicherung im Netz (Supabase, gleiches Konto wie Klar Schiff) ---------- */
+const SB = {url: "https://avdeycdtirkqpxvvrnsi.supabase.co", key: "sb_publishable_GzXmGBHoH_q00GQnWBveQQ_3jjsf8EM"};
+const progScore = st => Object.keys((st && st.cards) || {}).length + 5 * Object.keys((st && st.done) || {}).length;
+const Sync = {
+  enabled: false, sess: null, t: null, last: +(localStorage.getItem("polski-sb-last") || 0), err: "", busy: false,
+  load() { try { this.sess = JSON.parse(localStorage.getItem("polski-sb") || "null"); } catch (e) { this.sess = null; } this.enabled = !!this.sess; },
+  store() { try { if (this.sess) localStorage.setItem("polski-sb", JSON.stringify(this.sess)); else localStorage.removeItem("polski-sb"); } catch (e) {} this.enabled = !!this.sess; },
+  async auth(path, body) {
+    const r = await fetch(SB.url + "/auth/v1/" + path, {method: "POST", headers: {apikey: SB.key, "Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error_description || j.msg || j.message || j.error || "Fehler " + r.status);
+    return j;
+  },
+  setSess(j) { const o = this.sess || {}; this.sess = {at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: (j.user && j.user.email) || o.email, uid: (j.user && j.user.id) || o.uid}; this.store(); },
+  async token() {
+    if (!this.sess) throw new Error("Nicht angemeldet");
+    if (Date.now() > this.sess.exp) {
+      try { this.setSess(await this.auth("token?grant_type=refresh_token", {refresh_token: this.sess.rt})); }
+      catch (e) { if (/invalid|not found|revoked|expired/i.test(e.message)) { this.sess = null; this.store(); this.err = "Bitte melde dich neu an."; } throw e; }
+    }
+    return this.sess.at;
+  },
+  async rest(method, q, body, extra) {
+    const t = await this.token();
+    const r = await fetch(SB.url + "/rest/v1/polski_progress" + q, {method, headers: Object.assign({apikey: SB.key, Authorization: "Bearer " + t, "Content-Type": "application/json"}, extra || {}), body: body ? JSON.stringify(body) : undefined});
+    if (!r.ok) throw new Error("Server antwortet mit " + r.status);
+    const tx = await r.text(); return tx ? JSON.parse(tx) : null;
+  },
+  async fetchRow() { const rows = await this.rest("GET", "?select=data,updated&user_id=eq." + this.sess.uid); return rows && rows[0]; },
+  apply(d) { S = Object.assign(DEF(), d, {set: Object.assign(DEF().set, d.set || {})}); saveLocal(); if (V) loadVocab(V); },
+  push() { if (!this.enabled) return; clearTimeout(this.t); this.t = setTimeout(() => this.doPush(), 4000); },
+  async doPush() {
+    if (!this.enabled || this.busy || ui.syncChoice) return; clearTimeout(this.t);
+    if (!navigator.onLine) { this.err = "Offline. Wird gesichert, sobald du wieder Netz hast."; return; }
+    this.busy = true;
+    try { await this.rest("POST", "?on_conflict=user_id", {user_id: this.sess.uid, data: S, updated: S.updated || 0}, {Prefer: "resolution=merge-duplicates,return=minimal"}); this.last = Date.now(); this.err = ""; localStorage.setItem("polski-sb-last", this.last); }
+    catch (e) { this.err = e.message; }
+    finally { this.busy = false; if (ui.sheet) render(); }
+  },
+  async sync(first) {
+    if (!this.enabled || !navigator.onLine) return;
+    try {
+      const r = await this.fetchRow();
+      if (first && r && progScore(r.data) > 0 && progScore(S) > 0 && JSON.stringify(r.data.cards) !== JSON.stringify(S.cards)) { ui.syncChoice = {remote: r.data}; ui.sheet = true; render(); return; }
+      if (r && (first ? progScore(S) === 0 || r.updated > (S.updated || 0) : r.updated > (S.updated || 0))) { this.apply(r.data); this.last = Date.now(); localStorage.setItem("polski-sb-last", this.last); this.err = ""; render(); toast("Fortschritt aus dem Netz geladen."); }
+      else if (!r || r.updated < (S.updated || 0)) await this.doPush();
+      else { this.last = Date.now(); localStorage.setItem("polski-sb-last", this.last); this.err = ""; }
+    } catch (e) { this.err = e.message; }
+  },
+  async login(email, pw, signup) {
+    const j = await this.auth(signup ? "signup" : "token?grant_type=password", {email, password: pw});
+    if (!j.access_token) return "confirm";
+    this.setSess(j); await this.sync(true); return "ok";
+  },
+  logout() { clearTimeout(this.t); this.sess = null; this.store(); this.err = ""; },
+  async init() {
+    this.load();
+    window.addEventListener("online", () => this.enabled && this.doPush());
+    document.addEventListener("visibilitychange", () => { if (!this.enabled) return; if (document.visibilityState === "hidden") this.doPush(); else this.sync(); });
+    if (this.enabled) await this.sync();
+  }
+};
 function schedulePush() { Sync.push(); }
 function pushDb() { Sync.push(); }
 async function initStorage() { try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {} Sync.init(); }
+
+
+function cloudBox() {
+  const C = Sync;
+  if (ui.syncChoice) {
+    const r = ui.syncChoice.remote, n = st => Object.keys(st.cards || {}).length + " Karten, " + Object.keys(st.done || {}).length + " Lektionen";
+    return '<div class="card" style="margin:0;box-shadow:inset 0 0 0 2px var(--accent)"><b>Welcher Stand soll gelten?</b><p class="sub">Im Netz und auf diesem Gerät liegt unterschiedlicher Fortschritt.</p><button class="btn red block" data-act="syncTake" data-v="remote">Aus dem Netz übernehmen<br><span style="font-weight:600;font-size:13px">' + n(r) + '</span></button><button class="btn ghost block" style="margin-top:8px" data-act="syncTake" data-v="local">Dieses Gerät behalten<br><span style="font-weight:600;font-size:13px">' + n(S) + "</span></button></div>";
+  }
+  if (C.enabled) {
+    const t = C.last ? new Date(C.last) : null;
+    return '<div class="card" style="margin:0"><div style="display:flex;gap:10px;align-items:center"><span style="color:var(--ok)">' + ic("check", 22, 2.5) + '</span><div style="flex:1"><b>Automatisch gesichert</b><div class="sub">' + esc(C.sess.email || "") + (t ? " · zuletzt " + (ymd(t) === today() ? "heute" : t.toLocaleDateString("de-DE")) + " um " + t.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) : "") + "</div></div></div>" + (C.err ? '<p class="note" style="color:var(--red)">' + esc(C.err) + "</p>" : "") + '<p class="note">Dein Fortschritt wird nach jeder Übung im Netz gespeichert. Auf einem neuen iPhone oder iPad meldest du dich einfach mit demselben Konto an.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="syncNow">' + (C.busy ? "Sichert …" : "Jetzt sichern") + '</button><button class="btn ghost" data-act="syncOut">Abmelden</button></div></div>';
+  }
+  return '<div class="card" style="margin:0"><p class="sub" style="margin-top:0">Melde dich an, dann wird dein Fortschritt automatisch gesichert und ist auf jedem Gerät da. Du kannst <b>dasselbe Konto wie bei Klar Schiff</b> verwenden.</p><input id="sbE" type="email" autocomplete="username" placeholder="E-Mail" class="vin small" style="margin:0 0 8px"><input id="sbP" type="password" autocomplete="current-password" placeholder="Passwort" class="vin small" style="margin:0 0 8px">' + (C.err ? '<p class="note" style="color:var(--red)">' + esc(C.err) + "</p>" : "") + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" data-act="syncIn">' + (ui.syncBusy ? "Einen Moment …" : "Anmelden") + '</button><button class="btn ghost" data-act="syncUp">Neues Konto</button></div><button class="linkbtn" style="padding:10px 0 0" data-act="syncForgot">Passwort vergessen?</button></div>';
+}
 
 /* ---------- Days, streak, points ---------- */
 function dayRec(d) { const r = S.days[d] || (S.days[d] = {app: 0, listen: 0, speak: 0, act: false}); if (r.speak == null) r.speak = 0; return r; }
@@ -522,6 +596,7 @@ function viewPath() {
   h += '<div class="trio"><div><b>' + sureCount() + '</b><span>Wörter sicher</span></div><div><b>' + weekMin("speak") + ' Min</b><span>gesprochen / Woche</span></div><div><b>' + weekMin("listen") + ' Min</b><span>gehört / Woche</span></div></div>';
   wkSnap();
   h += quietCard();
+  if (!Sync.enabled && !S.cloudHint && progScore(S) >= 10) h += '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/flaga.webp" alt="" height="56"><div style="flex:1"><b>Fortschritt im Netz sichern</b><div class="sub">Damit nichts verloren geht, auch wenn das iPhone mal weg ist. Mit deinem Klar-Schiff-Konto.</div><button class="btn primary" style="margin-top:8px;min-height:44px" data-act="cloudOpen">Einrichten</button></div><button class="iconbtn" style="align-self:flex-start" data-act="cloudHide" aria-label="Ausblenden">' + ic("close", 18) + "</button></div>";
   { const wd = new Date().getDay(); if ((wd === 0 || wd === 1) && S.wkSeen !== monKey() && Object.keys(S.days).length > 3) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="wkOpen"><img src="img/reading.webp" alt="" height="64"><span style="flex:1"><b>Dein Wochenbericht ist da</b><br><span class="sub">Zahlen der letzten 7 Tage und ein Tipp vom Drachen</span></span>' + ic("arrow", 18) + "</button>"; }
   if (boxN() >= 5) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="boxGo" data-v=""><img src="img/thinking.webp" alt="" height="64"><span style="flex:1"><b>Fehlerkiste: ' + boxN() + ' Fehler warten</b><br><span class="sub">5 Minuten gezielt an deinen Schwachstellen</span></span>' + ic("arrow", 18) + "</button>";
   h += '<div class="chaps" role="group" aria-label="Kapitel">' + D.chapters.map(c => {
@@ -1971,6 +2046,7 @@ function startExam(ch) {
 function sheet() {
   const seg = (key, opts) => '<div class="seg" role="group">' + opts.map(([v, t]) => '<button data-act="setv" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (String(S.set[key]) === String(v)) + '">' + t + "</button>").join("") + "</div>";
   let h = '<div class="sheet" data-act="closeSheetBg"><div role="dialog" aria-label="Einstellungen"><div class="top"><h1 class="page" style="margin:0">Einstellungen</h1><button class="iconbtn" data-act="closeSheet" aria-label="Schließen">' + ic("close") + "</button></div>";
+  if (ui.syncChoice) return h + cloudBox() + "</div></div>";
   h += "<label>Erscheinungsbild</label>" + seg("theme", [["auto", "Automatisch"], ["light", "Hell"], ["dark", "Dunkel"]]);
   h += "<label>Wort-für-Wort-Übersetzung</label>" + seg("decode", [["immer", "Immer"], ["tippen", "Antippen"], ["aus", "Aus"]]) + '<p class="note">Am Anfang „Immer“. Ab Kapitel 2 lohnt sich „Antippen“.</p>';
   h += "<label>Sprechtempo</label>" + seg("rate", [[0.7, "Langsam"], [0.85, "Normal"], [1, "Schnell"]]);
@@ -1995,7 +2071,8 @@ function sheet() {
   h += "<label>Tagesziel Lernen</label>" + seg("goalApp", [[20, "20 Min"], [30, "30 Min"], [45, "45 Min"]]);
   h += "<label>Tagesziel Hören</label>" + seg("goalListen", [[15, "15 Min"], [20, "20 Min"], [30, "30 Min"]]);
   h += "<label>Tagesziel Sprechen</label>" + seg("goalSpeak", [[5, "5 Min"], [10, "10 Min"], [15, "15 Min"]]);
-  h += '<label>Sicherung</label><p class="note" style="margin-top:0">' + (Sync.enabled ? "Dein Fortschritt wird zusätzlich im Netz gesichert." : "Dein Fortschritt liegt auf diesem iPhone. Lade ab und zu eine Sicherung herunter, zum Beispiel in die Dateien-App.") + "</p>";
+  h += '<label id="cloud">Sicherung im Netz</label>' + cloudBox();
+  h += '<label>Sicherung als Datei</label><p class="note" style="margin-top:0">Zusätzlich kannst du jederzeit eine Datei herunterladen, zum Beispiel in die Dateien-App.</p>';
   h += '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="downloadBackup">Sicherung herunterladen</button><button class="btn ghost" data-act="importToggle">Sicherung laden</button></div>';
   if (ui.backupText) h += '<p class="note">Kopieren ging nicht automatisch. Markiere den Text und kopiere ihn selbst:</p><textarea readonly>' + esc(ui.backupText) + "</textarea>";
   if (ui.importOpen) h += '<p class="note">Wähle eine Sicherungsdatei aus oder füge den Text ein.</p><input type="file" id="impf" accept=".json,application/json" style="margin:6px 0 10px"><textarea id="imp" placeholder="Sicherung hier einfügen"></textarea><button class="btn red" style="margin-top:8px" data-act="importDo">Übernehmen</button>';
@@ -2084,6 +2161,21 @@ const A = {
   twUndo() { const w = ui.tw; if (w.st !== "added") return; delete S.cards["v:" + w.a[0]]; if (w.mine) { delete S.myw[w.a[0]]; delete VW[w.a[0]]; } { const r = dayRec(today()); r.nw = Math.max(0, (r.nw || 0) - 1); } w.st = "removed"; save(); render(); },
   twClose() { ui.tw = null; render(); },
   twBg(d, el, e) { if (e.target === el) { ui.tw = null; render(); } },
+  async syncIn(d, el, e, up) {
+    const em = ($("#sbE") || {}).value || "", pw = ($("#sbP") || {}).value || "";
+    if (!/@/.test(em) || pw.length < 6) { Sync.err = "Bitte E-Mail und Passwort (mindestens 6 Zeichen) eingeben."; render(); return; }
+    ui.syncBusy = true; Sync.err = ""; render();
+    try { const r = await Sync.login(em.trim(), pw, up); ui.syncBusy = false; if (r === "confirm") { Sync.err = "Fast geschafft: Bestätige den Link in der E-Mail, dann hier anmelden."; } else if (!ui.syncChoice) toast("Angemeldet. Dein Fortschritt wird jetzt automatisch gesichert.", "img/happy.webp"); }
+    catch (err) { ui.syncBusy = false; Sync.err = /invalid login|invalid_credentials/i.test(err.message) ? "E-Mail oder Passwort stimmt nicht." : /already registered|exists/i.test(err.message) ? "Dieses Konto gibt es schon. Bitte einfach anmelden." : err.message; }
+    render();
+  },
+  syncUp(d, el, e) { return A.syncIn(d, el, e, true); },
+  async syncForgot() { const em = ($("#sbE") || {}).value || ""; if (!/@/.test(em)) { Sync.err = "Gib oben deine E-Mail ein, dann tippe nochmal auf „Passwort vergessen?“."; render(); return; } try { await Sync.auth("recover", {email: em.trim()}); Sync.err = ""; toast("Wir haben dir eine E-Mail zum Zurücksetzen geschickt."); } catch (err) { Sync.err = err.message; } render(); },
+  async syncNow() { await Sync.doPush(); toast(Sync.err ? "Sichern hat nicht geklappt: " + Sync.err : "Gesichert."); render(); },
+  syncOut() { Sync.logout(); toast("Abgemeldet. Dein Fortschritt bleibt auf diesem Gerät."); render(); },
+  async syncTake(d) { const r = ui.syncChoice.remote; ui.syncChoice = null; if (d.v === "remote") { Sync.apply(r); toast("Fortschritt aus dem Netz übernommen."); } else { S.updated = Date.now(); saveLocal(); await Sync.doPush(); toast("Dieses Gerät gilt. Im Netz ist jetzt derselbe Stand."); } render(); },
+  cloudOpen() { ui.sheet = true; render(); setTimeout(() => { const c = document.getElementById("cloud"); if (c) c.scrollIntoView({behavior: "smooth"}); }, 50); },
+  cloudHide() { S.cloudHint = 1; save(); render(); },
   quiet() { S.set.quiet = !S.set.quiet; if (S.set.quiet) { stopSpeech(); try { storyPlayer.pause(); } catch (e) {} if (MIC.r) try { MIC.r.abort(); } catch (e) {} MIC.on = false; } save(); render(); toast(S.set.quiet ? "Leise-Modus an: kein Ton, kein Mikrofon. Hör- und Sprechaufgaben werden zu Lese-Aufgaben." : "Leise-Modus aus. Ton und Mikrofon sind wieder da.", S.set.quiet ? "img/sleeping.webp" : "img/happy.webp"); },
   qGo(d) { ui.tab = "review"; ui.vt = null; ui.vpack = null; if (d.v === "box") { ui.wmode = "box"; render(); startBox(null); return; } ui.wmode = d.v; render(); window.scrollTo(0, 0); },
   qHide() { ui.qHint = true; render(); },
