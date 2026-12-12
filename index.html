@@ -209,6 +209,9 @@ details.rule summary::after{content:" ▾";color:var(--muted)}
 .whit{color:var(--ok);border-bottom:2px solid var(--ok)}.wmiss{color:var(--bad);border-bottom:2px dashed var(--bad)}
 .seg button{font-size:13px}
 .stline{padding:10px 8px;border-radius:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.qbtn.on{background:#2B2F5C;color:#F2D16B;box-shadow:none}
+.qcard2{box-shadow:inset 0 0 0 2px #2B2F5C}
+body.quiet button[data-act="vSay"],body.quiet button[data-act="vSlow"],body.quiet button[data-act="sayWord"],body.quiet button[data-act="sayLine"],body.quiet button[data-act="shPlay"],body.quiet button[data-act="playAll"],body.quiet button[data-act="stPlay"],body.quiet button[data-act="hPlay"],body.quiet .stgo,body.quiet .speed{display:none!important}
 .stgo{flex:none;width:30px;height:30px;margin-top:3px;border-radius:50%;border:0;background:var(--line);color:var(--ink);display:grid;place-items:center}
 .stline.cur .stgo{background:var(--red);color:#FFFFFF}
 .stline:last-child{border-bottom:0}.stline.cur{background:rgba(242,183,5,.18)}
@@ -274,7 +277,7 @@ const DAY = 864e5;
 
 /* ---------- State ---------- */
 const DEF = () => ({v: 1, updated: 0, pts: 0, done: {}, cards: {}, days: {}, badges: {}, reviews: 0,
-  set: {theme: "auto", decode: "immer", rate: 0.85, sound: true, goalApp: 30, goalListen: 20, goalSpeak: 10, voice: "", multi: true, natural: true, newPerDay: 15, gate: 90, showDe: false, rec: false, ctx: true, planMin: 15, planTalk: true}});
+  set: {theme: "auto", decode: "immer", rate: 0.85, sound: true, goalApp: 30, goalListen: 20, goalSpeak: 10, voice: "", multi: true, natural: true, newPerDay: 15, gate: 90, showDe: false, rec: false, quiet: false, ctx: true, planMin: 15, planTalk: true}});
 let S = DEF();
 try { const r = JSON.parse(localStorage.getItem("polski-v1") || "null"); if (r && r.v) S = Object.assign(DEF(), r, {set: Object.assign(DEF().set, r.set || {})}); } catch (e) {}
 let D = null;                      // lesson data
@@ -317,7 +320,9 @@ setInterval(() => {
 /* ---------- Sound ---------- */
 let ac = null;
 function unlockAudio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} }
+const QM = () => !!(S && S.set && S.set.quiet);
 function tone(f, t0, dur, vol, type) {
+  if (QM()) return;
   if (!ac || !S.set.sound) return;
   const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
   o.type = type || "sine"; o.frequency.value = f;
@@ -390,7 +395,7 @@ function ttsSpeak(text, o = {}) {
 }
 function stopSpeech() { playTok++; speakingKind = null; if (ui.lesson && ui.lesson.playing) { ui.lesson.playing = false; ui.lesson.status = ""; needRender = true; } try { player.pause(); } catch (e) {} clearInterval(audioTimer); if (audioRes) { const r = audioRes; audioRes = null; r("stopped"); } if (speechOK) speechSynthesis.cancel(); }
 let needRender = false;
-function say(text, o) { stopSpeech(); return speak(text, o); }
+function say(text, o) { stopSpeech(); if (QM()) return Promise.resolve(); return speak(text, o); }
 const lineText = l => l.t.map(p => p[0]).join(" ");
 // Semyon spricht mit der gewählten Stimme, die anderen Figuren mit den übrigen polnischen Stimmen.
 function voiceFor(who) {
@@ -471,6 +476,7 @@ const ICON = {
   play: '<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   cards: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>',
@@ -495,7 +501,7 @@ function nextLesson() {
 }
 function candleChip() {
   const lit = (S.days[today()] || {}).act, n = streak();
-  return '<button class="chip" data-act="tab" data-v="progress" aria-label="Lernserie: ' + n + ' Tage"><img src="img/kwiat.webp" alt="" class="' + (lit ? "" : "off") + '"><span class="serif" style="font-size:17px">' + n + (n === 1 ? " dzień" : " dni") + "</span></button>";
+  return '<button class="iconbtn qbtn' + (QM() ? " on" : "") + '" data-act="quiet" aria-pressed="' + QM() + '" aria-label="Leise-Modus ' + (QM() ? "ausschalten" : "einschalten") + '">' + ic("moon") + '</button><button class="chip" data-act="tab" data-v="progress" aria-label="Lernserie: ' + n + ' Tage"><img src="img/kwiat.webp" alt="" class="' + (lit ? "" : "off") + '"><span class="serif" style="font-size:17px">' + n + (n === 1 ? " dzień" : " dni") + "</span></button>";
 }
 
 function viewPath() {
@@ -515,6 +521,7 @@ function viewPath() {
   h += '<div class="mini"><span>Sprechen</span><div class="bar"><i style="width:' + ps + '%"></i></div><span>' + minutes(r.speak) + "/" + S.set.goalSpeak + " Min</span></div>" + cta + "</section>";
   h += '<div class="trio"><div><b>' + sureCount() + '</b><span>Wörter sicher</span></div><div><b>' + weekMin("speak") + ' Min</b><span>gesprochen / Woche</span></div><div><b>' + weekMin("listen") + ' Min</b><span>gehört / Woche</span></div></div>';
   wkSnap();
+  h += quietCard();
   { const wd = new Date().getDay(); if ((wd === 0 || wd === 1) && S.wkSeen !== monKey() && Object.keys(S.days).length > 3) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="wkOpen"><img src="img/reading.webp" alt="" height="64"><span style="flex:1"><b>Dein Wochenbericht ist da</b><br><span class="sub">Zahlen der letzten 7 Tage und ein Tipp vom Drachen</span></span>' + ic("arrow", 18) + "</button>"; }
   if (boxN() >= 5) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="boxGo" data-v=""><img src="img/thinking.webp" alt="" height="64"><span style="flex:1"><b>Fehlerkiste: ' + boxN() + ' Fehler warten</b><br><span class="sub">5 Minuten gezielt an deinen Schwachstellen</span></span>' + ic("arrow", 18) + "</button>";
   h += '<div class="chaps" role="group" aria-label="Kapitel">' + D.chapters.map(c => {
@@ -600,8 +607,8 @@ const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map
 function pickEx(c, pl) {
   const r = c.reps || 0;
   if (r === 0 || c.ivl === 0 || (c.lapses && Date.now() - (c.last || 0) < DAY)) return "choice";
-  if (r < 3) return (hsh(pl) + r) % 2 ? "listen" : "flash";
-  return (hsh(pl) + r) % 2 ? "rev" : "speak";
+  if (r < 3) return (hsh(pl) + r) % 2 && !QM() ? "listen" : "flash";
+  return (hsh(pl) + r) % 2 || QM() ? "rev" : "speak";
 }
 function choices(pl) {
   const w = VW[pl], pool = Object.values(VW).filter(x => x.pl !== pl && x.de !== w.de);
@@ -657,7 +664,7 @@ function rateRow(id) {
   return '<div class="rate"><button data-act="vRate" data-g="1">Nochmal<small>' + p(1) + '</small></button><button class="g" data-act="vRate" data-g="3">Gewusst<small>' + p(3) + '</small></button><button data-act="vRate" data-g="4">Leicht<small>' + p(4) + "</small></button></div>";
 }
 function viewReview() {
-  let h = '<div class="top"><h1 class="page" style="margin:0">Wörter</h1>' + candleChip() + "</div>";
+  let h = '<div class="top"><h1 class="page" style="margin:0">Wörter</h1><div style="display:flex;gap:8px">' + candleChip() + "</div></div>";
   if (!V) return h + '<div class="card center"><p class="sub">Die Wörter werden geladen …</p></div>';
   if (ui.vpack) return viewPack();
   const T = ui.vt;
@@ -744,7 +751,7 @@ function viewVItem() {
   }
   if (it.ex === "choice" || it.ex === "listen") {
     if (it.ex === "choice") h += '<div class="rcard" style="min-height:170px"><div class="q">Was bedeutet das?</div><div class="f">' + esc(w.pl) + "</div><div>" + gtag(w.g) + "</div>" + ctxLine(w) + "</div>";
-    else h += '<div class="rcard" style="min-height:170px"><div class="q">Hör zu. Was bedeutet das?</div>' + (it.res ? '<div class="f">' + esc(w.pl) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(w.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 44) + "</button>") + "</div>";
+    else h += '<div class="rcard" style="min-height:170px"><div class="q">' + (QM() ? "Was bedeutet das?" : "Hör zu. Was bedeutet das?") + '</div>' + (it.res || QM() ? '<div class="f">' + esc(w.pl) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(w.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 44) + "</button>") + "</div>";
     if (it.ex === "choice" || it.res) h += '<div class="center" style="margin:12px 0">' + spkBtn(w.pl) + "</div>";
     else h += '<div class="center" style="margin:12px 0">' + spkBtn(w.pl, "Langsam", "vSlow") + "</div>";
     h += '<div class="opts">' + it.opts.map((o, i) => '<button data-act="vPick" data-i="' + i + '" class="' + (it.res ? (o === w.de ? "ok" : i === it.ans ? "bad" : "") : "") + '"' + (it.res ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div>";
@@ -822,7 +829,7 @@ function viewListen() {
   const r = dayRec(today()), pl = Math.min(100, 100 * r.listen / 60 / S.set.goalListen);
   const done = D.lessons.filter(l => S.done[l.id]);
   const L = ui.listen;
-  let h = '<div class="top"><h1 class="page" style="margin:0">Hören</h1>' + candleChip() + "</div>";
+  let h = '<div class="top"><h1 class="page" style="margin:0">Hören</h1><div style="display:flex;gap:8px">' + candleChip() + "</div></div>" + quietBanner("Hören braucht Ton. Die Geschichten kannst du trotzdem still lesen und Wörter antippen.");
   if (DR) h += segRow("lmode", ui.lmode || "lessons", [["lessons", "Lektionen"], ["stories", "Geschichten"], ["train", "Hörtraining"]], "lMode");
   if (DR && ui.lmode === "train") return h + viewSoundTrain();
   if (ui.lmode === "stories") return h + viewStories();
@@ -908,6 +915,9 @@ function viewLesson() {
     if (l.words && l.words.length) h += '<div class="card"><b>Neue Wörter</b>' + l.words.map((w, i) => '<div class="wordrow"><button class="say" data-act="sayWord" data-i="' + i + '" aria-label="' + esc(w[0]) + ' anhören">' + ic("spk", 16) + '</button><div style="flex:1"><span class="serif" style="font-size:19px">' + esc(w[0]) + '</span><div class="sub">' + esc(w[1]) + "</div></div></div>").join("") + "</div>";
     if (l.tips && l.tips.length) h += '<div class="card"><b>Aussprache und Tipps</b><ul class="tips">' + l.tips.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
     foot = '<button class="btn red block" data-act="finish">Lektion abschließen</button>';
+  } else if (L.step === 0 && QM()) {
+    h += '<p class="sub" style="margin-top:0">' + ic("moon", 15) + ' <b>Leise-Modus:</b> Lies den Dialog erst einmal still durch. Achte darauf, wer was sagt.</p>' + l.lines.map((ln, i) => lineHTML(ln, i, S.set.showDe ? mode : "aus")).join("");
+    foot = '<button class="btn primary block" data-act="next">Weiter zum Dekodieren</button>';
   } else if (L.step === 0) {
     h += '<img src="img/listening.webp" alt="" class="mascot" style="max-height:220px"><p class="center" style="font-size:19px"><b>Hör erst nur zu.</b><br>Du musst noch nichts verstehen. Achte auf die Melodie der Sprache.</p>';
     if (!svVoice && voicesLoaded) h += '<div class="warn">Auf diesem Gerät ist keine polnische Stimme installiert. Auf dem iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Polnisch.</div>';
@@ -918,12 +928,12 @@ function viewLesson() {
     h += l.lines.map((ln, i) => lineHTML(ln, i, mode)).join("");
     foot = '<button class="btn primary block" data-act="next">Weiter zum aktiven Hören</button>';
   } else if (L.step === 2) {
-    h += '<p class="sub" style="margin-top:0">Hör zu und lies die Übersetzung mit. Das gesprochene Wort leuchtet auf.</p>' + modeSeg() + speedRow();
+    h += QM() ? '<p class="sub" style="margin-top:0">' + ic("moon", 15) + ' <b>Leise-Modus:</b> Lies den Dialog noch einmal mit Übersetzung. Das Anhören kannst du später nachholen.</p>' + modeSeg() : '<p class="sub" style="margin-top:0">Hör zu und lies die Übersetzung mit. Das gesprochene Wort leuchtet auf.</p>' + modeSeg() + speedRow();
     h += l.lines.map((ln, i) => lineHTML(ln, i, mode)).join("");
     foot = '<button class="btn red" data-act="playAll" style="flex:1">' + (L.playing ? ic("stop") + " Stopp" : ic("play") + " Abspielen") + '</button><button class="btn primary" data-act="next" style="flex:1">Weiter</button>';
   } else if (L.step === 3) {
     const i = L.sh, ln = l.lines[i];
-    h += '<p class="sub" style="margin-top:0">Hör den Satz an und sprich ihn laut nach. Am besten gleich mit, wie ein Schatten.</p>';
+    h += QM() ? '<p class="sub" style="margin-top:0">' + ic("moon", 15) + ' <b>Leise-Modus:</b> Sprich den Satz lautlos mit, also nur mit den Lippen, oder in Gedanken. Das trainiert trotzdem die Mundbewegungen.</p>' : '<p class="sub" style="margin-top:0">Hör den Satz an und sprich ihn laut nach. Am besten gleich mit, wie ein Schatten.</p>';
     h += '<p class="kick" style="color:var(--muted)">Satz ' + (i + 1) + " von " + l.lines.length + "</p>" + lineHTML(ln, i, S.set.showDe ? (mode === "aus" ? "tippen" : mode) : "aus");
     h += '<div style="display:flex;gap:10px;justify-content:center;margin:10px 0"><button class="btn red" data-act="shPlay" data-r="1">' + ic("spk") + ' Anhören</button><button class="btn ghost" data-act="shPlay" data-r=".6">Langsam</button></div>';
     h += '<img src="img/mascot.webp" alt="" class="mascot" style="max-height:150px;margin-top:10px">';
@@ -942,6 +952,7 @@ function viewLesson() {
   return h + '<div class="lfoot"><div>' + foot + "</div></div>";
 }
 async function playLesson(highlight) {
+  if (QM()) return;
   const L = ui.lesson; if (!L) return;
   if (L.playing) { stopSpeech(); L.playing = false; L.status = ""; render(); return; }
   stopSpeech(); const my = playTok; L.playing = true; render();
@@ -1031,7 +1042,7 @@ function curQ() { const qs = speakPool().flatMap(l => l.qa || []); return qs.len
 function curShadow() { const ls = speakPool().flatMap(l => l.lines); return ls[ui.speak.sh % ls.length]; }
 function viewSpeak() {
   const r = dayRec(today()), ps = Math.min(100, 100 * r.speak / 60 / S.set.goalSpeak), P = ui.speak;
-  let h = '<div class="top"><h1 class="page" style="margin:0">Mów! · Sprechen</h1>' + candleChip() + "</div>";
+  let h = '<div class="top"><h1 class="page" style="margin:0">Mów! · Sprechen</h1><div style="display:flex;gap:8px">' + candleChip() + "</div></div>" + quietBanner("Sprechen geht nur mit Ton. Lautlos mitsprechen kannst du in den Lektionen, beim Abfragen sagst du die Antwort in Gedanken.");
   h += '<div class="card"><div style="display:flex;justify-content:space-between;font-weight:700"><span>Heute gesprochen</span><span>' + minutes(r.speak) + " / " + S.set.goalSpeak + ' Min</span></div><div class="bar dark" style="margin-top:8px"><i style="width:' + ps + '%"></i></div><p class="note" style="margin-bottom:0">Sprich immer laut, auch wenn es sich am Anfang komisch anfühlt. Nur so gewöhnt sich dein Mund an die polnischen Laute.</p></div>';
   h += '<div class="chipsel" role="group" aria-label="Übungsart">' + [["shadow", "Shadowing"], ["ch", "Challenge"], ["answer", "Antworten"], ["tr", "Übersetzen"], ["sounds", "Laute"]].map(([v, t]) => '<button data-act="spMode" data-v="' + v + '" aria-pressed="' + (P.mode === v) + '">' + t + "</button>").join("") + "</div>";
   if (P.mode === "ch") h += viewChallenge();
@@ -1290,6 +1301,7 @@ storyPlayer.addEventListener("timeupdate", () => {
 });
 ["play", "pause", "ended"].forEach(ev => storyPlayer.addEventListener(ev, () => { if (ev !== "play") saveLocal(); if (ui.tab === "listen" && ui.story) render(); }));
 function storyStart(id, at) {
+  if (QM()) { toast("Leise-Modus ist an. Lies die Geschichte still oder schalte den Ton wieder ein.", "img/sleeping.webp"); return; }
   const st = ST.stories.find(x => x.id === id), f = storyFile(id); if (!f) return;
   stopSpeech();
   const src = "audio/" + f.f;
@@ -1722,8 +1734,8 @@ function viewTest() {
     return h + "</div>";
   }
   const q = T.q[T.i];
-  h += '<div class="qcard"><div class="kick">' + TQ[q.t] + '</div>';
-  if (q.t === "listen") h += T.res ? '<div class="big">' + esc(q.q) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(q.q) + '" aria-label="Nochmal anhören">' + ic("spk", 40) + "</button>";
+  h += '<div class="qcard"><div class="kick">' + (QM() && q.t === "listen" ? "Was bedeutet das?" : QM() && q.t === "say" ? "Sag es lautlos auf Polnisch" : TQ[q.t]) + '</div>';
+  if (q.t === "listen") h += T.res || QM() ? '<div class="big">' + esc(q.q) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(q.q) + '" aria-label="Nochmal anhören">' + ic("spk", 40) + "</button>";
   else if (q.t === "gap") h += '<div class="big">' + esc(T.res ? q.full : q.q).replace("___", '<span class="gap">　　　</span>') + '</div><div style="opacity:.9">' + esc(q.de) + "</div>";
   else if (q.t === "read") h += '<div class="big">' + esc(q.q) + '</div><button class="linkbtn" style="color:#FFFFFF;padding-left:0" data-act="vSay" data-w="' + esc(q.q) + '">' + ic("spk", 16) + " Anhören</button>";
   else if (q.t === "case") h += '<div class="big">' + esc(T.res ? q.full : q.q).replace("___", '<span class="gap">　　　</span>') + '</div><div style="opacity:.9">Grundform: <b>' + esc(q.base) + "</b></div>";
@@ -1760,9 +1772,18 @@ function testScore(r, you) {
 
 
 
+
+function quietCard() {
+  if (QM()) return '<div class="card qcard2"><div style="display:flex;gap:12px;align-items:center"><img src="img/sleeping.webp" alt="" height="72"><div style="flex:1"><b>Leise-Modus ist an</b><div class="sub">Kein Ton, kein Mikrofon. Ideal für abends im Bett.</div></div></div><div class="opts" style="grid-template-columns:1fr 1fr;margin:12px 0 0"><button data-act="qGo" data-v="vocab">Vokabeln</button><button data-act="qGo" data-v="read">Lesemodus</button><button data-act="qGo" data-v="texts">Texte lesen</button><button data-act="qGo" data-v="box">Fehlerkiste</button></div><button class="linkbtn" style="padding:8px 0 0" data-act="quiet">Ton wieder einschalten</button></div>';
+  const hr = new Date().getHours();
+  if ((hr >= 22 || hr < 6) && !ui.qHint) return '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/sleeping.webp" alt="" height="60"><div style="flex:1"><b>Schon spät?</b><div class="sub">Im Leise-Modus lernst du ohne Ton und Mikrofon.</div><button class="btn primary" style="margin-top:8px;min-height:44px" data-act="quiet">' + ic("moon", 16) + ' Leise lernen</button></div><button class="iconbtn" style="align-self:flex-start" data-act="qHide" aria-label="Ausblenden">' + ic("close", 18) + "</button></div>";
+  return "";
+}
+const quietBanner = what => QM() ? '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/sleeping.webp" alt="" height="64"><div style="flex:1"><b>Leise-Modus ist an</b><div class="sub">' + what + '</div><button class="linkbtn" style="padding:6px 0 0" data-act="quiet">Ton wieder einschalten</button></div></div>' : "";
+
 /* ---------- Mikrofon: Sprechen statt Auswählen ---------- */
 const MIC = {on: false, txt: "", no: null, r: null};
-const canMic = () => !!SRec && !MIC.no;
+const canMic = () => !!SRec && !MIC.no && !QM();
 function micListen(target, done) {
   stopSpeech();
   let r; try { r = new SRec(); } catch (e) { MIC.no = "Spracherkennung ließ sich nicht starten."; render(); return; }
@@ -1791,7 +1812,7 @@ function micListen(target, done) {
   try { r.start(); } catch (e) { MIC.on = false; MIC.no = "Spracherkennung ließ sich nicht starten."; render(); }
 }
 const micPanel = () => '<div class="card center"><div class="micpulse">' + ic("mic", 40) + '</div><p class="serif" style="font-size:20px;margin:8px 0 0">' + esc(MIC.txt || "Ich höre zu …") + '</p></div><button class="btn ghost block" data-act="micStop">Fertig</button>';
-const micNote = () => canMic() ? "" : '<p class="note">' + (MIC.no ? esc(MIC.no) : "Spracherkennung gibt es in diesem Browser nicht.") + " Sag es laut und vergleiche dann selbst.</p>";
+const micNote = () => canMic() ? "" : QM() ? '<p class="note">' + ic("moon", 14) + " Leise-Modus: Sag es in Gedanken oder bewege nur die Lippen, dann vergleiche mit der Lösung.</p>" : '<p class="note">' + (MIC.no ? esc(MIC.no) : "Spracherkennung gibt es in diesem Browser nicht.") + " Sag es laut und vergleiche dann selbst.</p>";
 function heardBox(target, said) {
   const sc = trScore(target, said), good = sc.score >= .85, mid = sc.score >= .6;
   return '<div class="fb ' + (mid ? "ok" : "bad") + '" style="border-radius:16px;padding:14px 16px;margin:12px 0"><b>' + (good ? "Sehr gut!" : mid ? "Fast!" : "Noch nicht ganz.") + '</b><div class="sub" style="color:inherit">Erkannt: „' + esc(said || "…") + '“</div><div class="serif" style="font-size:22px;margin-top:6px">' + sc.t.map((w, i) => '<span class="' + (sc.hit[i] ? "whit" : "wmiss") + '">' + esc(w) + "</span>").join(" ") + "</div></div>";
@@ -1827,7 +1848,7 @@ function boxPrep() {
   const p4 = (r, pool) => shuf([r].concat(shuf(pool.filter(z => z && z !== r)).filter((z, i, a) => a.indexOf(z) === i).slice(0, 3)));
   B.cur = {k, t, x: Object.assign({}, x), o: t === "listen" ? p4(x.de, deP) : t === "rev" ? p4(x.pl, plP) : null}; B.res = null; B.ans = null; B.said = null; B.self = false;
 }
-function boxAuto() { const B = ui.box; if (B && B.cur && B.cur.t === "listen" && !B.res) say(S.box[B.cur.k].pl); }
+function boxAuto() { const B = ui.box; if (QM()) return; if (B && B.cur && B.cur.t === "listen" && !B.res) say(S.box[B.cur.k].pl); }
 function boxScore(ok) {
   const B = ui.box, x = S.box[B.cur.k]; B.res = ok ? "ok" : "bad";
   if (ok) { x.n++; B.ok++; sfx.ok(); addPts(2); if (x.n >= 3) { delete S.box[B.cur.k]; B.cleared++; B.gone = true; } else { B.gone = false; B.q.push(B.cur.k); } }
@@ -1846,8 +1867,8 @@ function viewBox() {
   }
   const c = B.cur, x = c.x;
   const dots = '<div style="display:flex;gap:5px;justify-content:center;margin-top:10px">' + [0, 1, 2].map(i => '<i style="width:10px;height:10px;border-radius:50%;background:' + (i < x.n ? "#FFFFFF" : "rgba(255,255,255,.3)") + '"></i>').join("") + "</div>";
-  h += '<div class="qcard" style="text-align:center"><div class="kick">' + {listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", say: "Sag es laut auf Polnisch"}[c.t] + "</div>";
-  if (c.t === "listen") h += B.res ? '<div class="big">' + esc(x.pl) + "</div>" : '<button class="bigspk" style="margin:10px auto 0" data-act="vSay" data-w="' + esc(x.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 40) + "</button>";
+  h += '<div class="qcard" style="text-align:center"><div class="kick">' + (QM() ? {listen: "Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", say: "Sag es lautlos auf Polnisch"} : {listen: "Hör zu. Was bedeutet das?", rev: "Wie sagt man das auf Polnisch?", say: "Sag es laut auf Polnisch"})[c.t] + "</div>";
+  if (c.t === "listen") h += B.res || QM() ? '<div class="big">' + esc(x.pl) + "</div>" : '<button class="bigspk" style="margin:10px auto 0" data-act="vSay" data-w="' + esc(x.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 40) + "</button>";
   else h += '<div class="big">' + esc(x.de) + "</div>";
   h += dots + "</div>";
   if (c.t !== "say") {
@@ -1966,6 +1987,7 @@ function sheet() {
   h += "<label>Abschlusstest zum Freischalten der nächsten Lektion</label>" + seg("gate", [[0, "Aus"], [80, "80 %"], [90, "90 %"], [100, "100 %"]]);
   h += "<label>Tagesplan: Länge eines Blocks</label>" + seg("planMin", [[10, "10 Min"], [15, "15 Min"], [20, "20 Min"]]);
   h += "<label>Tagesplan: Block „Freies Sprechen“</label>" + seg("planTalk", [[true, "Mit"], [false, "Ohne"]]);
+  h += "<label>Leise-Modus</label>" + seg("quiet", [[false, "Aus"], [true, "An"]]) + '<p class="note">Kein Ton, kein Mikrofon. Hör- und Sprechaufgaben werden zu Lese-Aufgaben, Nachsprechen geht lautlos. Schnell umschalten kannst du mit dem Mond oben.</p>';
   h += "<label>Eigene Aufnahmen zum Vergleichen</label>" + seg("rec", [[false, "Aus"], [true, "An"]]) + '<p class="note">An: Beim Shadowing, im Hörtraining und bei der Challenge kannst du dich aufnehmen und mit dem Original vergleichen. Die Aufnahmen bleiben nur auf deinem iPhone und werden nicht gespeichert.</p>';
   h += "<label>Beispielsatz auf der Karteikarte</label>" + seg("ctx", [[true, "Zeigen"], [false, "Nur das Wort"]]);
   h += "<label>Deutsche Übersetzung beim Üben</label>" + seg("showDe", [[false, "Verdeckt"], [true, "Sichtbar"]]) + '<p class="note">Verdeckt: erst nach „Deutsch zeigen“ sichtbar, auch beim Nachsprechen.</p>';
@@ -1987,6 +2009,7 @@ function applyTheme() {
   const t = S.set.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
 }
 function render() {
+  document.body.classList.toggle("quiet", QM());
   applyTheme();
   if (!D) return;
   const key = ui.box ? "box-" + ui.box.i : ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
@@ -2061,6 +2084,9 @@ const A = {
   twUndo() { const w = ui.tw; if (w.st !== "added") return; delete S.cards["v:" + w.a[0]]; if (w.mine) { delete S.myw[w.a[0]]; delete VW[w.a[0]]; } { const r = dayRec(today()); r.nw = Math.max(0, (r.nw || 0) - 1); } w.st = "removed"; save(); render(); },
   twClose() { ui.tw = null; render(); },
   twBg(d, el, e) { if (e.target === el) { ui.tw = null; render(); } },
+  quiet() { S.set.quiet = !S.set.quiet; if (S.set.quiet) { stopSpeech(); try { storyPlayer.pause(); } catch (e) {} if (MIC.r) try { MIC.r.abort(); } catch (e) {} MIC.on = false; } save(); render(); toast(S.set.quiet ? "Leise-Modus an: kein Ton, kein Mikrofon. Hör- und Sprechaufgaben werden zu Lese-Aufgaben." : "Leise-Modus aus. Ton und Mikrofon sind wieder da.", S.set.quiet ? "img/sleeping.webp" : "img/happy.webp"); },
+  qGo(d) { ui.tab = "review"; ui.vt = null; ui.vpack = null; if (d.v === "box") { ui.wmode = "box"; render(); startBox(null); return; } ui.wmode = d.v; render(); window.scrollTo(0, 0); },
+  qHide() { ui.qHint = true; render(); },
   wkOpen() { ui.tab = "progress"; ui.pseg = "week"; render(); },
   boxGo(d) { startBox(d.v || null); },
   boxQuit() { stopSpeech(); ui.box = null; render(); },
