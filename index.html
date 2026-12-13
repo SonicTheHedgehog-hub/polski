@@ -212,6 +212,9 @@ details.rule summary::after{content:" ▾";color:var(--muted)}
 .qbtn.on{background:#2B2F5C;color:#F2D16B;box-shadow:none}
 .qcard2{box-shadow:inset 0 0 0 2px #2B2F5C}
 body.quiet button[data-act="vSay"],body.quiet button[data-act="vSlow"],body.quiet button[data-act="sayWord"],body.quiet button[data-act="sayLine"],body.quiet button[data-act="shPlay"],body.quiet button[data-act="playAll"],body.quiet button[data-act="stPlay"],body.quiet button[data-act="hPlay"],body.quiet .stgo,body.quiet .speed{display:none!important}
+.rline{padding:12px 0;border-bottom:1px solid var(--line);scroll-margin:90px}.rline:last-child{border-bottom:0}
+.rline.cur{background:rgba(242,183,5,.16);margin:0 -16px;padding:12px 16px}
+.rnum{flex:none;width:22px;font:800 12px Nunito,system-ui,sans-serif;color:var(--muted);padding-top:7px}
 .stgo{flex:none;width:30px;height:30px;margin-top:3px;border-radius:50%;border:0;background:var(--line);color:var(--ink);display:grid;place-items:center}
 .stline.cur .stgo{background:var(--red);color:#FFFFFF}
 .stline:last-child{border-bottom:0}.stline.cur{background:rgba(242,183,5,.18)}
@@ -808,6 +811,7 @@ function viewReview() {
   if (T && T.q.length) return viewVItem();
   if (ui.wmode === "read" && V) return ui.rd ? viewReadCard() : h + wSeg() + viewReadHome();
   if (ui.wmode === "texts") return ui.txo ? viewTextOne() : h + wSeg() + viewTexts();
+  if (ui.wmode === "lib") return ui.libo && RD ? viewLibStory() : h + wSeg() + viewLibHome();
   if (ui.wmode === "mine") return h + wSeg() + viewMine();
   if (ui.wmode === "loan") return h + wSeg() + viewLoan();
   if (ui.wmode === "box") return h + wSeg() + viewBoxHome();
@@ -820,7 +824,7 @@ function viewReview() {
   }
   return h + (DR ? wSeg() : "") + vHome();
 }
-const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["read", "Lesen"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["box", "Fehlerkiste" + (boxN() ? " · " + boxN() : "")], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
+const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["lib", "Geschichten"], ["read", "Lesemodus"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["box", "Fehlerkiste" + (boxN() ? " · " + boxN() : "")], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
 function vHome() {
   const nt = newToday(), goal = S.set.newPerDay, due = dueAll().length, fresh = nextNew(goal - nt).length;
   const cards = vCards(), total = Object.keys(VW).length, sure = cards.filter(k => S.cards[k].s >= 21).length, hard = hardWords();
@@ -1706,16 +1710,91 @@ function viewTextOne() {
 
 
 
+
+/* ---------- Czytanie: Lese-Bibliothek mit längeren Geschichten ---------- */
+let RD = null;
+const LVLS = ["A1", "A2", "B1", "B2"];
+const libSt = id => (S.lib = S.lib || {})[id] || (S.lib[id] = {at: 0});
+const libGl = pl => (pl.match(WRE) || []).map(w => RD.gloss[w.toLowerCase()] || null);
+function viewLibHome() {
+  if (!RD) return '<div class="card">Die Geschichten werden geladen …</div>';
+  let h = '<p class="sub" style="margin-top:0">Längere Geschichten zum Lesen, nach Niveau. Unter jedem Satz steht die Übersetzung, jedes Wort kannst du antippen. Lies auf deinem Niveau: Du solltest das meiste ohne Deutsch verstehen.</p>';
+  LVLS.forEach(lv => {
+    const ss = RD.stories.filter(x => x.level === lv);
+    h += '<div class="h2">' + lv + (ss.length ? "" : ' <span class="sub" style="font-weight:600">· bald</span>') + "</div>";
+    ss.forEach(x => {
+      const st = libSt(x.id), n = x.lines.length, pc = st.done ? 100 : Math.round(100 * Math.min(st.at + 1, n) / n * (st.at ? 1 : 0));
+      h += '<button class="card" style="display:block;width:100%;text-align:left;border:0" data-act="libOpen" data-id="' + x.id + '"><div class="kick" style="color:var(--muted)">' + esc(x.part || lv) + " · " + n + ' Sätze</div><div class="serif" style="font-size:24px">' + esc(x.title) + '</div><div class="sub">' + esc(x.de) + '</div><div class="mini" style="margin-top:10px;color:var(--muted)"><div class="bar dark" style="flex:1"><i style="width:' + pc + '%"></i></div><span>' + (st.done ? ic("check", 15, 3) + " gelesen" : pc ? pc + " %" : "neu") + "</span></div></button>";
+    });
+  });
+  return h;
+}
+function viewLibStory() {
+  const x = RD.stories.find(y => y.id === ui.libo), st = libSt(x.id), mode = S.set.libDe || "immer";
+  let h = '<div class="top"><button class="iconbtn" data-act="libBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;margin-left:10px"><div class="kick" style="color:var(--muted)">' + esc(x.level + " · " + (x.part || "")) + '</div><div class="serif" style="font-size:24px;line-height:1.15">' + esc(x.title) + "</div></div></div>";
+  h += '<div class="seg" role="group" aria-label="Deutsch">' + [["immer", "Deutsch immer"], ["tap", "Auf Antippen"], ["aus", "Aus"]].map(([k, t]) => '<button data-act="libMode" data-v="' + k + '" aria-pressed="' + (mode === k) + '">' + t + "</button>").join("") + "</div>";
+  if (st.at > 3 && !st.done && !ui.libJump) h += '<button class="btn ghost block" style="margin:10px 0 0" data-act="libJump">' + ic("arrow", 16) + " Weiterlesen ab Satz " + (st.at + 1) + "</button>";
+  if (!QM()) h += '<button class="btn ghost block" style="margin:10px 0 0" data-act="libPlay">' + ic(ui.libPlay ? "pause" : "play", 16) + (ui.libPlay ? " Vorlesen anhalten" : " Vorlesen ab hier") + "</button>";
+  h += '<p class="note" style="margin:8px 0 0">Wort unbekannt? Antippen zeigt Grundform, Übersetzung und Fall, und es kommt in deine Vokabeln.</p>';
+  h += '<div class="card" style="padding:6px 16px">' + x.lines.map((l, i) => '<div class="rline' + (ui.libCur === i ? " cur" : "") + '" id="rl-' + i + '" data-i="' + i + '"><div style="display:flex;gap:10px;align-items:flex-start"><span class="rnum">' + (i + 1) + '</span><div style="flex:1"><div class="serif" style="font-size:20px;line-height:1.45">' + tapLine(l[0], libGl(l[0]), "r:" + x.id + "|" + i) + "</div>" + (mode === "immer" || (ui.libShow || {})[i] ? '<div class="sub" style="margin-top:2px">' + esc(l[1]) + "</div>" : mode === "tap" ? '<button class="linkbtn" style="padding:2px 0 0;font-size:13px" data-act="libDe" data-i="' + i + '">Deutsch zeigen</button>' : "") + '</div><button class="iconbtn" style="width:36px;height:36px;flex:none" data-act="vSay" data-w="' + esc(l[0]) + '" aria-label="Anhören">' + ic("spk", 16) + "</button></div></div>").join("") + "</div>";
+  h += '<div class="h2">Hast du alles verstanden?</div><div class="card">';
+  const Qs = ui.libQ || (ui.libQ = {});
+  x.quiz.forEach((q, qi) => {
+    const ans = Qs[qi];
+    const ord = (ui.libOrd || (ui.libOrd = {}))[qi] || (ui.libOrd[qi] = shuf(q.o.map((_, k) => k)));
+    h += '<div style="margin-bottom:14px"><b class="serif" style="font-weight:400;font-size:20px">' + (qi + 1) + ". " + esc(q.q) + '</b><div class="sub">' + esc(q.qde) + '</div><div class="opts" style="margin-top:8px">' + ord.map(oi => [q.o[oi], oi]).map(([o, oi]) => '<button class="serif2 ' + (ans != null ? (oi === q.a ? "ok" : oi === ans ? "bad" : "") : "") + '" data-act="libQuiz" data-q="' + qi + '" data-i="' + oi + '"' + (ans != null ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div></div>";
+  });
+  const nA = Object.keys(Qs).length, nR = x.quiz.filter((q, qi) => Qs[qi] === q.a).length;
+  if (nA === x.quiz.length) h += '<p style="margin:0"><b>' + nR + " von " + x.quiz.length + " richtig.</b> " + (nR === x.quiz.length ? "Super, du hast die Geschichte verstanden!" : "Lies die Stellen noch einmal nach.") + "</p>";
+  h += "</div>";
+  const nx = RD.stories[RD.stories.indexOf(x) + 1];
+  if (st.done && nx) h += '<button class="btn red block" style="min-height:58px" data-act="libOpen" data-id="' + nx.id + '">Weiter: ' + esc(nx.title) + " " + ic("arrow", 18) + "</button>";
+  return h;
+}
+let libObs = null;
+function libObserve() {
+  if (libObs) { libObs.disconnect(); libObs = null; }
+  if (!ui.libo || !RD || ui.tab !== "review" || ui.wmode !== "lib" || !("IntersectionObserver" in window)) return;
+  const st = libSt(ui.libo), x = RD.stories.find(y => y.id === ui.libo);
+  libObs = new IntersectionObserver(es => {
+    let ch = false;
+    es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.i; if (i > st.at) { st.at = i; ch = true; } } });
+    if (ch) {
+      if (st.at >= x.lines.length - 1 && !st.read) { st.read = true; addPts(15); { const r = dayRec(today()); r.act = true; } toast("Geschichte gelesen! +15 Punkte. Unten warten noch 3 Fragen.", "img/celebrating.webp"); }
+      clearTimeout(libObserve.t); libObserve.t = setTimeout(save, 1500);
+    }
+  }, {threshold: 0.6});
+  document.querySelectorAll(".rline").forEach(el => libObs.observe(el));
+}
+async function libRead(from) {
+  const x = RD.stories.find(y => y.id === ui.libo), my = ui.libPlay = Date.now();
+  for (let i = from; i < x.lines.length; i++) {
+    if (ui.libPlay !== my || ui.libo !== x.id) return;
+    ui.libCur = i; document.querySelectorAll(".rline.cur").forEach(e => e.classList.remove("cur"));
+    const el = $("#rl-" + i); if (el) { el.classList.add("cur"); el.scrollIntoView({behavior: "smooth", block: "center"}); }
+    await say(x.lines[i][0]);
+    if (ui.libPlay !== my) return;
+    await new Promise(r => setTimeout(r, 350));
+  }
+  ui.libPlay = null; ui.libCur = null; render();
+}
+
 /* ---------- Texte: Wort antippen → Übersetzung, Grammatik, ab in die Vokabeln ---------- */
 const WRE = /[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/g;
 function tapLine(t, gl, key) {
   if (!gl) return esc(t);
-  let i = 0, last = 0, out = "";
-  t.replace(WRE, (m, off) => { out += esc(t.slice(last, off)); const a = gl[i]; out += '<button class="tw' + (a && S.cards["v:" + a[0]] ? " in" : "") + '" data-act="tw" data-k="' + key + '" data-i="' + i + '">' + esc(m) + "</button>"; i++; last = off + m.length; return m; });
-  return out + esc(t.slice(last));
+  let i = 0;
+  return t.split(/(\s+)/).map(chunk => {
+    if (!chunk || /^\s+$/.test(chunk)) return chunk;
+    let last = 0, out = "";
+    chunk.replace(WRE, (m, off) => { out += esc(chunk.slice(last, off)); const a = gl[i]; out += '<button class="tw' + (a && S.cards["v:" + a[0]] ? " in" : "") + '" data-act="tw" data-k="' + key + '" data-i="' + i + '">' + esc(m) + "</button>"; i++; last = off + m.length; return m; });
+    return '<span style="white-space:nowrap">' + out + esc(chunk.slice(last)) + "</span>";
+  }).join("");
 }
 function twGet(k, i) {
-  const [id, li] = k.split("|"), x = id.startsWith("s:") ? ST && ST.stories.find(t => t.id === id.slice(2)) : TX.texts.find(t => t.id === id); if (!x) return null;
+  const [id, li] = k.split("|");
+  if (id.startsWith("r:")) { const y = RD && RD.stories.find(t => t.id === id.slice(2)); if (!y) return null; const ln = y.lines[+li]; return {a: libGl(ln[0])[i], form: ln[0].match(WRE)[i], ex: ln[0], exDe: ln[1]}; }
+  const x = id.startsWith("s:") ? ST && ST.stories.find(t => t.id === id.slice(2)) : TX.texts.find(t => t.id === id); if (!x) return null;
   const text = li === "m" ? x.model : x.lines[+li][0], gl = li === "m" ? x.glm : x.gl[+li];
   return {a: gl[i], form: text.match(WRE)[i], ex: text, exDe: li === "m" ? "" : x.lines[+li][1]};
 }
@@ -1911,7 +1990,7 @@ function testScore(r, you) {
 
 
 function quietCard() {
-  if (QM()) return '<div class="card qcard2"><div style="display:flex;gap:12px;align-items:center"><img src="img/sleeping.webp" alt="" height="72"><div style="flex:1"><b>Leise-Modus ist an</b><div class="sub">Kein Ton, kein Mikrofon. Ideal für abends im Bett.</div></div></div><div class="opts" style="grid-template-columns:1fr 1fr;margin:12px 0 0"><button data-act="qGo" data-v="vocab">Vokabeln</button><button data-act="qGo" data-v="read">Lesemodus</button><button data-act="qGo" data-v="texts">Texte lesen</button><button data-act="qGo" data-v="box">Fehlerkiste</button></div><button class="linkbtn" style="padding:8px 0 0" data-act="quiet">Ton wieder einschalten</button></div>';
+  if (QM()) return '<div class="card qcard2"><div style="display:flex;gap:12px;align-items:center"><img src="img/sleeping.webp" alt="" height="72"><div style="flex:1"><b>Leise-Modus ist an</b><div class="sub">Kein Ton, kein Mikrofon. Ideal für abends im Bett.</div></div></div><div class="opts" style="grid-template-columns:1fr 1fr;margin:12px 0 0"><button data-act="qGo" data-v="vocab">Vokabeln</button><button data-act="qGo" data-v="read">Lesemodus</button><button data-act="qGo" data-v="lib">Geschichten</button><button data-act="qGo" data-v="box">Fehlerkiste</button></div><button class="linkbtn" style="padding:8px 0 0" data-act="quiet">Ton wieder einschalten</button></div>';
   const hr = new Date().getHours();
   if ((hr >= 22 || hr < 6) && !ui.qHint) return '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/sleeping.webp" alt="" height="60"><div style="flex:1"><b>Schon spät?</b><div class="sub">Im Leise-Modus lernst du ohne Ton und Mikrofon.</div><button class="btn primary" style="margin-top:8px;min-height:44px" data-act="quiet">' + ic("moon", 16) + ' Leise lernen</button></div><button class="iconbtn" style="align-self:flex-start" data-act="qHide" aria-label="Ausblenden">' + ic("close", 18) + "</button></div>";
   return "";
@@ -2154,7 +2233,7 @@ function render() {
   document.body.classList.toggle("quiet", QM());
   applyTheme();
   if (!D) return;
-  const key = ui.box ? "box-" + ui.box.i : ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
+  const key = ui.box ? "box-" + ui.box.i : ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.libo || "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
   const y = key === lastKey ? window.scrollY : 0;
   let h;
   if (ui.lesson) h = viewLesson();
@@ -2169,6 +2248,7 @@ function render() {
   $("#app").innerHTML = h;
   if (key === lastKey) window.scrollTo(0, y); else window.scrollTo(0, 0);
   lastKey = key;
+  libObserve();
 }
 
 /* ---------- Actions ---------- */
@@ -2253,6 +2333,13 @@ const A = {
   qGo(d) { ui.tab = "review"; ui.vt = null; ui.vpack = null; if (d.v === "box") { ui.wmode = "box"; render(); startBox(null); return; } ui.wmode = d.v; render(); window.scrollTo(0, 0); },
   qHide() { ui.qHint = true; render(); },
   mini() { ui.tab = "review"; ui.wmode = "vocab"; ui.vpack = null; startVocab({mini: true}); if (ui.vt && !ui.vt.q.length) { ui.vt = null; startBox(null); } render(); window.scrollTo(0, 0); },
+  libOpen(d) { ui.libPlay = null; stopSpeech(); ui.tab = "review"; ui.wmode = "lib"; ui.libo = d.id; ui.libQ = {}; ui.libOrd = {}; ui.libShow = {}; ui.libJump = false; ui.libCur = null; render(); window.scrollTo(0, 0); },
+  libBack() { ui.libPlay = null; stopSpeech(); ui.libo = null; save(); render(); },
+  libMode(d) { S.set.libDe = d.v; save(); render(); },
+  libDe(d) { (ui.libShow = ui.libShow || {})[+d.i] = 1; render(); },
+  libJump() { const at = libSt(ui.libo).at; ui.libJump = true; render(); setTimeout(() => { const el = $("#rl-" + at); if (el) el.scrollIntoView({block: "center"}); }, 30); },
+  libPlay() { if (ui.libPlay) { ui.libPlay = null; ui.libCur = null; stopSpeech(); render(); return; } unlockAudio(); const vis = [...document.querySelectorAll(".rline")].find(e => e.getBoundingClientRect().top > 60); ui.libPlay = 1; render(); libRead(vis ? +vis.dataset.i : 0); },
+  libQuiz(d) { const x = RD.stories.find(y => y.id === ui.libo), q = x.quiz[+d.q]; ui.libQ[+d.q] = +d.i; +d.i === q.a ? (sfx.ok(), addPts(2)) : sfx.bad(); if (Object.keys(ui.libQ).length === x.quiz.length) { const st = libSt(x.id); st.quiz = x.quiz.filter((qq, qi) => ui.libQ[qi] === qq.a).length; st.done = true; save(); } render(); },
   wkOpen() { ui.tab = "progress"; ui.pseg = "week"; render(); },
   boxGo(d) { startBox(d.v || null); },
   boxQuit() { stopSpeech(); ui.box = null; render(); },
@@ -2506,6 +2593,7 @@ document.addEventListener("change", e => {
 fetch("audio/index.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => { AUDIO = a || {}; if (ui.sheet) render(); });
 fetch("vocab.json").then(r => r.json()).then(d => { loadVocab(d); render(); }).catch(() => {});
 fetch("texts.json").then(r => r.json()).then(d => { TX = d; render(); }).catch(() => {});
+fetch("reads.json").then(r => r.json()).then(d => { RD = d; render(); }).catch(() => {});
 fetch("stories.json").then(r => r.json()).then(d => { ST = d; render(); }).catch(() => {});
 fetch("audio/stories.json").then(r => r.ok ? r.json() : {}).then(d => { STA = d || {}; render(); }).catch(() => {});
 fetch("drills.json").then(r => r.json()).then(d => { DR = d; render(); }).catch(() => {});

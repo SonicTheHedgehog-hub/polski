@@ -46,6 +46,9 @@ if os.path.exists("vocab.json"):
             add(default, w[0]); add(default, w[3])
             m = re.search(r"pf\.: ([^;]+)", w[5])
             if m: add(default, m.group(1).strip())
+if os.path.exists("reads.json"):
+    for x in json.load(open("reads.json", encoding="utf-8"))["stories"]:
+        for l in x["lines"]: add(default, l[0])
 if os.path.exists("texts.json"):
     for x in json.load(open("texts.json", encoding="utf-8"))["texts"]:
         for l in x.get("lines", []): add(default, l[0])
