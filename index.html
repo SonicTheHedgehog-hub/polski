@@ -216,6 +216,17 @@ body.quiet button[data-act="vSay"],body.quiet button[data-act="vSlow"],body.quie
 .rline.cur{background:rgba(242,183,5,.16);margin:0 -16px;padding:12px 16px}
 .rhead{padding:22px 0 10px}
 .rnum{flex:none;width:22px;font:800 12px Nunito,system-ui,sans-serif;color:var(--muted);padding-top:7px}
+.mis{box-shadow:inset 0 0 0 2px #F2B705}
+.misrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);font:inherit}
+.misrow.ok{opacity:.7}.misrow.ok b{text-decoration:line-through}
+.mise{font-size:24px;width:34px;text-align:center}
+.chestbtn{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}10%{transform:rotate(-2deg)}20%{transform:rotate(2deg)}30%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.chestbtn{animation:none}}
+.chestdone{margin-top:10px;padding:12px 14px;border-radius:14px;background:#FFF4D1;color:#5A4300;font-weight:700}
+.album{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acard{background:var(--panel);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 2px var(--line);min-height:120px}
+.acard.lock{display:grid;place-items:center;color:var(--muted);background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 8px,var(--line) 8px,var(--line) 10px)}
 .stgo{flex:none;width:30px;height:30px;margin-top:3px;border-radius:50%;border:0;background:var(--line);color:var(--ink);display:grid;place-items:center}
 .stline.cur .stgo{background:var(--red);color:#FFFFFF}
 .stline:last-child{border-bottom:0}.stline.cur{background:rgba(242,183,5,.18)}
@@ -657,6 +668,7 @@ function viewPath() {
   h += '<div class="mini"><span>Sprechen</span><div class="bar"><i style="width:' + ps + '%"></i></div><span>' + minutes(r.speak) + "/" + S.set.goalSpeak + " Min</span></div>" + cta + (!(S.days[today()] || {}).act ? '<button class="linkbtn" style="color:#FFFFFF;display:block;margin-top:10px;padding:0;opacity:.95" data-act="mini">' + ic("play", 14) + " Wenig Zeit? 5-Minuten-Runde</button>" : "") + "</section>";
   h += '<div class="trio"><div><b>' + sureCount() + '</b><span>Wörter sicher</span></div><div><b>' + weekMin("speak") + ' Min</b><span>gesprochen / Woche</span></div><div><b>' + weekMin("listen") + ' Min</b><span>gehört / Woche</span></div></div>';
   wkSnap();
+  h += missionCard();
   h += quietCard();
   if (!Sync.enabled && !S.cloudHint && progScore(S) >= 10) h += '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/flaga.webp" alt="" height="56"><div style="flex:1"><b>Fortschritt im Netz sichern</b><div class="sub">Damit nichts verloren geht, auch wenn das iPhone mal weg ist. Mit deinem Klar-Schiff-Konto.</div><button class="btn primary" style="margin-top:8px;min-height:44px" data-act="cloudOpen">Einrichten</button></div><button class="iconbtn" style="align-self:flex-start" data-act="cloudHide" aria-label="Ausblenden">' + ic("close", 18) + "</button></div>";
   { const wd = new Date().getDay(); if ((wd === 0 || wd === 1) && S.wkSeen !== monKey() && Object.keys(S.days).length > 3) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="wkOpen"><img src="img/reading.webp" alt="" height="64"><span style="flex:1"><b>Dein Wochenbericht ist da</b><br><span class="sub">Zahlen der letzten 7 Tage und ein Tipp vom Drachen</span></span>' + ic("arrow", 18) + "</button>"; }
@@ -1123,7 +1135,7 @@ async function playLesson(highlight) {
 function finishLesson() {
   const L = ui.lesson, l = L.l, now = Date.now();
   if (!S.done[l.id]) {
-    S.done[l.id] = now;
+    S.done[l.id] = now; { const rr = dayRec(today()); rr.les = (rr.les || 0) + 1; }
     l.chunks.forEach((c, i) => {
       if (!S.cards[l.id + ":" + i + ":h"]) S.cards[l.id + ":" + i + ":h"] = {due: startOfDay(now + DAY), reps: 0};
       if (!S.cards[l.id + ":" + i + ":s"]) S.cards[l.id + ":" + i + ":s"] = {due: startOfDay(now + 2 * DAY), reps: 0};
@@ -1768,9 +1780,9 @@ function libObserve() {
   const st = libSt(ui.libo), x = RD.stories.find(y => y.id === ui.libo);
   libObs = new IntersectionObserver(es => {
     let ch = false;
-    es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.i; if (i > st.at) { st.at = i; ch = true; } } });
+    es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.i; if (i > st.at) { const rr = dayRec(today()); rr.rdl = (rr.rdl || 0) + (i - st.at); st.at = i; ch = true; } } });
     if (ch) {
-      if (st.at >= x.lines.length - 1 && !st.read) { st.read = true; addPts(15); { const r = dayRec(today()); r.act = true; } toast("Geschichte gelesen! +15 Punkte. Unten warten noch 3 Fragen.", "img/celebrating.webp"); }
+      if (st.at >= x.lines.length - 1 && !st.read) { st.read = true; { const rr = dayRec(today()); rr.les = (rr.les || 0) + 1; } addPts(15); { const r = dayRec(today()); r.act = true; } toast("Geschichte gelesen! +15 Punkte. Unten warten noch 3 Fragen.", "img/celebrating.webp"); }
       clearTimeout(libObserve.t); libObserve.t = setTimeout(save, 1500);
     }
   }, {threshold: 0.6});
@@ -2165,6 +2177,79 @@ function viewWeek() {
   return h;
 }
 
+
+/* ---------- Misja dnia: Tagesmission mit Schatztruhe, Sammelkarten und Drachen-Rängen ---------- */
+const RANKS = [[1, "Jajo", "Ei"], [2, "Pisklę", "Küken"], [5, "Mały smok", "Kleiner Drache"], [10, "Młody smok", "Junger Drache"], [20, "Smok", "Drache"], [35, "Smok Wawelski", "Wawel-Drache"]];
+const rankOf = lv => RANKS.filter(r => lv >= r[0]).pop();
+const nextRank = lv => RANKS.find(r => r[0] > lv);
+const CARDS = [
+  ["Pierogi", "Es gibt sie süß und herzhaft. Pierogi ruskie heißen „ruthenische“, nicht „russische“, und sind mit Kartoffeln und Quark gefüllt."],
+  ["Hejnał", "Vom Turm der Marienkirche in Krakau wird jede Stunde eine Melodie geblasen, die mitten im Ton abbricht."],
+  ["Smok Wawelski", "Der Wawel-Drache soll unter der Burg in Krakau gewohnt haben. Ein Schuster überlistete ihn mit einem Schaf voller Schwefel."],
+  ["Imieniny", "Namenstage werden in Polen oft genauso gefeiert wie Geburtstage, manchmal sogar größer."],
+  ["Sto lat", "„Hundert Jahre!“ ist das Geburtstagslied. Man wünscht dem Geburtstagskind, hundert Jahre alt zu werden."],
+  ["Wigilia", "Am Heiligabend gibt es traditionell zwölf Gerichte ohne Fleisch, und ein Gedeck bleibt frei für einen unerwarteten Gast."],
+  ["Opłatek", "An Weihnachten teilt man eine dünne Oblate und wünscht sich dabei gegenseitig alles Gute."],
+  ["Śmigus-dyngus", "Am Ostermontag bespritzt man sich gegenseitig mit Wasser. Niemand ist vor einem Eimer sicher."],
+  ["Tłusty czwartek", "Am „fetten Donnerstag“ vor der Fastenzeit essen die Polen Millionen von Pączki, das sind Krapfen mit Rosenmarmelade."],
+  ["Chrząszcz", "„W Szczebrzeszynie chrząszcz brzmi w trzcinie“ ist der berühmteste Zungenbrecher: In Szczebrzeszyn summt ein Käfer im Schilf."],
+  ["Ą und Ę", "Die beiden Nasalvokale gibt es so in keiner anderen großen slawischen Sprache. Am Wortende klingt ę oft fast wie e."],
+  ["Sieben Fälle", "Polnisch hat sieben Fälle, darunter den Vokativ für die Anrede: Ola → Olu!, Tomek → Tomku!"],
+  ["Gdańsk", "Hier begann 1980 auf der Werft die Gewerkschaft Solidarność, eine der Wurzeln der friedlichen Wende in Europa."],
+  ["Bałtyk", "Die Ostsee ist meist kühl. Wer im Sommer bei 18 Grad baden geht, nennt das trotzdem „ciepło“."],
+  ["Mleczny bar", "Milchbars sind einfache Kantinen mit günstiger Hausmannskost, die es seit über hundert Jahren gibt."],
+  ["Żurek", "Saure Mehlsuppe, oft im ausgehöhlten Brot serviert. Ostern gehört sie für viele dazu."],
+  ["Kopernik", "Nikolaus Kopernikus, polnisch Mikołaj Kopernik, stammte aus Toruń und setzte die Sonne in die Mitte."],
+  ["Maria Skłodowska", "Marie Curie hieß eigentlich Maria Skłodowska und wurde in Warschau geboren. Sie bekam zwei Nobelpreise."],
+  ["Chopin", "Fryderyk Chopin wurde bei Warschau geboren. Sein Herz wird in der Heilig-Kreuz-Kirche in Warschau aufbewahrt."],
+  ["Proszę", "Ein Wort, viele Bedeutungen: bitte, bitte schön, wie bitte? und hier, bitte, wenn man etwas reicht."],
+  ["No", "„No“ heißt im Polnischen meist ja oder na ja, nicht nein. „No dobrze“ = na gut."],
+  ["Dzień dobry", "Man sagt es den ganzen Tag. Erst am Abend wechselt man zu „Dobry wieczór“."],
+  ["Pan und Pani", "Statt „Sie“ sagt man Herr oder Frau: „Czy pan wie …?“ heißt wörtlich „Weiß der Herr …?“"],
+  ["Na zdrowie", "Man sagt es beim Anstoßen und beim Niesen. Wörtlich: auf die Gesundheit."],
+  ["Kremówka", "Die Cremeschnitte aus Wadowice wurde berühmt, weil Papst Johannes Paul II. von ihr schwärmte."],
+  ["Zakopane", "Die „Winterhauptstadt“ Polens liegt am Fuß der Tatra. Der Giewont sieht aus wie ein schlafender Ritter."],
+  ["Mazury", "Die Masurische Seenplatte hat über tausend Seen, ideal zum Segeln und Paddeln."],
+  ["Bigos", "Jägereintopf aus Sauerkraut und Fleisch. Er schmeckt am dritten Tag am besten, sagen viele."],
+  ["Szarlotka", "Polnischer Apfelkuchen. Fast jede Babcia hat dafür ihr eigenes Rezept."],
+  ["Długie słowa", "„Konstantynopolitańczykowianeczka“ gilt als eines der längsten polnischen Wörter. Keine Sorge, das kommt in keinem Test vor."]];
+function missions() {
+  const q = QM();
+  return [
+    {k: "cards", e: "🃏", t: "20 Karten", de: "wiederholen oder neu lernen", v: r => (r.rv || 0) + (r.nw || 0), goal: 20, u: "", go: "mGoCards"},
+    {k: "learn", e: "📖", t: "1 Lernschritt", de: "Lektion, Test, Geschichte oder Fehlerkiste", v: r => (r.les || 0) + (r.box || 0), goal: 1, u: "", go: "mGoLearn"},
+    q ? {k: "read", e: "📚", t: "15 Sätze lesen", de: "in einer Geschichte, still", v: r => r.rdl || 0, goal: 15, u: "", go: "mGoRead"}
+      : {k: "listen", e: "🎧", t: "10 Min hören", de: "Geschichte, Lektion oder Podcast", v: r => (r.listen || 0) / 60, goal: 10, u: " Min", go: "mGoListen"},
+    q ? {k: "think", e: "🧠", t: "Fehlerkiste", de: "eine Runde, Antworten in Gedanken", v: r => r.box || 0, goal: 1, u: "", go: "mGoBox"}
+      : {k: "speak", e: "🗣️", t: "5 Min sprechen", de: "Challenge, Übersetzen oder Nachsprechen", v: r => (r.speak || 0) / 60, goal: 5, u: " Min", go: "mGoSpeak"}];
+}
+function missionCheck() {
+  if (!S || !S.days) return;
+  const r = dayRec(today()); r.mis = r.mis || {};
+  missions().forEach(m => {
+    if (!r.mis[m.k] && m.v(r) >= m.goal) { r.mis[m.k] = 1; S.pts += 10; markActive(); setTimeout(() => toast(m.e + " Mission geschafft: " + m.t + "! +10 XP", "img/happy.webp"), 300); save(); }
+  });
+}
+const missionAll = r => Object.keys(r.mis || {}).length >= 4;
+function perfectStreak() { const d = new Date(); let n = 0; if (!missionAll(S.days[ymd(d)] || {})) d.setDate(d.getDate() - 1); while (missionAll(S.days[ymd(d)] || {})) { n++; d.setDate(d.getDate() - 1); } return n; }
+function missionCard() {
+  const r = dayRec(today()), ms = missions(), lv = level(), rk = rankOf(lv), nr = nextRank(lv), xp = S.pts % 150, done = ms.filter(m => (r.mis || {})[m.k]).length, ps = perfectStreak();
+  let h = '<div class="card mis"><div style="display:flex;align-items:center;gap:12px"><img src="img/' + (lv >= 5 ? "flying" : lv >= 2 ? "happy" : "mascot") + '.webp" alt="" height="58"><div style="flex:1"><div class="kick" style="color:var(--muted)">Misja dnia · Tagesmission</div><b class="serif" style="font-weight:400;font-size:22px">Level ' + lv + " · " + rk[1] + '</b> <span class="sub">(' + rk[2] + ')</span><div class="mini" style="margin-top:4px;color:var(--muted)"><div class="bar dark" style="flex:1"><i style="width:' + (100 * xp / 150) + '%"></i></div><span>' + xp + "/150 XP</span></div>" + (nr ? '<div class="sub" style="font-size:12.5px">Ab Level ' + nr[0] + " wirst du zum " + nr[2] + "</div>" : "") + "</div></div>";
+  h += '<div style="margin-top:10px">' + ms.map(m => { const v = Math.min(m.goal, m.v(r)), ok = (r.mis || {})[m.k]; return '<button class="misrow' + (ok ? " ok" : "") + '" data-act="' + m.go + '"><span class="mise">' + (ok ? "✅" : m.e) + '</span><span style="flex:1;text-align:left"><b>' + m.t + '</b><span class="sub" style="display:block;font-size:13px">' + m.de + '</span><span class="bar dark" style="display:block;margin-top:5px;height:6px"><i style="width:' + (100 * v / m.goal) + '%"></i></span></span><span class="sub" style="width:58px;text-align:right">' + (ok ? "+10" : (m.u ? Math.floor(v) : v) + "/" + m.goal + m.u) + "</span></button>"; }).join("") + "</div>";
+  if (done >= 4) h += r.chest ? '<div class="chestdone">' + esc(r.chest) + "</div>" : '<button class="btn red block chestbtn" style="min-height:60px;margin-top:10px" data-act="chest">🎁 Schatztruhe öffnen</button>';
+  else h += '<p class="sub" style="margin:10px 0 0">Noch ' + (4 - done) + " bis zur Schatztruhe 🎁" + (ps ? " · " + ps + (ps === 1 ? " perfekter Tag" : " perfekte Tage") + " in Folge" : "") + "</p>";
+  const nc = (S.cards2 || []).length;
+  if (nc) h += '<button class="linkbtn" style="padding:8px 0 0" data-act="album">📇 Sammelkarten: ' + nc + " von " + CARDS.length + "</button>";
+  return h + "</div>";
+}
+function viewAlbum() {
+  const have = S.cards2 || [];
+  let h = '<div class="top"><button class="iconbtn" data-act="albumBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;margin-left:10px"><div class="serif" style="font-size:24px">Ciekawostki</div><div class="sub">Deine Sammelkarten · ' + have.length + " von " + CARDS.length + "</div></div></div>";
+  h += '<p class="sub">Jede volle Tagesmission öffnet eine Schatztruhe. Manchmal liegt eine neue Karte über Polen darin.</p>';
+  h += '<div class="album">' + CARDS.map((c, i) => have.includes(i) ? '<div class="acard"><b class="serif" style="font-weight:400;font-size:20px">' + esc(c[0]) + '</b><div class="sub" style="margin-top:4px">' + esc(c[1]) + "</div></div>" : '<div class="acard lock"><span style="font-size:28px">?</span></div>').join("") + "</div>";
+  return h;
+}
+
 /* ---------- Kapitelprüfung ---------- */
 const examBest = ch => (S.exam || {})[ch];
 const examOK = ch => !gatePct() || (examBest(ch) || 0) >= gatePct();
@@ -2246,7 +2331,9 @@ function render() {
   const key = ui.box ? "box-" + ui.box.i : ui.test ? "test-" + ui.test.phase + ui.test.i : ui.lesson ? "lesson-" + ui.lesson.step + "-" + ui.lesson.phase + "-" + ui.lesson.sh + "-" + ui.lesson.exI : ui.tab + (ui.tab === "review" ? "-" + (ui.wmode || "") + (ui.rd ? "rd" + ui.rd.i : "") + (ui.txo ? ui.txo + (ui.txs ? ui.txs.i : "") : "") + (ui.libo || "") + (ui.vpack || "") + "-" + (ui.vt ? ui.vt.done : "h") + "-" + (ui.cx ? ui.cx.done : "") + "-" + (ui.ax ? ui.ax.done : "") : "");
   const y = key === lastKey ? window.scrollY : 0;
   let h;
-  if (ui.lesson) h = viewLesson();
+  missionCheck();
+  if (ui.album) h = '<main class="scroll">' + viewAlbum() + "</main>" + tabbar();
+  else if (ui.lesson) h = viewLesson();
   else if (ui.test) h = viewTest();
   else if (ui.box) h = viewBox();
   else {
@@ -2350,6 +2437,23 @@ const A = {
   libJump() { const at = libSt(ui.libo).at; ui.libJump = true; render(); setTimeout(() => { const el = $("#rl-" + at); if (el) el.scrollIntoView({block: "center"}); }, 30); },
   libPlay() { if (ui.libPlay) { ui.libPlay = null; ui.libCur = null; stopSpeech(); render(); return; } unlockAudio(); const vis = [...document.querySelectorAll(".rline")].find(e => e.getBoundingClientRect().top > 60); ui.libPlay = 1; render(); libRead(vis ? +vis.dataset.i : 0); },
   libQuiz(d) { const x = RD.stories.find(y => y.id === ui.libo), q = x.quiz[+d.q]; ui.libQ[+d.q] = +d.i; +d.i === q.a ? (sfx.ok(), addPts(2)) : sfx.bad(); if (Object.keys(ui.libQ).length === x.quiz.length) { const st = libSt(x.id); st.quiz = x.quiz.filter((qq, qi) => ui.libQ[qi] === qq.a).length; st.done = true; save(); } render(); },
+  mGoCards() { ui.tab = "review"; ui.wmode = "vocab"; ui.vpack = null; startVocab({}); render(); window.scrollTo(0, 0); },
+  mGoLearn() { const nl = nextLesson(); if (nl) { S.done[nl.id] && gatePct() ? startTest(nl.id) : A.open({id: nl.id}); } else if (boxN()) startBox(null); else { ui.tab = "review"; ui.wmode = "lib"; render(); } },
+  mGoListen() { ui.tab = "listen"; ui.lmode = "stories"; ui.story = null; render(); window.scrollTo(0, 0); },
+  mGoSpeak() { ui.tab = "speak"; ui.speak.mode = "ch"; render(); window.scrollTo(0, 0); },
+  mGoRead() { ui.tab = "review"; ui.wmode = "lib"; render(); window.scrollTo(0, 0); },
+  mGoBox() { if (boxN()) startBox(null); else { ui.tab = "review"; ui.wmode = "vocab"; startVocab({}); render(); } },
+  chest() {
+    const r = dayRec(today()); if (r.chest || !missionAll(r)) return;
+    S.cards2 = S.cards2 || []; const free = CARDS.map((_, i) => i).filter(i => !S.cards2.includes(i));
+    const roll = Math.random(); let msg;
+    if (free.length && (roll < .5 || (S.cards2.length < 3))) { const i = free[Math.floor(Math.random() * free.length)]; S.cards2.push(i); msg = "📇 Neue Sammelkarte: " + CARDS[i][0] + "! " + CARDS[i][1]; ui.album = false; }
+    else { const b = [20, 25, 30, 40, 50][Math.floor(Math.random() * 5)]; S.pts += b; msg = "💰 Bonus: +" + b + " XP!"; }
+    const ps = perfectStreak(); if (ps === 3 || ps === 7 || ps === 30) { S.pts += ps * 10; msg += " 🔥 " + ps + " perfekte Tage in Folge: +" + ps * 10 + " XP extra!"; }
+    r.chest = msg; sfx.done(); save(); render(); toast("Schatztruhe geöffnet!", "img/celebrating.webp");
+  },
+  album() { ui.album = true; render(); window.scrollTo(0, 0); },
+  albumBack() { ui.album = false; render(); },
   wkOpen() { ui.tab = "progress"; ui.pseg = "week"; render(); },
   boxGo(d) { startBox(d.v || null); },
   boxQuit() { stopSpeech(); ui.box = null; render(); },
@@ -2357,7 +2461,7 @@ const A = {
   boxMic() { unlockAudio(); const B = ui.box, pl = B.cur.x.pl; micListen(pl, (said, sc) => { B.said = said; boxScore(sc >= .75); render(); say(pl); }); },
   boxShow() { ui.box.self = true; render(); say(ui.box.cur.x.pl); },
   boxSelf(d) { boxScore(d.v === "1"); render(); },
-  boxNext() { const B = ui.box; B.i++; while (B.i < B.q.length && !S.box[B.q[B.i]]) B.i++; if (B.i < B.q.length) boxPrep(); else { sfx.done(); checkBadges(); } render(); window.scrollTo(0, 0); boxAuto(); },
+  boxNext() { const B = ui.box; B.i++; while (B.i < B.q.length && !S.box[B.q[B.i]]) B.i++; if (B.i < B.q.length) boxPrep(); else { sfx.done(); { const rr = dayRec(today()); rr.box = (rr.box || 0) + 1; } save(); checkBadges(); } render(); window.scrollTo(0, 0); boxAuto(); },
   exam(d) { if (d.st === "lock") toast("Bestehe zuerst alle Lektionen dieses Kapitels.", "img/thinking.webp"); else startExam(d.id); },
   testGo() { ui.test.phase = "q"; render(); const q = ui.test.q[0]; if (q.t === "listen" || q.t === "qa") say(q.q); },
   testQuit() { stopSpeech(); ui.test = null; ui.tab = "path"; render(); },
@@ -2376,6 +2480,7 @@ const A = {
     if (T.i >= T.q.length) {
       const pct = Math.round(100 * T.pts / T.q.length); S.pass = S.pass || {};
       S.log = (S.log || []).concat([{d: today(), k: T.kind || "test", id: T.id, pct, sec: T.sec || {}}]).slice(-300);
+      { const rr = dayRec(today()); rr.les = (rr.les || 0) + 1; }
       if (T.kind === "exam") { S.exam = S.exam || {}; const first = !((S.exam[T.id] || 0) >= (gatePct() || 60)); S.exam[T.id] = Math.max(S.exam[T.id] || 0, pct); T.phase = "end"; if (pct >= (gatePct() || 60)) { sfx.done(); if (first) { addPts(100); checkBadges(); } } save(); render(); window.scrollTo(0, 0); return; }
       const was = passed(D.lessons.find(x => x.id === T.id));
       S.pass[T.id] = Math.max(S.pass[T.id] || 0, pct); T.phase = "end";
