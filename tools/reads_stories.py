@@ -179,3 +179,185 @@ Wieczorem Semyon pisze w zeszycie. | Am Abend schreibt Semyon in sein Heft.
   ("Jaka jest woda?", "Wie ist das Wasser?", ["zimna", "ciepła", "brudna"], 0),
   ("Co jest nad morzem po deszczu?", "Was ist nach dem Regen über dem Meer?", ["tęcza", "słońce i księżyc", "burza"], 0)]},
 ]
+
+# ---------- A2: Fortsetzung, Teil 4–6 (Vergangenheit, Zukunft, Konditional). Zeilen mit „## “ sind Kapitelüberschriften. ----------
+STORIES += [
+ {"id": "r-krakow", "level": "A2", "title": "Weekend w Krakowie", "de": "Ein Wochenende in Krakau", "part": "Semyon w Gdańsku · Teil 4", "text": """
+## Rozdział 1: Podróż | Kapitel 1: Die Reise
+W zeszły piątek Semyon pojechał do Krakowa. | Letzten Freitag ist Semyon nach Krakau gefahren.
+Ola nie mogła jechać, bo miała dużo pracy w szkole. | Ola konnte nicht mitfahren, weil sie viel Arbeit in der Schule hatte.
+Ale Kuba miał wolne i pojechał z nim. | Aber Kuba hatte frei und ist mit ihm gefahren.
+Kupili bilety w aplikacji już w poniedziałek. | Sie haben die Fahrkarten schon am Montag in der App gekauft.
+Pociąg odjeżdżał o szóstej rano. | Der Zug fuhr um sechs Uhr morgens ab.
+Semyon wstał o piątej i był bardzo zmęczony. | Semyon ist um fünf aufgestanden und war sehr müde.
+Na dworcu kupił kawę i dwie drożdżówki. | Am Bahnhof hat er einen Kaffee und zwei Hefeteilchen gekauft.
+Kuba przyszedł w ostatniej chwili. | Kuba kam in letzter Minute.
+„Przepraszam! Autobus się spóźnił!” | „Entschuldigung! Der Bus hatte Verspätung!“
+Podróż trwała prawie sześć godzin. | Die Reise dauerte fast sechs Stunden.
+Semyon czytał książkę, a Kuba spał. | Semyon las ein Buch, und Kuba schlief.
+Za oknem były pola, lasy i małe wsie. | Draußen gab es Felder, Wälder und kleine Dörfer.
+W Warszawie wsiadło dużo ludzi. | In Warschau stiegen viele Leute ein.
+Obok Semyona usiadła starsza pani z psem. | Neben Semyon setzte sich eine ältere Frau mit einem Hund.
+Pies był mały i bardzo ciekawy. | Der Hund war klein und sehr neugierig.
+Cały czas chciał zjeść drożdżówkę Semyona. | Die ganze Zeit wollte er Semyons Hefeteilchen fressen.
+„Przepraszam, on zawsze jest głodny” – powiedziała pani. | „Entschuldigung, er hat immer Hunger“, sagte die Frau.
+Semyon się zaśmiał i dał psu mały kawałek. | Semyon lachte und gab dem Hund ein kleines Stück.
+## Rozdział 2: Kraków | Kapitel 2: Krakau
+O dwunastej byli w Krakowie. | Um zwölf waren sie in Krakau.
+Najpierw poszli do hotelu i zostawili plecaki. | Zuerst gingen sie ins Hotel und ließen die Rucksäcke dort.
+Potem poszli na Rynek Główny. | Dann gingen sie zum Hauptmarkt.
+Rynek był ogromny i pełen ludzi. | Der Markt war riesig und voller Menschen.
+Na środku stały Sukiennice. | In der Mitte standen die Tuchhallen.
+Semyon kupił tam małą drewnianą szkatułkę dla Oli. | Semyon kaufte dort ein kleines Holzkästchen für Ola.
+Nagle usłyszeli trąbkę z wieży kościoła. | Plötzlich hörten sie eine Trompete vom Kirchturm.
+„To hejnał” – wyjaśnił Kuba. | „Das ist der Hejnał“, erklärte Kuba.
+„Trębacz gra go co godzinę i zawsze przerywa w połowie.” | „Der Trompeter spielt ihn jede Stunde und bricht immer in der Mitte ab.“
+„Dlaczego?” zapytał Semyon. | „Warum?“, fragte Semyon.
+„To stara legenda. Opowiem ci wieczorem.” | „Das ist eine alte Legende. Ich erzähle sie dir am Abend.“
+Na obiad zjedli żurek w małej restauracji. | Zum Mittagessen aßen sie Żurek (saure Mehlsuppe) in einem kleinen Restaurant.
+Żurek był kwaśny, gorący i bardzo dobry. | Der Żurek war sauer, heiß und sehr gut.
+Po obiedzie poszli na Wawel. | Nach dem Essen gingen sie auf den Wawel.
+Zamek stał wysoko nad Wisłą. | Das Schloss stand hoch über der Weichsel.
+Pod zamkiem zobaczyli smoka z metalu. | Unter dem Schloss sahen sie einen Drachen aus Metall.
+Co kilka minut smok ział prawdziwym ogniem! | Alle paar Minuten spie der Drache echtes Feuer!
+Dzieci krzyczały, a Semyon zrobił mnóstwo zdjęć. | Die Kinder schrien, und Semyon machte jede Menge Fotos.
+## Rozdział 3: Deszczowa niedziela | Kapitel 3: Ein verregneter Sonntag
+W niedzielę rano padał deszcz. | Am Sonntagmorgen regnete es.
+„Co będziemy robić?” zapytał Semyon. | „Was machen wir?“, fragte Semyon.
+„Pójdziemy do muzeum, a potem na Kazimierz” – odpowiedział Kuba. | „Wir gehen ins Museum und dann nach Kazimierz“, antwortete Kuba.
+Muzeum było pod Rynkiem, pod ziemią. | Das Museum war unter dem Markt, unter der Erde.
+Zobaczyli tam, jak wyglądał Kraków siedemset lat temu. | Dort sahen sie, wie Krakau vor siebenhundert Jahren aussah.
+Potem poszli na Kazimierz, starą dzielnicę z małymi kawiarniami. | Dann gingen sie nach Kazimierz, ein altes Viertel mit kleinen Cafés.
+W jednej kawiarni było bardzo ciepło i przytulnie. | In einem Café war es sehr warm und gemütlich.
+Zamówili herbatę z malinami i sernik. | Sie bestellten Tee mit Himbeeren und Käsekuchen.
+„No to opowiadaj. Co z tym hejnałem?” | „Also erzähl. Was ist mit dem Hejnał?“
+Kuba zaczął opowiadać. | Kuba fing an zu erzählen.
+„Dawno temu trębacz zobaczył z wieży wrogów.” | „Vor langer Zeit sah ein Trompeter vom Turm aus Feinde.“
+„Zaczął grać, żeby ostrzec miasto.” | „Er fing an zu spielen, um die Stadt zu warnen.“
+„Ale strzała trafiła go w gardło i musiał przestać.” | „Aber ein Pfeil traf ihn in den Hals, und er musste aufhören.“
+„Miasto było uratowane, a melodia do dzisiaj kończy się w połowie.” | „Die Stadt war gerettet, und die Melodie endet bis heute in der Mitte.“
+„To smutna historia” – powiedział Semyon. | „Das ist eine traurige Geschichte“, sagte Semyon.
+„Ale piękna” – odpowiedział Kuba. | „Aber eine schöne“, antwortete Kuba.
+Wieczorem wrócili pociągiem do Gdańska. | Am Abend fuhren sie mit dem Zug nach Danzig zurück.
+W pociągu Semyon napisał SMS-a do Oli. | Im Zug schrieb Semyon Ola eine SMS.
+„Kraków jest piękny. Mam dla ciebie prezent.” | „Krakau ist schön. Ich habe ein Geschenk für dich.“
+„Następnym razem pojedziemy razem!” | „Nächstes Mal fahren wir zusammen!“
+Ola odpisała od razu: „Trzymam cię za słowo!” | Ola schrieb sofort zurück: „Ich nehme dich beim Wort!“
+""", "quiz": [
+  ("Dlaczego Ola nie pojechała do Krakowa?", "Warum ist Ola nicht nach Krakau gefahren?", ["Miała dużo pracy w szkole.", "Była chora.", "Nie lubi pociągów."], 0),
+  ("Co zobaczyli pod Wawelem?", "Was haben sie unter dem Wawel gesehen?", ["smoka z metalu", "trębacza", "duży sklep"], 0),
+  ("Dlaczego hejnał kończy się w połowie?", "Warum endet der Hejnał in der Mitte?", ["Strzała trafiła trębacza.", "Trębacz był zmęczony.", "Melodia jest za długa."], 0)]},
+
+ {"id": "r-grypa", "level": "A2", "title": "Chory Semyon", "de": "Semyon ist krank", "part": "Semyon w Gdańsku · Teil 5", "text": """
+## Rozdział 1: Zimny poniedziałek | Kapitel 1: Ein kalter Montag
+W listopadzie w Gdańsku było zimno i wietrznie. | Im November war es in Danzig kalt und windig.
+W poniedziałek Semyon czekał na tramwaj dwadzieścia minut. | Am Montag wartete Semyon zwanzig Minuten auf die Straßenbahn.
+Nie miał czapki ani szalika. | Er hatte keine Mütze und keinen Schal.
+Wieczorem zaczęło go boleć gardło. | Am Abend fing sein Hals an wehzutun.
+We wtorek rano obudził się z gorączką. | Am Dienstagmorgen wachte er mit Fieber auf.
+Bolała go głowa, bolały go plecy i nie miał siły wstać. | Ihm tat der Kopf weh, der Rücken tat weh, und er hatte keine Kraft aufzustehen.
+Zadzwonił do szefowej. | Er rief seine Chefin an.
+„Dzień dobry, pani Nowak. Niestety jestem chory.” | „Guten Tag, Frau Nowak. Leider bin ich krank.“
+„Proszę zostać w domu i iść do lekarza” – powiedziała szefowa. | „Bleiben Sie zu Hause und gehen Sie zum Arzt“, sagte die Chefin.
+„I proszę nie pracować z domu! Trzeba odpoczywać.” | „Und bitte nicht von zu Hause arbeiten! Man muss sich ausruhen.“
+Semyon zadzwonił do przychodni. | Semyon rief in der Praxis an.
+Pani w rejestracji powiedziała, że jest wolny termin o jedenastej. | Die Frau am Empfang sagte, dass um elf ein Termin frei ist.
+## Rozdział 2: U lekarza | Kapitel 2: Beim Arzt
+W przychodni było dużo ludzi. | In der Praxis waren viele Leute.
+Wszyscy kaszleli i kichali. | Alle husteten und niesten.
+Semyon czekał prawie godzinę. | Semyon wartete fast eine Stunde.
+W końcu lekarka zawołała: „Pan Semyon, proszę!” | Endlich rief die Ärztin: „Herr Semyon, bitte!“
+„Co panu dolega?” zapytała. | „Was fehlt Ihnen?“, fragte sie.
+„Mam gorączkę, boli mnie gardło i cały czas kaszlę.” | „Ich habe Fieber, mein Hals tut weh und ich huste die ganze Zeit.“
+Lekarka zbadała go i zajrzała mu do gardła. | Die Ärztin untersuchte ihn und schaute ihm in den Hals.
+„To grypa. Musi pan leżeć w łóżku co najmniej pięć dni.” | „Das ist eine Grippe. Sie müssen mindestens fünf Tage im Bett liegen.“
+„Proszę dużo pić i brać te tabletki trzy razy dziennie.” | „Trinken Sie viel und nehmen Sie diese Tabletten dreimal täglich.“
+Dała mu receptę i zwolnienie na tydzień. | Sie gab ihm ein Rezept und eine Krankschreibung für eine Woche.
+W aptece Semyon kupił tabletki i syrop na kaszel. | In der Apotheke kaufte Semyon Tabletten und Hustensaft.
+Farmaceutka powiedziała: „Szybkiego powrotu do zdrowia!” | Die Apothekerin sagte: „Gute Besserung!“
+## Rozdział 3: Najlepsza pielęgniarka | Kapitel 3: Die beste Krankenschwester
+W domu Semyon od razu poszedł do łóżka. | Zu Hause ging Semyon sofort ins Bett.
+Po godzinie ktoś zapukał do drzwi. | Nach einer Stunde klopfte jemand an die Tür.
+To była pani Basia z dużym garnkiem. | Es war Frau Basia mit einem großen Topf.
+„Słyszałam, jak pan kaszle przez ścianę!” | „Ich habe Sie durch die Wand husten gehört!“
+„Przyniosłam rosół. Na grypę nie ma nic lepszego.” | „Ich habe Brühe mitgebracht. Gegen Grippe gibt es nichts Besseres.“
+Za panią Basią do mieszkania wszedł Mruczek. | Hinter Frau Basia kam Mruczek in die Wohnung.
+Wskoczył na łóżko i położył się obok Semyona. | Er sprang aufs Bett und legte sich neben Semyon.
+„On wie, kiedy ktoś jest chory” – powiedziała pani Basia. | „Er weiß, wann jemand krank ist“, sagte Frau Basia.
+Rosół był gorący i pachniał jak w domu babci. | Die Brühe war heiß und duftete wie bei Oma zu Hause.
+Wieczorem zadzwoniła Ola. | Am Abend rief Ola an.
+„Biedny Semyon! Czego potrzebujesz?” | „Armer Semyon! Was brauchst du?“
+„Niczego. Mam rosół, tabletki i kota.” | „Nichts. Ich habe Brühe, Tabletten und einen Kater.“
+Ola się zaśmiała. „Jutro przyniosę ci miód i cytryny.” | Ola lachte. „Morgen bringe ich dir Honig und Zitronen.“
+Przez cały tydzień pani Basia przychodziła codziennie. | Die ganze Woche kam Frau Basia jeden Tag.
+Ola przynosiła owoce i nowe książki. | Ola brachte Obst und neue Bücher.
+Kuba wysyłał śmieszne filmiki z kotami. | Kuba schickte lustige Katzenvideos.
+A Mruczek prawie nie wychodził z jego mieszkania. | Und Mruczek ging kaum aus seiner Wohnung.
+W następny poniedziałek Semyon był zdrowy. | Am nächsten Montag war Semyon gesund.
+Kupił ciepłą czapkę, szalik i rękawiczki. | Er kaufte eine warme Mütze, einen Schal und Handschuhe.
+I dużą puszkę karmy dla Mruczka. | Und eine große Dose Futter für Mruczek.
+„Dla najlepszej pielęgniarki w Gdańsku” – powiedział. | „Für die beste Krankenschwester in Danzig“, sagte er.
+""", "quiz": [
+  ("Czego nie miał Semyon na przystanku?", "Was hatte Semyon an der Haltestelle nicht?", ["czapki i szalika", "biletu", "telefonu"], 0),
+  ("Co przyniosła pani Basia?", "Was hat Frau Basia mitgebracht?", ["rosół", "tort", "tabletki"], 0),
+  ("Kto jest „najlepszą pielęgniarką”?", "Wer ist die „beste Krankenschwester“?", ["Mruczek", "lekarka", "Ola"], 0)]},
+
+ {"id": "r-szansa", "level": "A2", "title": "Wielka szansa", "de": "Die große Chance", "part": "Semyon w Gdańsku · Teil 6", "text": """
+## Rozdział 1: Telefon | Kapitel 1: Der Anruf
+W środę po południu zadzwonił telefon. | Am Mittwochnachmittag klingelte das Telefon.
+Dzwoniła pani z firmy w Gdyni. | Es rief eine Frau von einer Firma in Gdynia an.
+„Dzień dobry, czy rozmawiam z panem Semyonem?” | „Guten Tag, spreche ich mit Herrn Semyon?“
+„Tak, słucham.” | „Ja, am Apparat.“
+„Dostaliśmy pana CV. Czy mógłby pan przyjść na rozmowę w piątek?” | „Wir haben Ihren Lebenslauf bekommen. Könnten Sie am Freitag zu einem Gespräch kommen?“
+Semyon był w szoku. | Semyon war geschockt.
+Wysłał CV dwa miesiące temu i już nie czekał na odpowiedź. | Er hatte den Lebenslauf vor zwei Monaten geschickt und wartete nicht mehr auf eine Antwort.
+„Oczywiście! O której?” | „Natürlich! Um wie viel Uhr?“
+„O dziesiątej. Rozmowa będzie po polsku.” | „Um zehn. Das Gespräch wird auf Polnisch sein.“
+Po polsku! Semyon poczuł, że ma zimne ręce. | Auf Polnisch! Semyon spürte, dass er kalte Hände hatte.
+## Rozdział 2: Przygotowania | Kapitel 2: Die Vorbereitung
+Wieczorem przyszła Ola. | Am Abend kam Ola.
+„Nie martw się. Będziemy ćwiczyć!” | „Mach dir keine Sorgen. Wir werden üben!“
+Ola jest nauczycielką, więc wie, jak uczyć. | Ola ist Lehrerin, also weiß sie, wie man unterrichtet.
+Napisała na kartce dziesięć pytań. | Sie schrieb zehn Fragen auf ein Blatt.
+„Proszę opowiedzieć coś o sobie.” | „Erzählen Sie bitte etwas über sich.“
+„Dlaczego chce pan pracować w naszej firmie?” | „Warum möchten Sie in unserer Firma arbeiten?“
+„Jakie są pana mocne strony?” | „Was sind Ihre Stärken?“
+Semyon odpowiadał, a Ola poprawiała błędy. | Semyon antwortete, und Ola korrigierte die Fehler.
+Ćwiczyli w środę i w czwartek do późna. | Sie übten am Mittwoch und am Donnerstag bis spät.
+Pani Basia też pomogła. | Frau Basia half auch.
+Wyprasowała mu koszulę i powiedziała: „Będzie dobrze!” | Sie bügelte ihm ein Hemd und sagte: „Es wird gut!“
+## Rozdział 3: Rozmowa | Kapitel 3: Das Gespräch
+W piątek Semyon wstał bardzo wcześnie. | Am Freitag stand Semyon sehr früh auf.
+Pojechał kolejką do Gdyni. | Er fuhr mit der S-Bahn nach Gdynia.
+Firma była w nowoczesnym budynku blisko morza. | Die Firma war in einem modernen Gebäude nah am Meer.
+W sali czekały na niego dwie osoby. | Im Raum warteten zwei Personen auf ihn.
+Pierwsze pytanie było takie samo jak na kartce Oli. | Die erste Frage war genau wie auf Olas Blatt.
+Semyon się uśmiechnął i zaczął mówić. | Semyon lächelte und fing an zu sprechen.
+Mówił powoli, ale pewnie. | Er sprach langsam, aber sicher.
+Kiedy nie znał słowa, mówił to inaczej. | Wenn er ein Wort nicht kannte, sagte er es anders.
+Na końcu kierownik zapytał: „Kiedy mógłby pan zacząć?” | Am Ende fragte der Leiter: „Wann könnten Sie anfangen?“
+„Od pierwszego lutego” – odpowiedział Semyon. | „Ab dem ersten Februar“, antwortete Semyon.
+„Odezwiemy się w przyszłym tygodniu. Dziękujemy!” | „Wir melden uns nächste Woche. Danke!“
+## Rozdział 4: Odpowiedź | Kapitel 4: Die Antwort
+Ten tydzień był bardzo długi. | Diese Woche war sehr lang.
+Semyon co chwilę sprawdzał telefon. | Semyon schaute ständig aufs Telefon.
+W czwartek przyszedł e-mail. | Am Donnerstag kam eine E-Mail.
+Semyon czytał go trzy razy, bo nie mógł uwierzyć. | Semyon las sie dreimal, weil er es nicht glauben konnte.
+„Z przyjemnością informujemy, że dostał pan tę pracę.” | „Wir freuen uns, Ihnen mitzuteilen, dass Sie die Stelle bekommen haben.“
+Od razu zadzwonił do Oli. | Sofort rief er Ola an.
+„Dostałem pracę! I to dzięki tobie!” | „Ich habe die Stelle bekommen! Und das dank dir!“
+„Nie dzięki mnie. Dzięki twojemu polskiemu!” | „Nicht dank mir. Dank deinem Polnisch!“
+W sobotę zrobili małą imprezę u pani Basi. | Am Samstag machten sie eine kleine Feier bei Frau Basia.
+Babcia Oli upiekła tort. | Olas Oma backte eine Torte.
+Kuba przyniósł szampana. | Kuba brachte Sekt mit.
+A Mruczek zjadł kawałek sera ze stołu, ale nikt nie był zły. | Und Mruczek fraß ein Stück Käse vom Tisch, aber niemand war böse.
+„Co pan będzie robił w nowej pracy?” zapytała pani Basia. | „Was werden Sie in der neuen Arbeit machen?“, fragte Frau Basia.
+„Będę projektował statki” – powiedział Semyon. | „Ich werde Schiffe konstruieren“, sagte Semyon.
+„A w wolnym czasie będę dalej uczył się polskiego.” | „Und in meiner Freizeit werde ich weiter Polnisch lernen.“
+Wszyscy podnieśli kieliszki. | Alle hoben die Gläser.
+„Sto lat, Semyon!” | „Sto lat, Semyon!“
+""", "quiz": [
+  ("Kto zadzwonił do Semyona w środę?", "Wer hat Semyon am Mittwoch angerufen?", ["pani z firmy w Gdyni", "Ola", "lekarka"], 0),
+  ("Jak Semyon przygotował się do rozmowy?", "Wie hat sich Semyon auf das Gespräch vorbereitet?", ["Ćwiczył z Olą.", "Czytał kryminały.", "Nic nie robił."], 0),
+  ("Co Semyon będzie robił w nowej pracy?", "Was wird Semyon in der neuen Arbeit machen?", ["projektował statki", "uczył dzieci", "piekł torty"], 0)]},
+]
