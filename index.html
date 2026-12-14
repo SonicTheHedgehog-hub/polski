@@ -1402,8 +1402,15 @@ function trListen() {
 let ST = null, STA = {};
 const storyPlayer = new Audio(); storyPlayer.preload = "auto";
 let storyLastT = 0;
-const storyMode = () => (S.set.storyMode === "pl" ? "pl" : "both");
-function storyFile(id) { const a = STA[id] || {}; return a[storyMode()] || a.pl || null; }
+const isLibStory = id => !!(ST && (ST.stories.find(x => x.id === id) || {}).lib);
+const storyMode = id => { const m = S.set.storyMode || "both"; return m === "depl" && !isLibStory(id === undefined ? ui.story : id) ? "both" : m; };
+function storyFile(id) { const a = STA[id] || {}; return a[storyMode(id)] || a.both || a.pl || null; }
+/* Bibliotheksgeschichten auch im Hören-Bereich, mit Richtung Deutsch → Polnisch */
+function mergeLibStories() {
+  if (!ST || !RD || ST.merged) return;
+  RD.stories.forEach(r => ST.stories.push({id: r.id, level: r.level, title: r.title, de: r.de, lib: true, lines: r.lines.map(l => [l[0], l[1]]), gl: r.lines.map(l => l[2] ? null : libGl(l[0]))}));
+  ST.merged = true;
+}
 const fmtT = s => Math.floor(s / 60) + ":" + pad2(Math.floor(s % 60));
 function viewStories() {
   if (!ST) return '<div class="card center"><p class="sub">Geschichten werden geladen …</p></div>';
@@ -1415,7 +1422,8 @@ function viewStories() {
 function viewStory() {
   const st = ST.stories.find(x => x.id === ui.story), f = storyFile(st.id), playing = !storyPlayer.paused && ui.storyOn === st.id;
   let h = '<div class="top"><button class="iconbtn" data-act="stBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;padding-left:12px"><div class="serif" style="font-size:22px">' + esc(st.title) + '</div><div class="sub">' + esc(st.de) + "</div></div></div>";
-  h += segRow("storyMode", storyMode(), [["both", "Polnisch · Deutsch · Polnisch"], ["pl", "Nur Polnisch"]], "stMode");
+  h += segRow("storyMode", storyMode(st.id), (st.lib ? [["depl", "Deutsch → Polnisch"]] : []).concat([["both", "PL · DE · PL"], ["pl", "Nur Polnisch"]]), "stMode");
+  if (storyMode(st.id) === "depl") h += '<p class="note" style="margin-top:6px"><b>Im Kopf übersetzen:</b> Du hörst den deutschen Satz. In der Pause sagst du ihn dir auf Polnisch, gern auch laut. Dann kommt die Lösung, zweimal.</p>';
   if (!f) return h + '<div class="card center"><p class="sub">Die Aufnahme wird gerade erzeugt. Schau in ein paar Minuten wieder vorbei.</p></div>';
   h += '<div class="now"><div style="display:flex;align-items:center;gap:14px"><button class="bigspk" style="width:72px;height:72px;flex:none" data-act="stPlay" aria-label="' + (playing ? "Pause" : "Abspielen") + '">' + ic(playing ? "pause" : "play", 30) + '</button><div style="flex:1"><div class="bar" style="height:8px"><i id="stbar" style="width:' + (ui.storyOn === st.id && storyPlayer.duration ? 100 * storyPlayer.currentTime / storyPlayer.duration : 0) + '%"></i></div><div class="sub" id="sttime" style="color:#FBF6EC;margin-top:6px">' + (ui.storyOn === st.id ? fmtT(storyPlayer.currentTime) : "0:00") + " / " + fmtT(f.d) + "</div></div></div></div>";
   h += speedRow();
@@ -2595,8 +2603,8 @@ document.addEventListener("change", e => {
 fetch("audio/index.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => { AUDIO = a || {}; if (ui.sheet) render(); });
 fetch("vocab.json").then(r => r.json()).then(d => { loadVocab(d); render(); }).catch(() => {});
 fetch("texts.json").then(r => r.json()).then(d => { TX = d; render(); }).catch(() => {});
-fetch("reads.json").then(r => r.json()).then(d => { RD = d; render(); }).catch(() => {});
-fetch("stories.json").then(r => r.json()).then(d => { ST = d; render(); }).catch(() => {});
+fetch("reads.json").then(r => r.json()).then(d => { RD = d; mergeLibStories(); render(); }).catch(() => {});
+fetch("stories.json").then(r => r.json()).then(d => { ST = d; mergeLibStories(); render(); }).catch(() => {});
 fetch("audio/stories.json").then(r => r.ok ? r.json() : {}).then(d => { STA = d || {}; render(); }).catch(() => {});
 fetch("drills.json").then(r => r.json()).then(d => { DR = d; render(); }).catch(() => {});
 fetch("lessons.json").then(r => r.json()).then(d => { D = d; vClean(); checkBadges(); render(); initStorage(); })

@@ -36,13 +36,17 @@ def pcm(voice, cfg, text):
 sil = lambda s: b"\x00\x00" * int(RATE * s)
 
 S = json.load(open("stories.json", encoding="utf-8"))["stories"]
+# Lese-Bibliothek: zusätzlich „depl“ = Deutsch – Denkpause – Polnisch – Pause – Polnisch (im Kopf übersetzen)
+if os.path.exists("reads.json"):
+    for r in json.load(open("reads.json", encoding="utf-8"))["stories"]:
+        S.append({"id": r["id"], "lines": [l[:2] for l in r["lines"]], "lib": True})
 os.makedirs("audio", exist_ok=True)
 outp = "audio/stories.json"
 old = json.load(open(outp, encoding="utf-8")) if os.path.exists(outp) else {}
 res, keep = {}, set()
 for st in S:
     res[st["id"]] = {}
-    for mode in (["both", "pl"] if DE else ["pl"]):
+    for mode in ((["both", "pl"] + (["depl"] if st.get("lib") else [])) if DE else ["pl"]):
         h = hashlib.sha1((VERSION + mode + json.dumps(st["lines"], ensure_ascii=False)).encode()).hexdigest()[:12]
         f = "s" + st["id"] + "-" + mode + "-" + h + ".mp3"
         keep.add(f)
@@ -54,7 +58,10 @@ for st in S:
         for pl, de in st["lines"]:
             starts.append(round(pos(), 2))
             p = pcm(PL, PLC, pl)
-            if mode == "both":
+            if mode == "depl":
+                think = min(6.0, 2.0 + 0.045 * len(pl))
+                buf += [pcm(DE, DEC, de), sil(think), p, sil(1.2), p, sil(2.0)]
+            elif mode == "both":
                 buf += [p, sil(1.0), pcm(DE, DEC, de), sil(1.0), p, sil(2.2)]
             else:
                 buf += [p, sil(1.6)]
