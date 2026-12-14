@@ -668,7 +668,7 @@ function viewPath() {
   h += '<div class="mini"><span>Sprechen</span><div class="bar"><i style="width:' + ps + '%"></i></div><span>' + minutes(r.speak) + "/" + S.set.goalSpeak + " Min</span></div>" + cta + (!(S.days[today()] || {}).act ? '<button class="linkbtn" style="color:#FFFFFF;display:block;margin-top:10px;padding:0;opacity:.95" data-act="mini">' + ic("play", 14) + " Wenig Zeit? 5-Minuten-Runde</button>" : "") + "</section>";
   h += '<div class="trio"><div><b>' + sureCount() + '</b><span>Wörter sicher</span></div><div><b>' + weekMin("speak") + ' Min</b><span>gesprochen / Woche</span></div><div><b>' + weekMin("listen") + ' Min</b><span>gehört / Woche</span></div></div>';
   wkSnap();
-  h += missionCard();
+  h += missionCard() + goalCard();
   h += quietCard();
   if (!Sync.enabled && !S.cloudHint && progScore(S) >= 10) h += '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/flaga.webp" alt="" height="56"><div style="flex:1"><b>Fortschritt im Netz sichern</b><div class="sub">Damit nichts verloren geht, auch wenn das iPhone mal weg ist. Mit deinem Klar-Schiff-Konto.</div><button class="btn primary" style="margin-top:8px;min-height:44px" data-act="cloudOpen">Einrichten</button></div><button class="iconbtn" style="align-self:flex-start" data-act="cloudHide" aria-label="Ausblenden">' + ic("close", 18) + "</button></div>";
   { const wd = new Date().getDay(); if ((wd === 0 || wd === 1) && S.wkSeen !== monKey() && Object.keys(S.days).length > 3) h += '<button class="card" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0" data-act="wkOpen"><img src="img/reading.webp" alt="" height="64"><span style="flex:1"><b>Dein Wochenbericht ist da</b><br><span class="sub">Zahlen der letzten 7 Tage und ein Tipp vom Drachen</span></span>' + ic("arrow", 18) + "</button>"; }
@@ -743,7 +743,10 @@ function vClean() {
 const newToday = () => S.vnew && S.vnew.d === today() ? S.vnew.n : 0;
 function nextNew(n) {
   const out = []; if (!V || n <= 0) return out;
-  for (const p of V.packs) for (const w of p.words) { if (out.length >= n) return out; if (!S.cards["v:" + w[0]]) out.push(w[0]); }
+  // Ziel-Pakete (Świnoujście) werden abwechselnd mit dem normalen Weg eingestreut
+  const fr = ps => ps.flatMap(p => p.words.map(w => w[0])).filter(pl => !S.cards["v:" + pl]);
+  const g = fr(V.packs.filter(p => p.level === "Ziel")), r = fr(V.packs.filter(p => p.level !== "Ziel"));
+  while (out.length < n && (g.length || r.length)) { const src = (out.length % 2 ? g : r).length ? (out.length % 2 ? g : r) : (g.length ? g : r); out.push(src.shift()); }
   return out;
 }
 const vCards = () => Object.keys(S.cards).filter(k => k.startsWith("v:") && VW[k.slice(2)]);
@@ -768,6 +771,10 @@ function choices(pl) {
 function startVocab(o = {}) {
   const q = [];
   if (o.drill) o.drill.forEach(pl => q.push({k: "card", id: "v:" + pl, drill: true}));
+  else if (o.pack) {
+    const fresh = V.packs.find(p => p.id === o.pack).words.map(w => w[0]).filter(pl => !S.cards["v:" + pl]).slice(0, 5);
+    fresh.forEach(pl => q.push({k: "intro", w: pl})); shuf(fresh).forEach(pl => q.push({k: "card", id: "v:" + pl}));
+  }
   else if (o.mini) {
     const due = dueAll().slice(0, 10);
     due.forEach(([id]) => q.push({k: "card", id}));
@@ -850,7 +857,7 @@ function vHome() {
   h += '<h2 class="serif" style="font-size:22px;margin:18px 0 10px;font-weight:400">Wortpakete</h2><div class="card">';
   let lvl = "";
   V.packs.forEach((p, i) => {
-    if (p.level !== lvl) { lvl = p.level; h += '<div class="kick" style="color:var(--muted);padding:' + (i ? "14px" : "0") + ' 0 4px">Niveau ' + lvl + "</div>"; }
+    if (p.level !== lvl) { lvl = p.level; h += '<div class="kick" style="color:var(--muted);padding:' + (i ? "14px" : "0") + ' 0 4px">' + (lvl === "Ziel" ? "🎯 Dein Ziel: Sommer in Świnoujście" : "Niveau " + lvl) + "</div>"; }
     const n = p.words.filter(w => S.cards["v:" + w[0]]).length;
     h += '<button class="packrow" data-act="vPack" data-id="' + p.id + '"><span class="pnum">' + (i + 1) + '</span><span style="flex:1;text-align:left"><b>' + esc(p.title) + '</b><span class="bar dark" style="display:block;margin-top:6px;height:6px"><i style="width:' + (100 * n / p.words.length) + '%"></i></span></span><span class="sub">' + n + "/" + p.words.length + "</span></button>";
   });
@@ -861,6 +868,8 @@ function viewPack() {
   const p = V.packs.find(x => x.id === ui.vpack);
   let h = '<div class="top"><button class="iconbtn" data-act="vPackClose" aria-label="Zurück">' + ic("back") + '</button><h1 class="page" style="margin:0;flex:1;font-size:26px;padding-left:12px">' + esc(p.title) + "</h1></div>";
   h += ui.vplay ? '<button class="btn red block" data-act="vPackStop">' + ic("stop") + " Stopp</button>" : '<button class="btn red block" data-act="vPackPlay">' + ic("play") + " Alle anhören, mit Beispielsatz</button>";
+  const left = p.words.filter(x => !S.cards["v:" + x[0]]).length;
+  if (left) h += '<button class="btn ghost block" style="margin-top:10px" data-act="vLearnPack">' + Math.min(5, left) + " neue aus diesem Paket lernen</button>";
   h += '<p class="note center">Tippe auf ein Wort oder einen Satz, um ihn zu hören.</p><div class="card">';
   p.words.forEach((x, i) => {
     const w = VW[x[0]], known = !!S.cards["v:" + w.pl];
@@ -2242,6 +2251,18 @@ function missionCard() {
   if (nc) h += '<button class="linkbtn" style="padding:8px 0 0" data-act="album">📇 Sammelkarten: ' + nc + " von " + CARDS.length + "</button>";
   return h + "</div>";
 }
+const GOAL = {date: "2027-07-01", rows: [["z-essen", "🐟", "Essen bestellen", "In der Smażalnia selbst bestellen und zahlen"], ["z-mama", "💬", "Mit Mama sprechen", "Einfache Gespräche, auch am Telefon"], ["z-familie", "👂", "Familie verstehen", "Was am Tisch und im Alltag gesagt wird"]]};
+function goalCard() {
+  if (!V) return "";
+  const days = Math.max(0, Math.ceil((new Date(GOAL.date + "T00:00:00") - new Date()) / DAY));
+  let h = '<div class="card mis"><div class="kick" style="color:var(--muted)">🎯 Mój cel · Mein Ziel</div><b class="serif" style="font-weight:400;font-size:22px">Lato w Świnoujściu</b><div class="sub">' + (days ? "Noch " + days + " Tage bis zum Sommer" : "Es ist Sommer – viel Spaß in Świnoujście!") + "</div>";
+  h += '<div style="margin-top:8px">' + GOAL.rows.map(([id, e, t, de]) => {
+    const p = V.packs.find(x => x.id === id); if (!p) return "";
+    const n = p.words.filter(w => S.cards["v:" + w[0]]).length, ok = n >= p.words.length;
+    return '<button class="misrow' + (ok ? " ok" : "") + '" data-act="goalPack" data-id="' + id + '"><span class="mise">' + (ok ? "✅" : e) + '</span><span style="flex:1;text-align:left"><b>' + t + '</b><span class="sub" style="display:block;font-size:13px">' + de + '</span><span class="bar dark" style="display:block;margin-top:5px;height:6px"><i style="width:' + (100 * n / p.words.length) + '%"></i></span></span><span class="sub" style="width:58px;text-align:right">' + n + "/" + p.words.length + "</span></button>";
+  }).join("") + '</div><p class="sub" style="margin:8px 0 0;font-size:13px">Die Sätze kommen auch von selbst in deine täglichen Karten.</p></div>';
+  return h;
+}
 function viewAlbum() {
   const have = S.cards2 || [];
   let h = '<div class="top"><button class="iconbtn" data-act="albumBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;margin-left:10px"><div class="serif" style="font-size:24px">Ciekawostki</div><div class="sub">Deine Sammelkarten · ' + have.length + " von " + CARDS.length + "</div></div></div>";
@@ -2634,6 +2655,8 @@ const A = {
   vDrill() { startVocab({drill: shuf(hardWords()).slice(0, 20)}); },
   vHome() { ui.vt = null; render(); },
   vQuit() { stopSpeech(); ui.vt = null; render(); },
+  goalPack(d) { ui.tab = "review"; ui.wmode = "vocab"; ui.vt = null; ui.vpack = d.id; ui.vplay = false; render(); window.scrollTo(0, 0); },
+  vLearnPack() { const id = ui.vpack; stopSpeech(); ui.vplay = false; ui.vpack = null; startVocab({pack: id}); window.scrollTo(0, 0); },
   vPack(d) { ui.vpack = d.id; ui.vplay = false; render(); },
   vPackClose() { stopSpeech(); ui.vplay = false; ui.vpack = null; render(); },
   vPackPlay() { vPackPlay(); },
