@@ -292,7 +292,7 @@ const DAY = 864e5;
 
 /* ---------- State ---------- */
 const DEF = () => ({v: 1, updated: 0, pts: 0, done: {}, cards: {}, days: {}, badges: {}, reviews: 0,
-  set: {theme: "auto", decode: "immer", rate: 0.85, sound: true, goalApp: 30, goalListen: 20, goalSpeak: 10, voice: "", multi: true, natural: true, newPerDay: 15, gate: 90, showDe: false, rec: false, quiet: false, ctx: true, planMin: 15, planTalk: true}});
+  set: {theme: "auto", decode: "immer", rate: 0.85, sound: true, goalApp: 30, goalListen: 20, goalSpeak: 10, voice: "", multi: true, natural: true, newPerDay: 15, gate: 90, showDe: false, rec: false, quiet: false, ctx: true, ask: "anki", planMin: 15, planTalk: true}});
 let S = DEF();
 try { const r = JSON.parse(localStorage.getItem("polski-v1") || "null"); if (r && r.v) S = Object.assign(DEF(), r, {set: Object.assign(DEF().set, r.set || {})}); } catch (e) {}
 let D = null;                      // lesson data
@@ -756,7 +756,15 @@ const dueAll = () => dueCards().filter(([id]) => cardOK(id));
 function hsh(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 // Übungsart passend zum Stand: erst erkennen, dann selbst abrufen
+const ANKI = () => S.set.ask !== "mix";
+function pickExAnki(c, pl) {
+  const r = c.reps || 0;
+  if (r === 0 || c.ivl === 0 || (c.lapses && Date.now() - (c.last || 0) < DAY)) return "flash";
+  if (r < 3) return (hsh(pl) + r) % 2 && !QM() ? "lflash" : "flash";
+  return (hsh(pl) + r) % 3 ? "speak" : "flash";
+}
 function pickEx(c, pl) {
+  if (ANKI()) return pickExAnki(c, pl);
   const r = c.reps || 0;
   if (r === 0 || c.ivl === 0 || (c.lapses && Date.now() - (c.last || 0) < DAY)) return "choice";
   if (r < 3) return (hsh(pl) + r) % 2 && !QM() ? "listen" : "flash";
@@ -800,8 +808,8 @@ function prepItem(it) {
   if (it.ex || it.k !== "card") return;
   if (!it.id.startsWith("v:")) { it.ex = "sent"; return; }
   const pl = it.id.slice(2);
-  it.ex = it.drill ? "choice" : pickEx(S.cards[it.id] || {}, pl);
-  if (it.ex === "listen" && !speechOK && !audioFile(pl)) it.ex = "flash";
+  it.ex = it.drill ? (ANKI() ? "speak" : "choice") : pickEx(S.cards[it.id] || {}, pl);
+  if ((it.ex === "listen" || it.ex === "lflash") && (QM() || !speechOK && !audioFile(pl))) it.ex = "flash";
   if (it.ex === "choice" || it.ex === "listen") it.opts = choices(pl);
   if (it.ex === "rev") { const w = VW[pl], pool = shuf(Object.values(VW).filter(x => x.pl !== pl && x.de !== w.de && (x.pack === w.pack || Math.random() < .3))).map(x => x.pl); it.opts = shuf([pl].concat(pool.filter((x, i, a) => a.indexOf(x) === i).slice(0, 3))); }
 }
@@ -810,7 +818,7 @@ function vAuto() {
   const T = ui.vt; if (!T || !T.q.length) return;
   const it = T.q[0]; prepItem(it);
   if (it.k === "intro") { const w = VW[it.w]; stopSpeech(); const my = playTok; speak(w.pl).then(() => my === playTok ? wait(700).then(() => true) : false).then(ok => { if (ok && my === playTok && w.ex) speak(w.ex); }); return; }
-  if (it.ex === "choice" || it.ex === "listen" || it.ex === "flash") say(it.id.slice(2));
+  if (it.ex === "choice" || it.ex === "listen" || it.ex === "flash" || it.ex === "lflash") say(it.id.slice(2));
   else if (it.ex === "sent") { const r = cardRef(it.id); if (r && r.dir === "h") say(r.sv); }
   else if (it.ex === "type") setTimeout(() => { const i = $("#vin"); if (i) i.focus(); }, 60);
 }
@@ -826,6 +834,7 @@ function exampleBox(w) {
 }
 function rateRow(id) {
   const c = S.cards[id] || {reps: 0}, now = Date.now(), p = g => ivlLabel(schedule(c, g, now));
+  if (ANKI()) return '<div class="rate" style="grid-template-columns:repeat(4,1fr)"><button data-act="vRate" data-g="1">Nochmal<small>' + p(1) + '</small></button><button data-act="vRate" data-g="2">Schwer<small>' + p(2) + '</small></button><button class="g" data-act="vRate" data-g="3">Gut<small>' + p(3) + '</small></button><button data-act="vRate" data-g="4">Leicht<small>' + p(4) + "</small></button></div>";
   return '<div class="rate"><button data-act="vRate" data-g="1">Nochmal<small>' + p(1) + '</small></button><button class="g" data-act="vRate" data-g="3">Gewusst<small>' + p(3) + '</small></button><button data-act="vRate" data-g="4">Leicht<small>' + p(4) + "</small></button></div>";
 }
 function viewReview() {
@@ -856,6 +865,7 @@ function vHome() {
   let h = '<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="img/reading.webp" alt="" height="100"><div style="flex:1"><b>Heute ' + Math.min(nt, goal) + " von " + goal + ' neuen Wörtern</b><div class="bar dark" style="margin:8px 0"><i style="width:' + Math.min(100, 100 * nt / goal) + '%"></i></div><span class="sub">' + (due ? due + (due === 1 ? " Karte wartet" : " Karten warten") + " auf Wiederholung." : "Keine Wiederholung fällig.") + "</span></div></div>";
   if (due || fresh) h += '<button class="btn red block" style="margin-top:14px;min-height:58px" data-act="vStart">' + ic("play") + " Los geht’s" + '</button><p class="note center" style="margin-bottom:0">' + [due ? due + " wiederholen" : "", fresh ? fresh + " neue Wörter" : ""].filter(Boolean).join(" · ") + "</p>";
   else h += '<p class="serif center" style="font-size:20px;margin:14px 0 6px">Für heute geschafft!</p>' + (nextNew(5).length ? '<button class="btn ghost block" data-act="vExtra">5 Wörter extra</button>' : "");
+  h += '<div class="seg" role="group" aria-label="Abfrage" style="margin:14px 0 0">' + [["anki", "Wie Anki: selbst abrufen"], ["mix", "Mit Auswahl"]].map(([v, t]) => '<button data-act="setv" data-k="ask" data-v="' + v + '" aria-pressed="' + ((S.set.ask || "anki") === v) + '">' + t + "</button>").join("") + "</div>";
   h += "</div>";
   h += '<div class="trio"><div><b>' + cards.length + '</b><span>von ' + total + ' gelernt</span></div><div><b>' + sure + '</b><span>sicher</span></div><div><b>' + hard.length + '</b><span>schwierig</span></div></div>';
   if (hard.length) h += '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/thinking.webp" alt="" height="70"><div style="flex:1"><b>Schwierige Wörter</b><div class="sub">Die hast du mehrmals vergessen. Extra üben zählt nicht für die Planung.</div></div><button class="btn ghost" data-act="vDrill">Üben</button></div>';
@@ -925,6 +935,11 @@ function viewVItem() {
     h += '<div class="opts">' + it.opts.map((o, i) => '<button data-act="vPick" data-i="' + i + '" class="' + (it.res ? (o === w.de ? "ok" : i === it.ans ? "bad" : "") : "") + '"' + (it.res ? " disabled" : "") + ">" + esc(o) + "</button>").join("") + "</div>";
     if (it.res) h += exampleBox(w) + '<button class="btn primary block" style="min-height:58px;margin-top:6px" data-act="vNext">Weiter ' + ic("arrow", 20) + "</button>";
     return h;
+  }
+  if (it.ex === "lflash") {
+    h += '<div class="rcard' + (it.flipped ? " back" : "") + '" style="min-height:170px"><div class="q">Hör zu. Was bedeutet das?</div>' + (it.flipped ? '<div class="f">' + esc(w.pl) + "</div><div>" + gtag(w.g) + '</div><div class="b">' + esc(w.de) + "</div>" : '<button class="bigspk" data-act="vSay" data-w="' + esc(w.pl) + '" aria-label="Nochmal anhören">' + ic("spk", 44) + "</button>") + "</div>";
+    h += '<div class="center" style="margin:12px 0">' + (it.flipped ? spkBtn(w.pl) : spkBtn(w.pl, "Langsam", "vSlow")) + "</div>";
+    return h + (it.flipped ? exampleBox(w) + rateRow(it.id) : '<p class="sub center">Erst im Kopf beantworten, dann aufdecken.</p><button class="btn primary block" style="min-height:60px" data-act="vFlip">Aufdecken</button>');
   }
   if (it.ex === "flash") {
     h += '<div class="rcard' + (it.flipped ? " back" : "") + '"><div class="q">Was bedeutet das?</div><div class="f">' + esc(w.pl) + "</div><div>" + gtag(w.g) + "</div>" + ctxLine(w) + (it.flipped ? '<div class="b">' + esc(w.de) + "</div>" : "") + "</div>";
@@ -2406,6 +2421,7 @@ function sheet() {
   h += "<label>Tagesplan: Block „Freies Sprechen“</label>" + seg("planTalk", [[true, "Mit"], [false, "Ohne"]]);
   h += "<label>Leise-Modus</label>" + seg("quiet", [[false, "Aus"], [true, "An"]]) + '<p class="note">Kein Ton, kein Mikrofon. Hör- und Sprechaufgaben werden zu Lese-Aufgaben, Nachsprechen geht lautlos. Schnell umschalten kannst du mit dem Mond oben.</p>';
   h += "<label>Eigene Aufnahmen zum Vergleichen</label>" + seg("rec", [[false, "Aus"], [true, "An"]]) + '<p class="note">An: Beim Shadowing, im Hörtraining und bei der Challenge kannst du dich aufnehmen und mit dem Original vergleichen. Die Aufnahmen bleiben nur auf deinem iPhone und werden nicht gespeichert.</p>';
+  h += "<label>Abfrage der Karten</label>" + seg("ask", [["anki", "Wie Anki"], ["mix", "Mit Auswahl"]]) + '<p class="note">Wie Anki: Du siehst oder hörst nur die Frage, rufst die Antwort selbst ab, deckst auf und bewertest dich. Mit Auswahl: vier Antworten zum Antippen, leichter zum Einstieg.</p>';
   h += "<label>Beispielsatz auf der Karteikarte</label>" + seg("ctx", [[true, "Zeigen"], [false, "Nur das Wort"]]);
   h += "<label>Deutsche Übersetzung beim Üben</label>" + seg("showDe", [[false, "Verdeckt"], [true, "Sichtbar"]]) + '<p class="note">Verdeckt: erst nach „Deutsch zeigen“ sichtbar, auch beim Nachsprechen.</p>';
   h += "<label>Neue Wörter pro Tag</label>" + seg("newPerDay", [[10, "10"], [15, "15"], [20, "20"], [25, "25"]]) + '<p class="note">15 sind ein guter Wert. Mehr bedeutet in den Wochen danach auch deutlich mehr Wiederholungen.</p>';
