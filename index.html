@@ -156,6 +156,9 @@ textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--li
 #toast img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .note{font-size:13px;color:var(--muted);margin-top:8px}
 .warn{background:var(--badbg);color:var(--bad);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin-bottom:14px}
+mark.gm{background:#FFE58A;color:#1C1B1A;border-radius:6px;padding:0 4px}
+.gline.cur{background:rgba(242,183,5,.14);border-radius:12px}
+.gtab{display:grid;gap:8px;margin-top:6px}.gtab div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08)}.gtab b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:18px}
 .tip{display:inline-block;margin:6px 0 0 6px;padding:4px 10px;border-radius:999px;background:#FFF3CC;color:#6B4E00;font-size:13px;font-weight:700}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .trio div{background:var(--panel);border-radius:16px;padding:10px 12px;box-shadow:inset 0 0 0 2px var(--line)}
@@ -779,6 +782,7 @@ function choices(pl) {
 function startVocab(o = {}) {
   const q = [];
   if (o.drill) o.drill.forEach(pl => q.push({k: "card", id: "v:" + pl, drill: true}));
+  else if (o.ids) shuf(o.ids).forEach(id => q.push({k: "card", id}));
   else if (o.pack) {
     const fresh = V.packs.find(p => p.id === o.pack).words.map(w => w[0]).filter(pl => !S.cards["v:" + pl]).slice(0, 5);
     fresh.forEach(pl => q.push({k: "intro", w: pl})); shuf(fresh).forEach(pl => q.push({k: "card", id: "v:" + pl}));
@@ -851,6 +855,7 @@ function viewReview() {
   if (ui.wmode === "box") return h + wSeg() + viewBoxHome();
   if (DR && ui.wmode === "cases") { if (ui.cx) return ui.cx.q.length ? viewCaseItem() : h + sessDone(ui.cx, "caseQuit"); return h + wSeg() + viewCasesHome(); }
   if (DR && ui.wmode === "aspect") { if (ui.ax) return ui.ax.q.length ? viewAspectItem() : h + sessDone(ui.ax, "aspQuit"); return h + wSeg() + viewAspectHome(); }
+  if (ui.wmode === "gram" && !T) return GR ? (ui.gt ? viewGramTopic() : h + wSeg() + viewGramHome()) : h + wSeg() + '<div class="card center"><p class="sub">Lädt …</p></div>';
   if (T) {
     h += '<div class="card center"><img src="img/celebrating.webp" alt="" height="170" class="mascot"><p class="serif" style="font-size:24px;margin:10px 0 4px">Świetnie!</p><p class="sub">' + T.done + " Schritte geschafft, " + T.ok + " davon auf Anhieb richtig.</p>";
     h += '<button class="btn red" data-act="vHome">Zur Übersicht</button></div>';
@@ -858,7 +863,7 @@ function viewReview() {
   }
   return h + (DR ? wSeg() : "") + vHome();
 }
-const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["lib", "Geschichten"], ["read", "Lesemodus"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["box", "Fehlerkiste" + (boxN() ? " · " + boxN() : "")], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
+const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["gram", "Grammatik"], ["lib", "Geschichten"], ["read", "Lesemodus"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["box", "Fehlerkiste" + (boxN() ? " · " + boxN() : "")], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
 function vHome() {
   const nt = newToday(), goal = S.set.newPerDay, due = dueAll().length, fresh = nextNew(goal - nt).length;
   const cards = vCards(), total = Object.keys(VW).length, sure = cards.filter(k => S.cards[k].s >= 21).length, hard = hardWords();
@@ -916,6 +921,11 @@ function viewVItem() {
   }
   if (it.ex === "sent") {
     const r = cardRef(it.id), front = r.dir === "h" ? r.sv : r.de, back = r.dir === "h" ? r.de : r.sv;
+    if (r.mark) {
+      h += '<div class="rcard' + (it.flipped ? " back" : "") + '"><div class="q">Grammatik · ' + esc(r.gt) + '</div><div class="f" style="font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:24px">' + esc(r.de) + '</div><div style="margin-top:8px"><span class="tip" style="margin:0">' + esc(r.cue) + " → ?</span></div>" + (it.flipped ? '<div class="b serif" style="font-size:26px;font-weight:400;margin-top:12px">' + gMark(r.mark) + '</div><div class="sub" style="margin-top:6px">' + esc(r.rule) + "</div>" : "") + "</div>";
+      h += '<div class="center" style="margin-top:12px">' + spkBtn(r.sv, it.flipped ? "Anhören" : "Tipp: anhören", "vSayHint") + "</div>";
+      return h + (it.flipped ? rateRow(it.id) : '<p class="sub center">Sag den Satz laut auf Polnisch, dann aufdecken.</p><button class="btn primary block" style="min-height:60px" data-act="vFlip">Aufdecken</button>');
+    }
     h += '<div class="rcard' + (it.flipped ? " back" : "") + '"><div class="q">Satz · ' + (r.dir === "h" ? "Was bedeutet das?" : "Wie sagt man das auf Polnisch?") + '</div><div class="f">' + esc(front) + "</div>" + (it.flipped ? '<div class="b">' + esc(back) + "</div>" : "") + "</div>";
     h += '<div class="center" style="margin-top:12px">' + spkBtn(r.sv, r.dir === "h" || it.flipped ? "Anhören" : "Tipp: anhören", "vSayHint") + "</div>";
     return h + (it.flipped ? rateRow(it.id) : '<button class="btn primary block" style="margin-top:14px;min-height:60px" data-act="vFlip">Aufdecken</button>');
@@ -1003,6 +1013,7 @@ async function vPackPlay() {
   ui.vplay = false; speakingKind = null; markActive(); render();
 }
 function cardRef(id) {
+  if (id.startsWith("g:")) { const [, tid, i] = id.split(":"), t = GR && GR.topics.find(x => x.id === tid), c = t && t.cards[+i]; return c ? {sv: gClean(c[0]), de: c[1], dir: "s", cue: c[2], rule: c[3], mark: c[0], gt: t.title} : null; }
   if (id.startsWith("m:")) { const [, mid, dir] = id.split(":"), m = (S.mine || []).find(x => x.id === mid); return m ? {sv: m.pl, de: m.de || "(ohne Übersetzung gespeichert)", dir} : null; }
   const [lid, idx, dir] = id.split(":"); const l = D.lessons.find(x => x.id === lid); if (!l) return null;
   const ch = idx[0] === "w" ? (l.words || [])[+idx.slice(1)] : l.chunks[+idx]; if (!ch) return null;
@@ -2360,6 +2371,43 @@ function gmBar() {
   const ms = gmSteps(), i = Math.max(0, ms.findIndex(m => m.k === GM.k)), m = ms[i] || ms[0], r = dayRec(today()), v = Math.min(m.goal, m.v(r));
   return '<div class="planbar" role="status"><div style="flex:1;min-width:0"><div class="kick">Mission ' + (i + 1) + " / " + ms.length + '</div><b>' + m.e + " " + esc(m.t) + '</b></div><span class="ptime">' + (m.u ? Math.floor(v) : v) + "/" + m.goal + m.u + '</span><button data-act="gmSkip" aria-label="Aufgabe überspringen">' + ic("arrow", 18, 2.5) + '</button><button data-act="gmStop" aria-label="Geführte Mission beenden">' + ic("close", 18) + "</button></div>";
 }
+/* ---------- Grammatik: erklärt, als Geschichte, dann Lernkarten ---------- */
+let GR = null;
+const gClean = t => t.replace(/[\[\]]/g, "");
+const gMark = t => esc(t).replace(/\[(.+?)\]/g, '<mark class="gm">$1</mark>');
+const gIds = t => t.cards.map((c, i) => "g:" + t.id + ":" + i + ":s");
+const gHave = t => gIds(t).filter(id => S.cards[id]).length;
+function viewGramHome() {
+  let h = '<div class="card" style="display:flex;gap:14px;align-items:center"><img src="img/thinking.webp" alt="" height="96"><div style="flex:1"><b>Grammatik in kleinen Schritten</b><div class="sub">Jedes Thema: kurz erklärt, dann eine Geschichte aus Tomeks Sommer in Świnoujście mit markierten Formen, und daraus 8 Lernkarten.</div></div></div>';
+  h += '<div class="card">' + GR.topics.map((t, i) => { const n = gHave(t), ok = n >= t.cards.length; return '<button class="packrow" data-act="gOpen" data-id="' + t.id + '"><span class="pnum">' + (i + 1) + '</span><span style="flex:1;text-align:left"><b>' + esc(t.title) + '</b><span class="sub" style="display:block">' + t.level + " · " + esc(t.q) + '</span><span class="bar dark" style="display:block;margin-top:6px;height:6px"><i style="width:' + (100 * n / t.cards.length) + '%"></i></span></span>' + (ok ? '<span style="color:var(--ok)">' + ic("check", 20, 2.5) + "</span>" : '<span class="sub">' + n + "/" + t.cards.length + "</span>") + "</button>"; }).join("") + "</div>";
+  return h;
+}
+function viewGramTopic() {
+  const i = GR.topics.findIndex(x => x.id === ui.gt), t = GR.topics[i], nx = GR.topics[i + 1], n = gHave(t);
+  let h = '<div class="top"><button class="iconbtn" data-act="gBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;margin-left:10px"><div class="kick" style="color:var(--muted)">Grammatik ' + (i + 1) + " · " + t.level + '</div><div class="serif" style="font-size:26px">' + esc(t.title) + "</div></div></div>";
+  h += '<div class="card"><div class="kick" style="color:var(--muted)">1 · Kurz erklärt</div><p class="serif" style="font-size:20px;margin:6px 0 10px">' + esc(t.q) + "</p>" + t.explain.map(x => "<p>" + esc(x) + "</p>").join("");
+  h += '<div class="gtab">' + t.table.map(r => '<div><span class="sub">' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>").join("") + "</div></div>";
+  h += '<div class="card"><div class="kick" style="color:var(--muted)">2 · Geschichte</div><div class="serif" style="font-size:22px;margin:4px 0 2px">' + esc(t.story.title) + '</div><div class="sub" style="margin-bottom:10px">' + esc(t.story.de) + "</div>";
+  h += (ui.gplay ? '<button class="btn red block" data-act="gStop">' + ic("stop") + " Stopp</button>" : '<button class="btn red block" data-act="gPlay">' + ic("play") + " Ganze Geschichte anhören</button>") + '<p class="sub center" style="margin:8px 0">Die gelben Wörter zeigen die Regel. Darunter steht, warum.</p>';
+  h += t.story.lines.map((l, k) => '<div class="wordrow gline' + (ui.gplay && ui.gplayI === k ? " cur" : "") + '" style="align-items:flex-start"><button class="say" data-act="vSay" data-w="' + esc(gClean(l[0])) + '" aria-label="Anhören">' + ic("spk", 16) + '</button><div style="flex:1;min-width:0"><div class="serif" style="font-size:20px">' + gMark(l[0]) + "</div>" + deHid(l[1]) + (l[2] ? '<span class="tip" style="margin-left:0">' + esc(l[2]) + "</span>" : "") + "</div></div>").join("") + "</div>";
+  h += '<div class="card"><div class="kick" style="color:var(--muted)">3 · Lernkarten</div><p style="margin:6px 0 10px">' + t.cards.length + " Sätze aus der Geschichte. Du siehst den deutschen Satz und ein Stichwort und sagst den polnischen Satz. Danach wiederholt die App sie wie deine anderen Karten.</p>";
+  h += '<button class="btn primary block" style="min-height:58px" data-act="gCards">' + (n ? "Karten nochmal üben" : "Lernkarten anlegen und üben") + "</button>" + (n ? '<p class="sub center" style="margin:6px 0 0">' + n + " von " + t.cards.length + " Karten in deiner Wiederholung</p>" : "") + "</div>";
+  if (nx) h += '<button class="btn ghost block" data-act="gOpen" data-id="' + nx.id + '">Nächstes Thema: ' + esc(nx.title) + " " + ic("arrow", 18) + "</button>";
+  return h;
+}
+async function gPlayAll() {
+  const t = GR.topics.find(x => x.id === ui.gt); if (!t) return;
+  stopSpeech(); const my = playTok; ui.gplay = true; render();
+  for (let k = 0; k < t.story.lines.length; k++) {
+    if (my !== playTok) return;
+    ui.gplayI = k; document.querySelectorAll(".gline").forEach((e, j) => e.classList.toggle("cur", j === k));
+    const e = document.querySelectorAll(".gline")[k]; if (e) e.scrollIntoView({block: "center", behavior: "smooth"});
+    speakingKind = "listen"; await speak(gClean(t.story.lines[k][0])); if (my !== playTok) return;
+    await wait(1100);
+  }
+  if (my !== playTok) return;
+  ui.gplay = false; speakingKind = null; render();
+}
 function viewAlbum() {
   const have = S.cards2 || [];
   let h = '<div class="top"><button class="iconbtn" data-act="albumBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;margin-left:10px"><div class="serif" style="font-size:24px">Ciekawostki</div><div class="sub">Deine Sammelkarten · ' + have.length + " von " + CARDS.length + "</div></div></div>";
@@ -2756,6 +2804,11 @@ const A = {
   gmGo() { if (PT) PT = null; gmStart(); },
   gmSkip() { gmSkip(); },
   gmStop() { GM = null; gmClear(); ui.tab = "path"; render(); },
+  gOpen(d) { stopSpeech(); ui.gplay = false; ui.gt = d.id; render(); window.scrollTo(0, 0); },
+  gBack() { stopSpeech(); ui.gplay = false; ui.gt = null; render(); },
+  gPlay() { if (QM()) { toast("Leise-Modus ist an. Lies die Geschichte still."); return; } gPlayAll(); },
+  gStop() { stopSpeech(); ui.gplay = false; render(); },
+  gCards() { const t = GR.topics.find(x => x.id === ui.gt); stopSpeech(); ui.gplay = false; if (!gHave(t)) { const rr = dayRec(today()); rr.les = (rr.les || 0) + 1; save(); } startVocab({ids: gIds(t)}); window.scrollTo(0, 0); },
   goalPack(d) { ui.tab = "review"; ui.wmode = "vocab"; ui.vt = null; ui.vpack = d.id; ui.vplay = false; render(); window.scrollTo(0, 0); },
   vLearnPack() { const id = ui.vpack; stopSpeech(); ui.vplay = false; ui.vpack = null; startVocab({pack: id}); window.scrollTo(0, 0); },
   vPack(d) { ui.vpack = d.id; ui.vplay = false; render(); },
@@ -2832,6 +2885,7 @@ document.addEventListener("change", e => {
 fetch("audio/index.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => { AUDIO = a || {}; if (ui.sheet) render(); });
 fetch("vocab.json").then(r => r.json()).then(d => { loadVocab(d); render(); }).catch(() => {});
 fetch("texts.json").then(r => r.json()).then(d => { TX = d; render(); }).catch(() => {});
+fetch("grammar.json").then(r => r.json()).then(d => { GR = d; render(); }).catch(() => {});
 fetch("reads.json").then(r => r.json()).then(d => { RD = d; mergeLibStories(); render(); }).catch(() => {});
 fetch("stories.json").then(r => r.json()).then(d => { ST = d; mergeLibStories(); render(); }).catch(() => {});
 fetch("audio/stories.json").then(r => r.ok ? r.json() : {}).then(d => { STA = d || {}; render(); }).catch(() => {});

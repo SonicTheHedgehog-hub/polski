@@ -53,6 +53,11 @@ if os.path.exists("texts.json"):
     for x in json.load(open("texts.json", encoding="utf-8"))["texts"]:
         for l in x.get("lines", []): add(default, l[0])
         if x["kind"] == "medr": add(default, x["model"])
+if os.path.exists("grammar.json"):
+    clean = lambda t: re.sub(r"[\[\]]", "", t)
+    for t in json.load(open("grammar.json", encoding="utf-8"))["topics"]:
+        for l in t["story"]["lines"]: add(default, clean(l[0]))
+        for c in t["cards"]: add(default, clean(c[0]))
 if os.path.exists("drills.json"):
     DRL = json.load(open("drills.json", encoding="utf-8"))
     for it in DRL["cases"]["items"]: add(default, it["full"])
