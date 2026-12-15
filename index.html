@@ -175,6 +175,7 @@ mark.gm{background:#FFE58A;color:#1C1B1A;border-radius:6px;padding:0 4px}
 .gtag{display:inline-block;padding:3px 9px;border-radius:999px;color:#FFFFFF;font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
 .vex{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:10px}
 .vnote{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.ety{font-size:14px;background:rgba(32,96,180,.09);border-left:4px solid #2A6BC2;border-radius:10px;padding:8px 12px;margin:4px 0 12px;line-height:1.45}
 .mn{font-size:14px;background:rgba(242,183,5,.16);border-left:4px solid #F2B705;border-radius:10px;padding:8px 12px;margin:4px 0 12px}
 .packrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit}
 .packrow:last-child{border-bottom:0}
@@ -728,7 +729,7 @@ const GEN = {m: ["m", "ten", "#1F5FAD"], f: ["f", "ta", "#C8102E"], n: ["n", "to
 const gtag = g => GEN[g] ? '<span class="gtag" style="background:' + GEN[g][2] + '" title="Geschlecht">' + GEN[g][0] + " · " + GEN[g][1] + "</span>" : "";
 function loadVocab(d) {
   V = d; VW = {};
-  d.packs.forEach(p => p.words.forEach(w => { VW[w[0]] = {pl: w[0], de: w[1], g: w[2], ex: w[3], exDe: w[4], note: w[5], mn: w[6], pack: p.id, level: p.level}; }));
+  d.packs.forEach(p => p.words.forEach(w => { VW[w[0]] = {pl: w[0], de: w[1], g: w[2], ex: w[3], exDe: w[4], note: w[5], mn: w[6], ety: w[7] || "", pack: p.id, level: p.level}; }));
   Object.values(S.myw || {}).forEach(w => { if (!VW[w.pl]) VW[w.pl] = Object.assign({pack: "mine", level: "Text"}, w); });
   vClean();
 }
@@ -834,6 +835,7 @@ function exampleBox(w) {
   if (pf) h += '<div class="aspbox"><span class="kick" style="color:var(--muted)">Aspektpaar</span><div><button class="pairbtn" data-act="vSay" data-w="' + esc(w.pl) + '">' + esc(w.pl) + '</button> <span class="sub">unvollendet</span></div><div><button class="pairbtn pf" data-act="vSay" data-w="' + esc(pf) + '">' + esc(pf) + '</button> <span class="sub">vollendet</span></div></div>';
   if (nt) h += '<p class="vnote"><b>Grammatik:</b> ' + esc(nt) + "</p>";
   if (w.mn) h += '<p class="mn"><b>Merkhilfe:</b> ' + esc(w.mn) + "</p>";
+  if (w.ety) h += '<p class="ety"><b>📜 Wortgeschichte:</b> ' + esc(w.ety) + "</p>";
   return h;
 }
 function rateRow(id) {
@@ -845,6 +847,7 @@ function viewReview() {
   let h = '<div class="top"><h1 class="page" style="margin:0">Wörter</h1><div style="display:flex;gap:8px">' + candleChip() + "</div></div>";
   if (!V) return h + '<div class="card center"><p class="sub">Die Wörter werden geladen …</p></div>';
   if (ui.vpack) return viewPack();
+  if (ui.etyl) return viewEty();
   const T = ui.vt;
   if (T && T.q.length) return viewVItem();
   if (ui.wmode === "read" && V) return ui.rd ? viewReadCard() : h + wSeg() + viewReadHome();
@@ -864,6 +867,17 @@ function viewReview() {
   return h + (DR ? wSeg() : "") + vHome();
 }
 const wSeg = () => '<div class="chipsel" role="group" aria-label="Bereich">' + [["vocab", "Vokabeln"], ["gram", "Grammatik"], ["lib", "Geschichten"], ["read", "Lesemodus"], ["texts", "Texte"], ["cases", "Fälle"], ["aspect", "Aspekt"], ["box", "Fehlerkiste" + (boxN() ? " · " + boxN() : "")], ["mine", "Sammeln"], ["loan", "Lehnwörter"]].map(([v, t]) => '<button data-act="wMode" data-v="' + v + '" aria-pressed="' + ((ui.wmode || "vocab") === v) + '">' + t + "</button>").join("") + "</div>";
+const etyAll = () => Object.values(VW).filter(w => w.ety);
+function etyToday() {
+  const all = etyAll(); if (!all.length) return "";
+  const known = all.filter(w => S.cards["v:" + w.pl]), pool = known.length >= 5 ? known : all, w = pool[dayNum() % pool.length];
+  return '<div class="card ety" style="padding:14px 16px;margin:0 0 14px"><div class="kick" style="color:#2A6BC2">📜 Wortgeschichte des Tages</div><div style="display:flex;align-items:center;gap:8px;margin:4px 0"><button class="wbtn serif" style="font-size:24px" data-act="vSay" data-w="' + esc(w.pl) + '">' + esc(w.pl) + '</button><b class="sub">' + esc(w.de) + '</b></div><div>' + esc(w.ety) + '</div><button class="linkbtn" style="padding:8px 0 0" data-act="etyList">Alle ' + all.length + " Wortgeschichten</button></div>";
+}
+function viewEty() {
+  const all = etyAll().sort((a, b) => (!!S.cards["v:" + b.pl]) - (!!S.cards["v:" + a.pl]) || a.pl.localeCompare(b.pl, "pl"));
+  let h = '<div class="top"><button class="iconbtn" data-act="etyBack" aria-label="Zurück">' + ic("back") + '</button><div style="flex:1;margin-left:10px"><div class="serif" style="font-size:26px">Wortgeschichten</div><div class="sub">Woher die Wörter kommen · deine gelernten zuerst</div></div></div>';
+  return h + '<div class="card">' + all.map(w => '<div class="wordrow" style="align-items:flex-start"><button class="say" data-act="vSay" data-w="' + esc(w.pl) + '" aria-label="Anhören">' + ic("spk", 16) + '</button><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b class="serif" style="font-weight:400;font-size:21px">' + esc(w.pl) + '</b><span class="sub">' + esc(w.de) + "</span>" + (S.cards["v:" + w.pl] ? '<span style="color:var(--ok)">' + ic("check", 16, 2.5) + "</span>" : "") + '</div><div style="font-size:14.5px;margin-top:4px;line-height:1.45">' + esc(w.ety) + "</div></div></div>").join("") + "</div>";
+}
 function vHome() {
   const nt = newToday(), goal = S.set.newPerDay, due = dueAll().length, fresh = nextNew(goal - nt).length;
   const cards = vCards(), total = Object.keys(VW).length, sure = cards.filter(k => S.cards[k].s >= 21).length, hard = hardWords();
@@ -872,6 +886,7 @@ function vHome() {
   else h += '<p class="serif center" style="font-size:20px;margin:14px 0 6px">Für heute geschafft!</p>' + (nextNew(5).length ? '<button class="btn ghost block" data-act="vExtra">5 Wörter extra</button>' : "");
   h += '<div class="seg" role="group" aria-label="Abfrage" style="margin:14px 0 0">' + [["anki", "Wie Anki: selbst abrufen"], ["mix", "Mit Auswahl"]].map(([v, t]) => '<button data-act="setv" data-k="ask" data-v="' + v + '" aria-pressed="' + ((S.set.ask || "anki") === v) + '">' + t + "</button>").join("") + "</div>";
   h += "</div>";
+  h += etyToday();
   h += '<div class="trio"><div><b>' + cards.length + '</b><span>von ' + total + ' gelernt</span></div><div><b>' + sure + '</b><span>sicher</span></div><div><b>' + hard.length + '</b><span>schwierig</span></div></div>';
   if (hard.length) h += '<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/thinking.webp" alt="" height="70"><div style="flex:1"><b>Schwierige Wörter</b><div class="sub">Die hast du mehrmals vergessen. Extra üben zählt nicht für die Planung.</div></div><button class="btn ghost" data-act="vDrill">Üben</button></div>';
   h += '<h2 class="serif" style="font-size:22px;margin:18px 0 10px;font-weight:400">Wortpakete</h2><div class="card">';
@@ -900,6 +915,7 @@ function viewPack() {
     if (pfOf(w)) h += '<div class="vnote">Aspektpaar: ' + esc(w.pl) + ' → <button class="wbtn" style="font-weight:800" data-act="vSay" data-w="' + esc(pfOf(w)) + '">' + esc(pfOf(w)) + "</button></div>";
     if (noteNoPf(w)) h += '<div class="vnote">' + esc(noteNoPf(w)) + "</div>";
     if (w.mn) h += '<div class="mn"><b>Merkhilfe:</b> ' + esc(w.mn) + "</div>";
+    if (w.ety) h += '<div class="ety"><b>📜 Wortgeschichte:</b> ' + esc(w.ety) + "</div>";
     h += "</div></div>";
   });
   return h + "</div>";
@@ -2545,7 +2561,7 @@ const A = {
     for (const w of g.words) { if (my !== playTok) return; await speak(w[0]); if (my !== playTok) return; await wait(1800); }
   },
   sayWord(d) { const w = ui.lesson.l.words[+d.i]; if (w) say(w[0]); },
-  tab(d) { stopSpeech(); ui.listen.playing = false; ui.tab = d.v; if (d.v === "review") { ui.vt = null; ui.vpack = null; } render(); },
+  tab(d) { stopSpeech(); ui.listen.playing = false; ui.tab = d.v; if (d.v === "review") { ui.vt = null; ui.vpack = null; ui.etyl = false; } render(); },
   chap(d) { ui.chapter = d.v; render(); },
   settings() { ui.sheet = true; ui.resetArmed = false; ui.importOpen = false; ui.backupText = ""; render(); },
   closeSheet() { ui.sheet = false; render(); },
@@ -2809,6 +2825,8 @@ const A = {
   gPlay() { if (QM()) { toast("Leise-Modus ist an. Lies die Geschichte still."); return; } gPlayAll(); },
   gStop() { stopSpeech(); ui.gplay = false; render(); },
   gCards() { const t = GR.topics.find(x => x.id === ui.gt); stopSpeech(); ui.gplay = false; if (!gHave(t)) { const rr = dayRec(today()); rr.les = (rr.les || 0) + 1; save(); } startVocab({ids: gIds(t)}); window.scrollTo(0, 0); },
+  etyList() { ui.etyl = true; render(); window.scrollTo(0, 0); },
+  etyBack() { ui.etyl = false; render(); },
   goalPack(d) { ui.tab = "review"; ui.wmode = "vocab"; ui.vt = null; ui.vpack = d.id; ui.vplay = false; render(); window.scrollTo(0, 0); },
   vLearnPack() { const id = ui.vpack; stopSpeech(); ui.vplay = false; ui.vpack = null; startVocab({pack: id}); window.scrollTo(0, 0); },
   vPack(d) { ui.vpack = d.id; ui.vplay = false; render(); },

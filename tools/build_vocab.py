@@ -15,5 +15,10 @@ for f in sorted(glob.glob("vocab/*.tsv")):
         cur["words"].append(c)
 for p in packs:
     if len(p["words"])!=25: print("count",p["id"],len(p["words"]))
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from etym import ETY
+for p in packs:
+    for w in p["words"]:
+        if w[0] in ETY: w.append(ETY[w[0]])
 json.dump({"packs":packs},open("vocab.json","w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
 print(len(packs),sum(len(p["words"]) for p in packs),"bad",bad)
